@@ -1,0 +1,52 @@
+[
+  {
+    "scenario": "test_ancestor_removal_can_discard_a_deep_change_without_previous_conflict",
+    "git_clean": false,
+    "workspace_valid_before_close": true,
+    "close_succeeded": true,
+    "written_main_valid": true,
+    "note": "Current mechanics remove the changed descendant; agent must review, parent Source does not propagate."
+  },
+  {
+    "scenario": "test_different_children_keep_both_changes",
+    "git_clean": true,
+    "workspace_valid_before_close": true,
+    "close_succeeded": true,
+    "written_main_valid": true,
+    "note": "Independent child changes survive apply(T, D)."
+  },
+  {
+    "scenario": "test_move_same_object_can_merge_cleanly_into_duplicate_ids",
+    "git_clean": true,
+    "workspace_valid_before_close": false,
+    "initial_close_error": "delta.previous",
+    "close_succeeded": true,
+    "written_main_valid": true,
+    "note": "Git misses cross-file duplicate ID; workspace check detects it, agent chooses placement."
+  },
+  {
+    "scenario": "test_moves_of_different_children_keep_both_placements",
+    "git_clean": false,
+    "workspace_valid_before_close": false,
+    "close_succeeded": true,
+    "written_main_valid": true,
+    "note": "Independent moves preserve both placements without changing parent Source."
+  },
+  {
+    "scenario": "test_parallel_additions_keep_distinct_ids",
+    "git_clean": false,
+    "workspace_valid_before_close": false,
+    "close_succeeded": true,
+    "written_main_valid": true,
+    "note": "Insertion text conflicts are resolved on close from independent ADDED records."
+  },
+  {
+    "scenario": "test_same_removal_requires_agent_to_drop_already_satisfied_record",
+    "git_clean": true,
+    "workspace_valid_before_close": true,
+    "initial_close_error": "delta.missing_object",
+    "close_succeeded": true,
+    "written_main_valid": true,
+    "note": "Agent removes an already satisfied REMOVED; no implicit delta replay."
+  }
+]

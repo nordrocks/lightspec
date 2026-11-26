@@ -1,0 +1,12 @@
+документация: предупреждения — 1. Переход не блокируют, реши с пользователем
+- auth/login-requirements.md: требования изменены, а auth/login.md в delta нет — проверь, не устарела ли документация → rules.md, «Обязательные связи»
+Части delta/ plan:
+- нет
+проверка перед вливанием: уже есть в main без delta — 3. Переход не блокируют, исправляются delta этой или отдельной spec
+- auth/login-requirements.md, Scenario «Scenario: Успешный вход»: contract:public-api.ghost — висячая ссылка — нет элемента public-api.ghost → rules.md#ref-resolves
+- auth/login.md: doc:common/access — висячая ссылка — нет документации common/access.md → rules.md#ref-resolves
+- «public-api.refresh»: ни один сценарий не ссылается на него в «Contracts:» → rules.md#scenario-covers-element
+проверка перед вливанием: нарушений — 3
+- «public-api.mfa»: ни один сценарий не ссылается на него в «Contracts:» → rules.md#scenario-covers-element
+- «public-api.mfa»: изменён в delta, но нет в «Contracts:» сценариев требований из delta → rules.md#delta-scenario
+- auth/login.md, блок «Вход»: элемент public-api.login изменён в delta — нужен MODIFIED или REMOVED блока → rules.md#delta-doc

@@ -1,0 +1,31 @@
+{
+  "route": "full",
+  "formats": [
+    "plan",
+    "spec",
+    "testrun"
+  ],
+  "stages": [
+    "DRAFT",
+    "SPEC_APPROVED",
+    "PLAN_APPROVED",
+    "IMPLEMENTED",
+    "CLOSED"
+  ],
+  "feature": "atht8xsavqpn9c2m",
+  "plan": "q7tm7xa24wp8dr6v",
+  "task": "h9z5fvgw5bjgq2e1",
+  "base_commit": "eeb8ef7718b513db07162aa41093d615161ae8ab",
+  "code_check": {
+    "command": "python3 -c \"from greeting import greet; assert greet('SDD') == 'Hello, SDD!'; assert greet('World') == 'Hello, World!'\"",
+    "exit_code": 0,
+    "ran": "2026-11-23T05:43:07+00:00"
+  },
+  "guard_check": "complete rejected without testrun",
+  "delta": false,
+  "final_documents": [
+    "plan.md",
+    "spec.md",
+    "testrun.md"
+  ]
+}

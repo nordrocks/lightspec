@@ -1,0 +1,52 @@
+# Authoritative structural grammar after contextual lexing; see README.md.
+# Terminals are quoted; epsilon is the empty production.
+%start Document Schema
+
+Document ::= Blanks DocumentPart DocumentPartsTail 'EOF'
+DocumentPartsTail ::= DocumentPart DocumentPartsTail | epsilon
+DocumentPart ::= Heading DocumentProperties DocumentBody
+DocumentProperties ::= DocumentProperty DocumentProperties | epsilon
+DocumentProperty ::= Symbol ':' Value OptionalAnnotation 'EOL'
+DocumentBody ::= 'BLANK_LINE' BodyItems | epsilon
+BodyItems ::= 'BODY_TEXT' BodyItems | 'CODE_BLOCK' BodyItems | 'BLANK_LINE' BodyItems | epsilon
+
+Schema ::= Blanks FormatHeader 'EOL' Blanks EnumDeclarations SchemaRecord SchemaRecordsTail 'EOF'
+FormatHeader ::= '{' AnnotationItems '}'
+EnumDeclarations ::= EnumDeclaration Blanks EnumDeclarations | epsilon
+EnumDeclaration ::= Symbol ':' 'KW_ENUM' '(' EnumMembers ')' 'EOL'
+EnumMembers ::= Symbol EnumMembersTail
+EnumMembersTail ::= ',' Symbol EnumMembersTail | epsilon
+SchemaRecordsTail ::= SchemaRecord SchemaRecordsTail | epsilon
+SchemaRecord ::= Heading SchemaProperties Blanks
+SchemaProperties ::= SchemaProperty SchemaProperties | epsilon
+SchemaProperty ::= Symbol ':' TypeExpression OptionalAnnotation 'EOL'
+
+Blanks ::= 'BLANK_LINE' Blanks | epsilon
+Heading ::= 'HEADING_MARK' 'TITLE_TEXT' OptionalAnnotation 'EOL'
+OptionalAnnotation ::= 'ANNOTATION_OPEN' AnnotationItems '}' | epsilon
+AnnotationItems ::= AnnotationItem AnnotationItemsTail
+AnnotationItemsTail ::= ',' AnnotationItem AnnotationItemsTail | epsilon
+AnnotationItem ::= Symbol AnnotationAssignment
+AnnotationAssignment ::= '=' AnnotationValue | epsilon
+AnnotationValue ::= 'STRING' | CountValue | SymbolValue
+CountValue ::= 'UINT' CountTail
+CountTail ::= '..' CountMaximum | epsilon
+CountMaximum ::= 'UINT' | '*'
+SymbolValue ::= Symbol ConditionTail
+ConditionTail ::= ':' Symbol ConditionAlternatives | epsilon
+ConditionAlternatives ::= '|' Symbol ConditionAlternatives | epsilon
+
+Value ::= Atom ValueTail
+ValueTail ::= ',' Atom ValueTail | epsilon
+Atom ::= 'STRING' | Symbol | Reference
+Reference ::= '[' 'REFERENCE_LABEL' ']' '(' 'KW_REF' ':' 'REFERENCE_TARGET' ')'
+
+TypeExpression ::= 'KW_REF' RefArguments | 'KW_LIST' '(' 'KW_REF' RefArguments ')' | NamedType
+RefArguments ::= '(' Targets ')'
+Targets ::= QualifiedName TargetsTail
+TargetsTail ::= ',' QualifiedName TargetsTail | epsilon
+QualifiedName ::= Symbol QualifiedTail
+NamedType ::= NonConstructorSymbol QualifiedTail
+QualifiedTail ::= '.' Symbol | epsilon
+NonConstructorSymbol ::= 'SYMBOL' | 'KW_ENUM'
+Symbol ::= 'SYMBOL' | 'KW_REF' | 'KW_LIST' | 'KW_ENUM'
