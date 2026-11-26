@@ -15,7 +15,7 @@ from skills.engine3.core.models.common.builtins import (
     ChangeKind, DELTA_SERVICE_PROPERTIES, Route, Stage,
 )
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 EXCLUDED = {".git", "__pycache__", "archive"}
 PACKAGES = {"engine3"}
 

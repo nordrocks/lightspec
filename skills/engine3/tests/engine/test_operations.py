@@ -1,19 +1,14 @@
-"""Сквозные операции с реальными Registry и временным файловым workspace."""
+"""Файловые операции движка с самостоятельными схемами и временным workspace."""
 
 from skills.engine3.core.models.common.builtins import Route, Stage
 
-from pathlib import Path
-import tempfile
 import unittest
 
 from skills.engine3.adapters.assembly import assemble_workspace
-from skills.engine3 import DocumentValidator, WorkspaceBuilder
-from skills.engine3.adapters import FileStorage
 from skills.engine3.core.models.process import Event, TransitionRequest
 from skills.engine3.operations import FileImage
-from skills.engine3.tests.test_formats import FormatTestCase, PROJECT
-from skills.engine3.adapters.inputs import load_profile
-from skills.engine3.tests import test_process as examples
+from skills.engine3.tests.support import OperationTestCase
+from skills.engine3.tests import support as examples
 from skills.filetx.tests.test_storage import Crash, InterruptedStorage
 
 
@@ -22,23 +17,7 @@ ACTIVE = "specs/new/login"
 ARCHIVED = "specs/archive/login"
 
 
-class OperationTests(FormatTestCase):
-    doc = examples.ProcessTests.doc
-    spec = examples.ProcessTests.spec
-    plan = examples.ProcessTests.plan
-    report = examples.ProcessTests.report
-    contract = examples.ProcessTests.contract
-
-    def setUp(self):
-        super().setUp()
-        definitions, _ = self.prototypes()
-        self.validator = DocumentValidator(self.compiler.compile(definitions).catalog)
-        self.temporary = tempfile.TemporaryDirectory()
-        self.addCleanup(self.temporary.cleanup)
-        self.root = Path(self.temporary.name)
-        self.storage = FileStorage(self.root)
-        self.operations = assemble_workspace(self.validator, self.storage)[0]
-
+class OperationTests(OperationTestCase):
     def test_authoring_receives_dependencies_without_the_workspace_operations_facade(self):
         from skills.engine3.operations import AuthoringOperations
 
@@ -69,47 +48,6 @@ class OperationTests(FormatTestCase):
         self.assertTrue(composer.attach.called)
         self.assertTrue(render.called)
         self.assertIn(b"Status: CLOSED", self.read(ARCHIVED + "/spec.md"))
-
-    def put(self, path, value, mode=0o644):
-        if hasattr(value, "tree"):
-            from skills.engine3 import Serializer
-            value = Serializer().document(value.tree).encode("utf-8")
-
-        target = self.root / path
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(value)
-        target.chmod(mode)
-
-    def read(self, path):
-        return (self.root / path).read_bytes()
-
-    def files(self):
-        return {path.relative_to(self.root).as_posix(): path.read_bytes()
-                for path in self.root.rglob("*") if path.is_file() and ".lightspec" not in path.parts}
-
-    def seed(self, *, stage=Stage.IMPLEMENTED, route=Route.FULL, delta=True):
-        self.put(ACTIVE + "/spec.md", self.spec(stage, route))
-        self.put(ACTIVE + "/plan.md", self.plan(status="done", implements=(X,) if delta else ()))
-        self.put(ACTIVE + "/testrun.md", self.report())
-
-        if delta:
-            self.put(ACTIVE + "/delta/api.md", self.contract(added=True))
-
-    def request(self, event, confirmed=True):
-        return TransitionRequest(event, confirmed)
-
-    def close(self, identifier="close-login", service=None):
-        return (service or self.operations).execute(identifier, "login", self.request(Event.CLOSE))
-
-    def good(self, result, status="committed"):
-        self.assertTrue(result.ok, [str(item) for item in result.diagnostics])
-        self.assertEqual(result.status, status)
-
-        return result
-
-    def bad(self, result, code):
-        self.assertFalse(result.ok)
-        self.assertIn(code, {item.code for item in result.diagnostics}, [str(item) for item in result.diagnostics])
 
 
     def test_close_writes_main_archives_every_material_and_sets_closed(self):
@@ -195,7 +133,7 @@ class OperationTests(FormatTestCase):
 
     def test_interrupted_close_requires_recovery_and_never_reports_success_early(self):
         self.seed()
-        service = assemble_workspace(self.validator, InterruptedStorage(self.root, 1, journal_dir=".lightspec"))[0]
+        service = assemble_workspace(self.validator, InterruptedStorage(self.root, 1, journal_dir=".lightspec"), profile=self.profile)[0]
 
         with self.assertRaises(Crash):
             self.close(service=service)
@@ -211,7 +149,7 @@ class OperationTests(FormatTestCase):
         before = self.files()
 
         with self.assertRaises(Crash):
-            self.close(service=assemble_workspace(self.validator, InterruptedStorage(self.root, 2, journal_dir=".lightspec"))[0])
+            self.close(service=assemble_workspace(self.validator, InterruptedStorage(self.root, 2, journal_dir=".lightspec"), profile=self.profile)[0])
 
         self.good(self.operations.recover(rollback=True), "rolled-back")
         self.assertEqual(self.files(), before)
@@ -253,7 +191,7 @@ class OperationTests(FormatTestCase):
         self.seed()
         self.good(self.close())
         before = self.files()
-        service = assemble_workspace(self.validator, InterruptedStorage(self.root, 1, journal_dir=".lightspec"))[0]
+        service = assemble_workspace(self.validator, InterruptedStorage(self.root, 1, journal_dir=".lightspec"), profile=self.profile)[0]
 
         with self.assertRaises(Crash):
             service.execute("reopen", "login", self.request(Event.REVISE_PLAN))
@@ -274,13 +212,6 @@ class OperationTests(FormatTestCase):
         self.bad(self.close(), "operation.missing_file")
         self.assertEqual(self.files(), before)
 
-    def seed_archive(self, main, delta):
-        archived = self.spec(Stage.CLOSED, identifier=A)
-        self.put("specs/archive/base/spec.md", archived)
-        self.put("specs/archive/base/delta/api.md", delta)
-        self.put("specs/main/api.md", main)
-        built = WorkspaceBuilder(self.validator).build([archived, main])
-        self.assertTrue(built.ok, built.diagnostics)
 
     def test_rename_syncs_live_and_current_refs_without_rewriting_historical_archive(self):
         from skills.engine3 import Serializer
@@ -370,24 +301,10 @@ Type: operation
         self.assertTrue(self.operations.load("login").ok)
 
         with self.assertRaises(Crash):
-            self.close(service=assemble_workspace(self.validator, InterruptedStorage(self.root, 1, journal_dir=".lightspec"))[0])
+            self.close(service=assemble_workspace(self.validator, InterruptedStorage(self.root, 1, journal_dir=".lightspec"), profile=self.profile)[0])
 
         self.bad(self.operations.load(), "storage.recovery_required")
 
-    def target_service(self, target, storage=None):
-        return assemble_workspace(self.validator, storage or self.storage,
-                          profile=self.operations.process.profile, target_main=target)[0]
-
-    def modified_delta(self, previous=A, body="Reviewed behavior."):
-        return f'''## Login {{id="{X}"}}
-Change: MODIFIED
-Parent: [API](ref:{H})
-Previous: [previous](ref:{previous})
-Source: [feature](ref:{F})
-Type: operation
-
-{body}
-'''.encode()
 
     def test_main_requires_accepted_result_and_has_no_standalone_write_api(self):
         self.assertFalse(hasattr(self.operations, "rebuild"))

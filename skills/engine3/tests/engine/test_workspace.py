@@ -6,15 +6,11 @@ from skills.engine3.core.models.common.builtins import ChangeKind
 
 from dataclasses import replace
 import unittest
-from unittest.mock import patch
 
 from skills.engine3 import (
-    DocumentFactory, DocumentValidator, Lexer, Parser, QueryError, SchemaCompiler, Serializer,
-    Source, WorkspaceBuilder, WorkspaceQueries,
+    DocumentValidator, Lexer, Parser, QueryError, SchemaCompiler, Serializer, Source, WorkspaceBuilder, WorkspaceQueries,
 )
-from skills.engine3.core.models.formats import PartInput
 from skills.engine3.core.models.workspace import DocumentInput, DeltaInput, IdentityDeclaration
-from skills.engine3.tests import test_formats as format_tests
 
 
 ROOT = "0000000000000001"
@@ -222,7 +218,6 @@ class IdentityTests(WorkspaceTestCase):
         self.assertEqual(result.workspace.views["main"].objects, {})
 
 
-
     def test_unversioned_distinct_objects_are_not_merged_by_title_or_path(self):
         copy = self.document(self.origin.path, Serializer().document(self.origin.tree))
         self.assert_codes(self.builder.build([self.origin], views={FEATURE_B: [copy]}), "workspace.identity_unproven")
@@ -250,7 +245,6 @@ Source: [Change](ref:{FEATURE_B})
         self.assertEqual(result.workspace.deltas, tuple(history))
         self.assertEqual(len(result.workspace.ids.declarations[ONE]), 2)
         self.assertIs(result.workspace.ids.declarations[ONE][0].span.source, added.tree.source)
-
 
 
     def test_addressed_removed_id_stays_occupied_without_replaying_or_resolving_old_refs(self):
@@ -427,33 +421,6 @@ class QueryTests(WorkspaceTestCase):
                     operation()
 
                 self.assertEqual(caught.exception.diagnostic.code, code)
-
-
-class PrototypeWorkspaceTests(format_tests.FormatTestCase):
-    """Четыре согласованных примера работают как связанный набор документов."""
-
-    def test_agreed_prototypes_resolve_links_and_support_context_queries(self):
-        definitions, examples = self.prototypes()
-        validator = DocumentValidator(self.compiler.compile(definitions).catalog)
-        documents = [DocumentInput(name + ".md", tree) for name, tree in examples.items()]
-        # В примерах Source и Based-on ведут к базовой фиче, показанной отдельно.
-        spec = Serializer().document(examples["spec"])
-        base = self.document(spec.replace("r3d7k2m9v8s4c6h5", "v2q5z8q4v8s3c6h5")
-                             .replace("Уточнение авторизации", "Базовая авторизация"))
-        documents.append(DocumentInput("archive/base/spec.md", base))
-        result = WorkspaceBuilder(validator).build(documents)
-        self.assertTrue(result.ok, [str(item) for item in result.diagnostics])
-        queries = WorkspaceQueries(result.workspace, "main")
-        login = "t6c9h2q4v8s3c6h5"
-        task = "d4n8w3q4v8s3c6h5"
-        incoming = queries.relations(login, direction="incoming", properties={"Implements"})
-        self.assertEqual([edge.source.identifier for edge in incoming], [task])
-        context = queries.context(task, properties={"Implements"})
-        self.assertEqual([item.object.identifier for item in context.objects], [task, login])
-        self.assertEqual(queries.search("login", formats={"contract"}, parts={"Element"}).items[0].object.identifier, login)
-        plan = queries.get("p4n8w3q4v8s3c6h5")
-        self.assertNotIn("Expected:", plan.text)
-        self.assertEqual([child.identifier for child in plan.children], [task])
 
 
 if __name__ == "__main__":

@@ -5,18 +5,18 @@ from skills.engine3.core.models.common.builtins import CHANGE_PROPERTY, PARENT_P
 from dataclasses import replace
 import unittest
 
-from skills.engine3 import DocumentValidator, Serializer, ProcessStateMachine
+from skills.engine3 import DocumentValidator, Serializer
 from skills.engine3.core.formats.controls import delta_eligible, process_controls
 from skills.engine3.core.models.formats import SchemaCatalog
-from skills.engine3.core.models.process import Event, TransitionRequest
-from skills.engine3.tests.test_formats import FormatTestCase, PROJECT
-from skills.engine3.tests import test_process as examples
+from skills.engine3.core.models.process import Event
+from skills.engine3.tests.support import EngineTestCase
+from skills.engine3.tests import support as examples
 
 
-class SddContractTests(FormatTestCase):
+class SddContractTests(EngineTestCase):
     def setUp(self):
         super().setUp()
-        self.definitions, _ = self.prototypes()
+        self.definitions = self.process_schemas()
 
     def validator(self, old=None, new=None, extra=None):
         definitions = [self.schema(Serializer().schema(tree).replace(old, new) if old else Serializer().schema(tree))
@@ -105,7 +105,7 @@ Details description.
 
 class CurrentMainTests(unittest.TestCase):
     def setUp(self):
-        self.example = examples.ProcessTests()
+        self.example = examples.ProcessTestCase()
         self.example.setUp()
 
     def test_current_main_is_authoritative_without_archived_delta_replay(self):

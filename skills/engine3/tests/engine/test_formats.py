@@ -1,44 +1,17 @@
 from __future__ import annotations
 
-from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from skills.engine3 import (
-    DocumentFactory, DocumentValidator, FormatLoader, Lexer, Parser,
-    SchemaCompiler, Serializer, Source,
-)
+from skills.engine3 import DocumentFactory, DocumentValidator, Serializer, Source
 from skills.engine3.core.identifiers import issue_id, valid_id
 from skills.engine3.core.models.formats import EnumType, PartInput
 from skills.engine3.core.models.syntax import (
     CodeBlockSyntax, ReferenceSyntax, StringSyntax, SymbolSyntax, ValueSyntax,
 )
-
-
-PROJECT = Path(__file__).resolve().parents[3]
-ROOT_ID = "0000000000000001"
-OTHER_ID = "0000000000000002"
-THIRD_ID = "0000000000000003"
-HEADER = '# Document {type=sample, id="' + ROOT_ID + '"}\n'
-SCHEMA = """{type=sample}
-kind: enum(a, b)
-
-# <text> {label=Root, identifiable, count=1, body=none}
-Type: kind {count=1}
-Name: text {count=0..1}
-Related: list(ref(sample.Item)) {count=0..1, when=Type:a}
-
-## <text> {label=Item, identifiable, count=0..*, body=required}
-Name: text {count=1}
-
-## Details {label=Details, count=1, body=required, when=Type:b}
-
-## Notes {label=Notes, count=0..1, body=required}
-"""
-REQUIREMENTS = """{type=requirements}
-# <text> {label=Header, identifiable, count=1, body=none}
-## <text> {label=Requirement, identifiable, count=1..*, body=required}
-"""
+from skills.engine3.tests.support import (
+    EngineTestCase, HEADER, OTHER_ID, ROOT_ID, SCHEMA, THIRD_ID,
+)
 
 
 def text(value):
@@ -49,91 +22,7 @@ def symbol(value):
     return ValueSyntax([SymbolSyntax(value)])
 
 
-class FormatTestCase(unittest.TestCase):
-    def setUp(self):
-        self.parser = Parser(Lexer())
-        self.compiler = SchemaCompiler()
-        self.loader = FormatLoader(self.parser)
-
-    def schema(self, value=SCHEMA):
-        result = self.parser.parse_schema(Source("schema.md", value))
-        self.assertTrue(result.ok, [str(item) for item in result.diagnostics])
-
-        return result.tree
-
-    def catalog(self, *values):
-        result = self.compiler.compile(self.schema(value) for value in (values or (SCHEMA,)))
-        self.assertTrue(result.ok, [str(item) for item in result.diagnostics])
-
-        return result.catalog
-
-    def document(self, value):
-        result = self.parser.parse_document(Source("document.md", value))
-        self.assertTrue(result.ok, [str(item) for item in result.diagnostics])
-
-        return result.tree
-
-    def validate(self, value, schema=SCHEMA):
-        return DocumentValidator(self.catalog(schema)).validate(self.document(value))
-
-    def assert_codes(self, result, *codes):
-        self.assertFalse(result.ok)
-        self.assertEqual({item.code for item in result.diagnostics}, set(codes),
-                         [str(item) for item in result.diagnostics])
-
-    def prototypes(self):
-        definitions, examples = [], {}
-
-        for name in ("spec", "plan", "testrun", "contracts"):
-            path = PROJECT / "engine2g" / f"02-{name}-prototype.md"
-            raw = path.read_text()
-
-            if name == "spec":
-                raw = raw.replace("Route: route {", "Route: engine.route {").replace("Status: status {", "Status: engine.stage {")
-
-            raw = "".join(line for line in raw.splitlines(True) if not line.startswith(("Based-on:", "Base-commit:")))
-            source = Source(path.name, raw)
-            loaded = self.loader.parse(source)
-            self.assertTrue(loaded.ok, [str(item) for item in loaded.diagnostics])
-            definitions.append(loaded.tree)
-            outer = self.document(source.text)
-
-            def blocks(parts):
-                for part in parts:
-                    yield from (item for item in part.body if isinstance(item, CodeBlockSyntax))
-                    yield from blocks(part.children)
-
-            example = next(item for item in blocks(outer.parts) if item.info == "markdown")
-            examples[name] = self.parser.parse_document(example.content_span).tree
-            self.assertIsNotNone(examples[name])
-
-        definitions.append(self.schema(REQUIREMENTS))
-
-        return definitions, examples
-
-
-class SchemaTests(FormatTestCase):
-    def test_prototype_schemas_and_examples_work_together_in_any_load_order(self):
-        definitions, examples = self.prototypes()
-
-        for ordered in (definitions, list(reversed(definitions))):
-            compiled = self.compiler.compile(ordered)
-            self.assertTrue(compiled.ok, [str(item) for item in compiled.diagnostics])
-            validator = DocumentValidator(compiled.catalog)
-
-            for name, example in examples.items():
-                with self.subTest(name=name):
-                    result = validator.validate(example)
-                    self.assertTrue(result.ok, [str(item) for item in result.diagnostics])
-                    self.assertTrue(result.bindings)
-
-                    if name != "spec":
-                        self.assertTrue(result.references)
-
-                    self.assertTrue(all(item.expected_type.targets for item in result.references))
-                    reparsed = self.document(Serializer().document(example))
-                    self.assertTrue(validator.validate(reparsed).ok)
-
+class SchemaTests(EngineTestCase):
     def test_registry_selection_and_original_error_coordinates(self):
         source = Source("format.md", "# Format\n\n## Registry\n\n```lightspec\n" + SCHEMA + "```\n")
         result = self.loader.parse(source)
@@ -248,7 +137,7 @@ class SchemaTests(FormatTestCase):
         self.assertTrue(self.compiler.compile([self.schema(no_reference + extra)]).ok)
 
 
-class DocumentTests(FormatTestCase):
+class DocumentTests(EngineTestCase):
     def test_values_annotations_ids_and_body_are_semantic_checks(self):
         cases = [
             (HEADER + 'Type: "a"\n', "doc.value_type"),
@@ -332,22 +221,8 @@ class DocumentTests(FormatTestCase):
         self.assert_codes(self.validate(HEADER + "Type: a\nRelated: " + unknown + ", " + unknown + "\n", scalar_schema),
                           "doc.value_type")
 
-    def test_all_contract_variants_and_own_body_requirement(self):
-        definitions, examples = self.prototypes()
-        catalog = self.compiler.compile(definitions).catalog
-        validator = DocumentValidator(catalog)
-        contract = examples["contracts"]
-        self.assertEqual(len(contract.parts[0].children), 4)
-        self.assertTrue(validator.validate(contract).ok)
-        model = contract.parts[0].children[-1]
-        model.body = []
-        self.assert_codes(validator.validate(contract), "doc.missing_body")
-        model.body = [contract.parts[0].body[0]]
-        model.children = []
-        self.assert_codes(validator.validate(contract), "doc.part_count")
 
-
-class CreationTests(FormatTestCase):
+class CreationTests(EngineTestCase):
     def setUp(self):
         super().setUp()
         self.validator = DocumentValidator(self.catalog())
@@ -447,30 +322,6 @@ class CreationTests(FormatTestCase):
         self.assertEqual(created.ids, (ROOT_ID, OTHER_ID))
         self.assertEqual(calls, [frozenset(), frozenset({ROOT_ID})])
         self.assertEqual(occupied, set())
-
-    def test_creation_of_all_prototype_examples_validates_and_roundtrips(self):
-        definitions, examples = self.prototypes()
-        validator = DocumentValidator(self.compiler.compile(definitions).catalog)
-        factory = DocumentFactory(validator, self.parser)
-        serializer = Serializer()
-
-        for example in examples.values():
-            validation = validator.validate(example)
-            bindings = {id(binding.part): binding.schema for binding in validation.bindings}
-
-            def request(part):
-                schema = bindings[id(part)]
-
-                return PartInput(schema.label, part.title.text,
-                    {prop.name.text: prop.value for prop in part.properties},
-                    "".join(item.raw if isinstance(item, CodeBlockSyntax) else item.text for item in part.body),
-                    [request(child) for child in part.children])
-
-            root = example.parts[0]
-            name = next(item.value.text for item in root.annotation.items if item.name.text == "type")
-            created = factory.create(name, request(root))
-            self.assertTrue(created.ok, [str(item) for item in created.diagnostics])
-            self.assertTrue(validator.validate(self.document(serializer.document(created.document))).ok)
 
 
 if __name__ == "__main__":

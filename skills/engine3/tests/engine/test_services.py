@@ -16,8 +16,8 @@ from skills.engine3.operations import (
     AddDeltaInput, ModifyDeltaInput, MoveDeltaInput, RemoveDeltaInput, OperationError,
     OperationResult, PreparedOperation, FileTransaction, FileSnapshot, FileChange, FileImage,
 )
-from skills.engine3.tests.test_formats import FormatTestCase
-from skills.engine3.tests import test_process as examples
+from skills.engine3.tests.support import EngineTestCase
+from skills.engine3.tests import support as examples
 
 
 class OutputTests(unittest.TestCase):
@@ -89,13 +89,13 @@ class ChangeInputTests(unittest.TestCase):
             MoveDeltaInput("a.md", None)
 
 
-class StageServiceTests(FormatTestCase):
-    doc = examples.ProcessTests.doc
-    spec = examples.ProcessTests.spec
+class StageServiceTests(EngineTestCase):
+    doc = examples.ProcessTestCase.doc
+    spec = examples.ProcessTestCase.spec
 
     def setUp(self):
         super().setUp()
-        definitions, _ = self.prototypes()
+        definitions = self.process_schemas()
         self.validator = DocumentValidator(self.compiler.compile(definitions).catalog)
 
     def test_checker_reuse_does_not_retain_failed_diagnostics_or_context(self):

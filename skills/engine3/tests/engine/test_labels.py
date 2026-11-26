@@ -9,7 +9,7 @@ from skills.engine3 import Serializer
 from skills.engine3.core.models.syntax import TextSyntax
 from skills.engine3.core.workspace.content import own_content_hash
 from skills.engine3.core.workspace.labels import synchronized
-from skills.engine3.tests import test_workspace as examples
+from skills.engine3.tests.engine import test_workspace as examples
 
 
 class LabelTests(examples.WorkspaceTestCase):

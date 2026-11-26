@@ -7,25 +7,20 @@ from __future__ import annotations
 
 from skills.engine3.core.models.common.builtins import ChangeKind, Stage
 
-import argparse
-import json
 import os
-from pathlib import Path
 import re
 import subprocess
-import sys
 import unittest
 
 from skills.engine3.adapters.assembly import assemble_workspace
 from skills.engine3 import DocumentValidator, Serializer
 from skills.engine3.core.models.process import Event, TransitionRequest
-from skills.engine3.operations import FileImage
-from skills.engine3.tests import test_operations as fixtures
+from skills.engine3.tests import support as fixtures
+from skills.engine3.tests.sdd.support import SddWorkspaceCase
 
 
-A, F, Q, H, X = fixtures.A, fixtures.F, fixtures.examples.Q, fixtures.H, fixtures.X
+A, F, Q, H, X = fixtures.A, fixtures.F, fixtures.Q, fixtures.H, fixtures.X
 Y, V, HB, Z, HC, W, ADDF, ADDQ, TR, BR, LEAF = (f"{i:016x}" for i in range(201, 212))
-RESULTS = []
 TREE = '''{type=tree}
 # <text> {label=Header, identifiable, count=1, body=required}
 Source: ref(spec) {count=1}
@@ -39,11 +34,11 @@ Source: ref(spec) {count=1}
 
 class GitMergeTests(unittest.TestCase):
     def setUp(self):
-        self.fixture = fixtures.OperationTests()
+        self.fixture = SddWorkspaceCase()
         self.fixture.setUp()
         self.addCleanup(self.fixture.doCleanups)
         self.root = self.fixture.root
-        definitions, _ = self.fixture.prototypes()
+        definitions = self.fixture.process_schemas()
         compiled = self.fixture.compiler.compile([*definitions, self.fixture.schema(TREE)])
         self.assertTrue(compiled.ok, compiled.diagnostics)
         self.validator = DocumentValidator(compiled.catalog)
@@ -147,7 +142,7 @@ Deep description.
         self.fixture.put(active + '/plan.md', self.fixture.plan(
             feature=feature, identifier=plan, task=task, status="done", implements=sorted(implements)))
         text = Serializer().document(self.fixture.report(feature=feature, task=task).tree)
-        self.fixture.put(active + '/testrun.md', text.replace(fixtures.examples.R, report).encode())
+        self.fixture.put(active + '/testrun.md', text.replace(fixtures.R, report).encode())
 
     def merge(self, left, right):
         self.branch('left', F, left)
@@ -176,14 +171,12 @@ Deep description.
         self.closed_view = self.service.load("left").workspace.views[F]
         self.good(self.service.execute('close-merged-left', 'left', TransitionRequest(Event.CLOSE, confirmed=True)))
 
-    def finish(self, note):
+    def finish(self):
         self.good(self.operations.validate_workspace())
         self.git('add', '--all', '--', 'specs')
         self.git('commit', '-m', 'resolved with explicit target main')
         self.assertEqual(len(self.git('rev-list', '--parents', '-n', '1', 'HEAD').stdout.split()), 3)
         self.assertFalse(self.git('status', '--porcelain').stdout)
-        self.result.update(close_succeeded=True, written_main_valid=True, note=note)
-        RESULTS.append(self.result)
 
         return self.operations.load().workspace.views["main"]
 
@@ -192,13 +185,13 @@ Deep description.
                    {'api.md': self.record(ChangeKind.MODIFIED, Y, feature=Q, body='Right behavior.')})
         self.assertTrue(self.result['git_clean'])
         self.close()
-        view = self.finish('Independent child changes survive apply(T, D).')
+        view = self.finish()
         self.assertEqual((view.objects[X].source, view.objects[Y].source, view.objects[H].source), (F, Q, A))
 
     def test_parallel_additions_keep_distinct_ids(self):
         self.merge({'api.md': self.record(ChangeKind.ADDED, ADDF)}, {'api.md': self.record(ChangeKind.ADDED, ADDQ, feature=Q)})
         self.close()
-        view = self.finish('Insertion text conflicts are resolved on close from independent ADDED records.')
+        view = self.finish()
         self.assertIn(ADDF, view.live)
         self.assertIn(ADDQ, view.live)
 
@@ -208,7 +201,7 @@ Deep description.
         self.close(expected_error='delta.missing_object')
         (self.root / 'specs/new/left/delta/api.md').unlink()
         self.close()
-        view = self.finish('Agent removes an already satisfied REMOVED; no implicit delta replay.')
+        view = self.finish()
         self.assertNotIn(X, view.live)
 
     def test_move_same_object_can_merge_cleanly_into_duplicate_ids(self):
@@ -218,14 +211,14 @@ Deep description.
         self.close(expected_error='delta.previous')
         self.fixture.put('specs/new/left/delta/b.md', self.record(ChangeKind.MOVE, X, parent=HB, previous=Q).encode())
         self.close()
-        view = self.finish('Git misses cross-file duplicate ID; workspace check detects it, agent chooses placement.')
+        view = self.finish()
         self.assertEqual(view.objects[X].parent_id, HB)
         self.assertEqual(view.objects[X].document.path, 'b.md')
 
     def test_moves_of_different_children_keep_both_placements(self):
         self.merge({'b.md': self.record(ChangeKind.MOVE, X, parent=HB)}, {'c.md': self.record(ChangeKind.MOVE, Y, parent=HC, feature=Q)})
         self.close()
-        view = self.finish('Independent moves preserve both placements without changing parent Source.')
+        view = self.finish()
         self.assertEqual((view.objects[X].parent_id, view.objects[Y].parent_id), (HB, HC))
         self.assertEqual((view.objects[H].source, view.objects[HB].source, view.objects[HC].source), (A, A, A))
 
@@ -233,19 +226,11 @@ Deep description.
         self.merge({'tree.md': self.record(ChangeKind.REMOVED, BR, parent=TR)},
                    {'tree.md': self.record(ChangeKind.MODIFIED, LEAF, parent=BR, feature=Q, body='Remote deep change.', level=4, typed=False)})
         self.close()
-        view = self.finish('Current mechanics remove the changed descendant; agent must review, parent Source does not propagate.')
+        view = self.finish()
         self.assertTrue(self.closed_view.objects[LEAF].removed)
         self.assertEqual(self.closed_view.objects[LEAF].source, Q)
         self.assertNotIn(LEAF, view.live)
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--report', type=Path)
-    args = parser.parse_args()
-    result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(GitMergeTests))
-
-    if args.report and result.wasSuccessful():
-        args.report.write_text(json.dumps(RESULTS, ensure_ascii=False, indent=2) + '\n')
-
-    sys.exit(0 if result.wasSuccessful() else 1)
+    unittest.main()

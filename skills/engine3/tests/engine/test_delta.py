@@ -10,7 +10,6 @@ from skills.engine3 import (
 )
 from skills.engine3.core.models.common.builtins import ChangeKind
 from skills.engine3.core.models.workspace import DocumentInput
-from skills.engine3.tests import test_formats as format_tests
 
 
 A, F, G, Q = (f"{value:016x}" for value in (101, 102, 103, 104))
@@ -105,7 +104,6 @@ class DeltaCase(unittest.TestCase):
         self.assertIn(code, {item.code for item in result.diagnostics}, [str(item) for item in result.diagnostics])
 
 
-
 class MatrixTests(DeltaCase):
     def test_minimal_matrix_and_no_context_header(self):
         examples = [
@@ -143,6 +141,27 @@ class MatrixTests(DeltaCase):
 
 
 class ApplyTests(DeltaCase):
+    def test_changed_discriminator_revalidates_conditional_children(self):
+        schema = DOCS.replace("# <text>", "kind: enum(simple, detailed)\n# <text>", 1)
+        schema = schema.replace("Name: text {count=0..1}", "Type: kind {count=1}")
+        schema += "\n### Details {label=Details, count=1, body=required, when=Type:detailed}\n"
+        definitions = [self.parser.parse_schema(Source("schema", value)).tree for value in (SPEC, schema)]
+        compiled = SchemaCompiler().compile(definitions)
+        self.assertTrue(compiled.ok, compiled.diagnostics)
+        validator = DocumentValidator(compiled.catalog)
+        original = self.document("h.md", block(H, "Header") + block(X, "X", parent=H, extra="Type: simple\n"))
+        built = WorkspaceBuilder(validator).build([self.spec_a, self.spec_f, original])
+        self.assertTrue(built.ok, built.diagnostics)
+        delta = block(X, "X", parent=H, feature=F, change=ChangeKind.MODIFIED,
+                      previous=A, extra="Type: detailed\n")
+        applier = DeltaApplier(validator)
+        invalid = applier.apply(built.workspace, F, [self.document("h.md", delta)])
+        self.assert_error(invalid, "doc.part_count")
+        valid = applier.apply(built.workspace, F, [self.document("h.md", delta + "### Details\n\nRequired data.\n")])
+        view = self.assert_ok(valid)
+        self.assertEqual(view.objects[X].part.children[0].title.text, "Details")
+        self.assertEqual(view.objects[H].source, A)
+
     def test_modify_without_ancestors_preserves_independent_sources_and_input(self):
         before = Serializer().document(self.doc_h.tree)
         delta = self.document("h.md", block(X, "Renamed", parent=H, feature=F, change=ChangeKind.MODIFIED, previous=A, body="Changed."))
@@ -408,43 +427,6 @@ Implements: list(ref(docs.Item)) {count=1}
         self.assertTrue(context.objects[-1].removed)
         self.assertTrue(context.relations[0].target_removed)
         self.assertNotIn(X, [hit.object.identifier for hit in queries.search("X").items])
-
-
-
-
-class PrototypeDeltaTests(format_tests.FormatTestCase):
-    """Применение к настоящему прототипу contract с enum/when и обязательными Fields."""
-
-    def test_contract_new_variant_requires_its_own_conditional_sections(self):
-        definitions, examples = self.prototypes()
-        validator = DocumentValidator(self.compiler.compile(definitions).catalog)
-        source = "v2q5z8q4v8s3c6h5"
-        feature = "r3d7k2m9v8s4c6h5"
-        header = "b4n8w3q4v8s3c6h5"
-        login = "t6c9h2q4v8s3c6h5"
-        base_spec = self.document(Serializer().document(examples["spec"]).replace(feature, source))
-        documents = [DocumentInput("spec.md", examples["spec"]), DocumentInput("base/spec.md", base_spec),
-                     DocumentInput("contract.md", examples["contracts"])]
-        built = WorkspaceBuilder(validator).build(documents)
-        self.assertTrue(built.ok, built.diagnostics)
-        text = f"""## login {{id="{login}"}}
-Change: MODIFIED
-Parent: [API](ref:{header})
-Previous: [base](ref:{source})
-Source: [feature](ref:{feature})
-Type: model
-
-Модель входа.
-"""
-        applier = DeltaApplier(validator)
-        invalid = applier.apply(built.workspace, feature, [DocumentInput("contract.md", self.document(text))])
-        self.assertFalse(invalid.ok)
-        self.assertIn("doc.part_count", {item.code for item in invalid.diagnostics})
-        text += "\n### Fields\n\n| Поле | Тип |\n|---|---|\n| token | text |\n"
-        valid = applier.apply(built.workspace, feature, [DocumentInput("contract.md", self.document(text))])
-        self.assertTrue(valid.ok, [str(item) for item in valid.diagnostics])
-        self.assertEqual(valid.workspace.views[feature].objects[login].part.children[0].title.text, "Fields")
-        self.assertEqual(valid.workspace.views[feature].objects[header].source, source)
 
 
 if __name__ == "__main__":

@@ -8,15 +8,12 @@ import unittest
 
 from skills.engine3 import Lexer, Parser, Serializer, Source
 from skills.engine3.core.models.syntax import (
-    CodeBlockSyntax, ConditionSyntax, CountSyntax, DocumentSyntax, ListTypeSyntax,
-    NamedTypeSyntax, PartSyntax, PropertySyntax, ReferenceSyntax, StringSyntax, SymbolSyntax,
-    TextSyntax, ValueSyntax,
+    CodeBlockSyntax, ConditionSyntax, CountSyntax, DocumentSyntax, ListTypeSyntax, NamedTypeSyntax, PartSyntax, PropertySyntax, StringSyntax, SymbolSyntax, TextSyntax, ValueSyntax,
 )
 from skills.engine3.core.syntax import LexMode, TokenKind
 
 
-FIXTURES = Path(__file__).parent / "fixtures"
-PROJECT = Path(__file__).resolve().parents[3]
+FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
 
 
 def meaning(value):
@@ -270,22 +267,6 @@ class SyntaxTests(unittest.TestCase):
         self.assertTrue(parser.parse_document(Source("three", "# Three\nP: symbol\n")).ok)
         self.assertEqual(lexer.modes, [LexMode.DOCUMENT, LexMode.SCHEMA, LexMode.DOCUMENT])
 
-    def test_agreed_registry_prototypes_parse_and_roundtrip(self):
-        for name in ["spec", "plan", "testrun", "contracts"]:
-            with self.subTest(name=name):
-                path = PROJECT / "engine2g" / f"02-{name}-prototype.md"
-                outer = Source(path.name, path.read_text())
-                document = self.parser.parse_document(outer)
-                self.assertTrue(document.ok, [str(item) for item in document.diagnostics])
-                registry = next(part for part in walk(document.tree.parts) if part.title.text == "Registry")
-                blocks = [fragment for fragment in registry.body
-                          if isinstance(fragment, CodeBlockSyntax) and fragment.info == "lightspec"]
-                self.assertEqual(len(blocks), 1)
-                result = self.parser.parse_schema(blocks[0].content_span)
-                self.assertTrue(result.ok, [str(item) for item in result.diagnostics])
-                self.assertIs(result.tree.span.source, outer)
-                rendered = self.serializer.schema(result.tree)
-                self.assertEqual(meaning(result.tree), meaning(self.schema(rendered)))
 
     def test_created_tree_and_edited_values_serialize(self):
         prop = PropertySyntax(SymbolSyntax("Expected"), ValueSyntax([StringSyntax("Привет, мир")]))

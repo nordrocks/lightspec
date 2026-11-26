@@ -17,12 +17,11 @@ from skills.engine3.adapters.assembly import assemble_workspace
 from skills.engine3.adapters.cli import main
 from skills.engine3.adapters.inputs import load_catalog
 from skills.engine3 import Lexer, Parser, Source
-from skills.engine3.core.models.syntax import CodeBlockSyntax
 from skills.engine3.operations import FileChange, FileImage, FileTransaction
 from skills.filetx.tests.test_storage import Crash, InterruptedStorage
 
 
-PROJECT = Path(__file__).resolve().parents[3]
+PROJECT = Path(__file__).resolve().parents[4]
 FORMATS = PROJECT / "skills/formats"
 SPEC = {"label": "Header", "title": "Login", "children": [
     {"label": "Context", "body": "Вход требует второго фактора."},
@@ -219,6 +218,47 @@ class CLITests(unittest.TestCase):
         self.assertEqual((graph_element["parent"], graph_element["source"]), (contract[0], feature))
         self.assertFalse((self.target_export / ".lightspec").exists())
 
+    def test_requirement_scenarios_and_contract_links_need_task_coverage_in_both_routes(self):
+        project_root = self.root
+        for route in Route:
+            with self.subTest(route=route):
+                self.root = project_root / route.value
+                self.root.mkdir()
+                feature = self.new(route)["data"]["ids"][0]
+                element = self.add_contract()["data"]["ids"][1]
+                requirement = self.run_cli("delta", "--feature", "login", "--path", "auth/requirements.md",
+                    "--input", "-", payload=f'''# Login rules {{type=requirements}}
+
+Rules for opening sessions.
+
+## Second factor
+
+### Accepted code
+Contracts: [login](ref:{element})
+
+The session opens after a valid code.
+''')["data"]["ids"][1]
+                if route == Route.FULL:
+                    self.transition("approve-spec", True)
+                task = self.plan(element)["data"]["ids"][1]
+                before = self.files()
+                rejected = self.transition("approve-plan", True, ok=False)
+                self.assertIn("profile.coverage", {item["code"] for item in rejected["diagnostics"]})
+                self.assertEqual(self.files(), before)
+                plan = self.root / "specs/new/login/plan.md"
+                plan.write_text(plan.read_text().replace(f"(ref:{element})",
+                    f"(ref:{element}), [Second factor](ref:{requirement})"))
+                self.transition("approve-plan", True)
+                self.report(task)
+                self.transition("complete")
+                self.transition("close", True)
+                self.run_cli("validate", "--workspace")
+                knowledge = self.run_cli("get", requirement)["data"]
+                self.assertEqual(self.source(knowledge["objects"][0]), feature)
+                self.assertIn({"from": requirement, "to": element,
+                    "property": "requirements.Scenario.Contracts", "target_removed": False}, knowledge["relations"])
+                self.assertTrue((self.root / "specs/main/auth/requirements.md").is_file())
+
     def test_quick_cycle_without_delta_and_safe_repeat(self):
         self.new(Route.QUICK)
         ids = self.plan()["data"]["ids"]
@@ -378,39 +418,6 @@ class CLITests(unittest.TestCase):
         schema = self.run_cli("schema")
         self.assertEqual(set(schema["data"]), {"spec", "plan", "testrun", "requirements", "contract", "domain-docs", "project-doc", "adr"})
 
-    def test_working_format_examples_validate_against_their_own_registries(self):
-        validator = load_catalog(FORMATS)
-        parser = Parser(Lexer())
-
-        for path in sorted(FORMATS.glob("*.md")):
-            if "```lightspec" not in path.read_text():
-                continue
-
-            parsed = parser.parse_document(Source(str(path), path.read_text()))
-            self.assertTrue(parsed.ok, parsed.diagnostics)
-
-            def blocks(part):
-                yield from [item for item in part.body if isinstance(item, CodeBlockSyntax) and item.info == "markdown"]
-
-                for child in part.children:
-                    yield from blocks(child)
-
-            examples = [block for root in parsed.tree.parts for block in blocks(root)]
-            self.assertTrue(examples, path)
-
-            for example in examples:
-                document = parser.parse_document(example.content_span)
-                self.assertTrue(document.ok, document.diagnostics)
-                checked = validator.validate(document.tree)
-                self.assertTrue(checked.ok, [str(item) for item in checked.diagnostics])
-
-        alternate = Path(self.temp.name) / "tilde-formats"
-        alternate.mkdir()
-
-        for path in FORMATS.glob("*.md"):
-            (alternate / path.name).write_bytes(path.read_text().replace("```", "~~~").replace("\n", "\r").encode())
-
-        self.assertEqual(set(load_catalog(alternate).catalog.schemas), set(validator.catalog.schemas))
 
     def test_invalid_profile_is_reported_before_any_managed_write(self):
         profile = Path(self.temp.name) / "bad-profile.json"
@@ -490,37 +497,6 @@ class CLITests(unittest.TestCase):
         self.run_cli("create", "--feature", "login", "testrun", "--input", "-", payload=report)
         self.assertNotIn("Plan:", (self.root / "specs/new/login/testrun.md").read_text())
 
-    def test_authoring_finds_renamed_controls_without_material_parent_links(self):
-        formats = Path(self.temp.name) / "renamed-formats"
-        shutil.copytree(PROJECT / "examples/minimal-sdd/formats", formats)
-
-        for path in formats.glob("*.md"):
-            raw = path.read_text().replace("\nStatus:", "\nProgress:").replace("\nRoute:", "\nTrack:")
-            path.write_text(raw)
-
-        profile = Path(self.temp.name) / "renamed-profile.md"
-        profile.write_text((PROJECT / "examples/minimal-sdd/profile.md").read_text()
-                           .replace('.Status"', '.Progress"').replace('.Route"', '.Track"'))
-        flags = ["--formats", str(formats), "--profile", str(profile)]
-        self.run_cli(*flags, "new", "--feature", "renamed", "--input", "-", *self.write_args(), payload=SPEC)
-        root = self.root / "specs/new/renamed"
-        self.assertIn("Track: full", (root / "spec.md").read_text())
-        self.run_cli(*flags, "transition", "--feature", "renamed", "approve-spec", "--confirmed", *self.write_args())
-        plan = {"label": "Header", "title": "Plan", "children": [
-            {"label": "TechnicalSolution", "body": "Use a function."},
-            {"label": "Tasks", "children": [{"label": "Task", "title": "Work", "body": "Implement.",
-                "properties": {"Progress": {"symbol": "done"}, "Expected": "Output.", "Review": "Run."}}]}]}
-        created = self.run_cli(*flags, "create", "--feature", "renamed", "plan", "--input", "-", *self.write_args(), payload=plan)
-        self.assertNotIn("Spec:", (root / "plan.md").read_text())
-        self.run_cli(*flags, "transition", "--feature", "renamed", "approve-plan", "--confirmed", *self.write_args())
-        report = {"label": "Header", "title": "Results", "children": [{"label": "Check", "title": "Verified", "body": "Ran.",
-            "properties": {"Task": {"ref": created["data"]["ids"][1]}, "Result": {"symbol": "passed"}, "Ran": "today"}}]}
-        self.run_cli(*flags, "create", "--feature", "renamed", "testrun", "--input", "-", *self.write_args(), payload=report)
-        self.assertNotIn("Plan:", (root / "testrun.md").read_text())
-        self.run_cli(*flags, "transition", "--feature", "renamed", "complete", *self.write_args())
-        self.run_cli(*flags, "transition", "--feature", "renamed", "close", "--confirmed", *self.write_args())
-        self.assertIn("Progress: CLOSED", (self.root / "specs/archive/renamed/spec.md").read_text())
-        self.run_cli(*flags, "graph")
 
     def test_directory_entry_point_survives_copying_outside_repository(self):
         installed = Path(self.temp.name) / "installed skills"

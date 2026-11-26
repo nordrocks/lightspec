@@ -301,10 +301,18 @@ Previous == текущий Source, занятость ID, родителей, т
 ## Проверка
 
 ```sh
-python3 -m unittest discover -s skills/engine3/tests -v
+python3 -m unittest discover -s skills/engine3/tests/engine -v
+python3 -m unittest discover -s skills/engine3/tests/sdd -v
 python3 -m unittest discover -s skills/filetx/tests -v
 python3 -m skills.engine3.tests.check_grammar
 ```
+
+В engine3 две группы тестов. `tests/engine` проверяет механизмы движка
+на самостоятельных схемах и профиле из `tests/support.py`, без чтения
+форматов SDD, примеров или архивов. `tests/sdd` проверяет интеграцию
+с актуальными `skills/formats/` и `skills/profiles/default.md`.
+Обе группы вместе запускаются через `python3 -m unittest discover -s skills/engine3/tests`.
+Тесты `filetx` проверяют отдельную библиотеку файловых транзакций.
 
 Типы рабочего кода engine3 проверяются отдельно в строгом режиме:
 
@@ -330,13 +338,13 @@ python3 -m mypy --config-file skills/engine3/mypy.ini
 Проверяются синтаксис/Registry, обратная сборка и исходные позиции,
 контракты SDD/Source, единый индекс, ID/ссылки, все операции delta,
 профили, full/quick, подготовка/повтор/восстановление файловых операций,
-CLI и установка вне репозитория. Старые тесты базы/истории остаются в снимке.
+CLI и установка вне репозитория.
 Интеграционные Git-тесты создают временные репозитории и не используют
 рабочий Git-каталог проекта. Для них нужен локальный Git; сам движок его
-не вызывает. Отдельный прогон с JSON-отчётом:
+не вызывает. Отдельный прогон:
 
 ```sh
-python3 -m skills.engine3.tests.test_git_merges --report /tmp/git-results.json
+python3 -m skills.engine3.tests.sdd.test_git_merges
 ```
 
 ## Профили правил
@@ -344,7 +352,6 @@ python3 -m skills.engine3.tests.test_git_merges --report /tmp/git-results.json
 Registry описывает структуру, enum и ref; профиль задаёт дополнительные
 условия прямых переходов. CLI загружает [default.md](../profiles/default.md) по умолчанию.
 Другой Markdown/JSON-файл выбирается глобальным `--profile <path>`.
-Для учебного набора из трёх форматов используется `examples/minimal-sdd/profile.md`.
 
 В профиле только `version: 1` и `guards`. Guard содержит `before`, необязательный
 `when` и одну или несколько операций:

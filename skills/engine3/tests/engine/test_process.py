@@ -1,4 +1,4 @@
-"""Сквозные переходы по реальным Registry, покрытия и результаты ручных проверок."""
+"""Таблица переходов, проверки материалов и подключение guards на тестовых схемах."""
 
 from skills.engine3.core.models.common.builtins import ChangeKind
 
@@ -6,121 +6,11 @@ from dataclasses import replace
 import unittest
 
 from skills.engine3 import DocumentValidator, Serializer, ProcessStateMachine, WorkspaceBuilder
-from skills.engine3.core.models.process import (
-    Event, Route, Stage, StageEvidence, TransitionRequest,
-)
-from skills.engine3.core.models.workspace import DocumentInput
-from skills.engine3.tests.test_formats import FormatTestCase, PROJECT
-from skills.engine3.adapters.inputs import load_profile
+from skills.engine3.core.models.process import Event, Route, Stage, StageEvidence
+from skills.engine3.tests.support import ProcessTestCase, process_profile, F, A, H, X, P2, T2
 
 
-F, A, Q, H, X, P, T, R, P2, T2 = (f"{value:016x}" for value in range(101, 111))
-
-
-class ProcessTests(FormatTestCase):
-    def setUp(self):
-        super().setUp()
-        definitions, _ = self.prototypes()
-        self.validator = DocumentValidator(self.compiler.compile(definitions).catalog)
-        self.machine = ProcessStateMachine(self.validator, load_profile(PROJECT / "skills/profiles/default.md", self.validator))
-        empty = WorkspaceBuilder(self.validator).build([])
-        self.assertTrue(empty.ok, empty.diagnostics)
-
-    def doc(self, path, text):
-        return DocumentInput(path, self.document(text))
-
-    def spec(self, stage=Stage.DRAFT, route=Route.FULL, identifier=F):
-        return self.doc(f"features/{identifier}/spec.md", f'''# Feature {{type=spec, id="{identifier}"}}
-Route: {route}
-Status: {stage}
-
-## Контекст
-
-Исправить поведение.
-
-## Границы
-
-Проверить результат.
-''')
-
-    def plan(self, *, feature=F, identifier=P, task=T, status="pending", implements=()):
-        links = ""
-
-        if implements:
-            links = "Implements: " + ", ".join(f"[object](ref:{item})" for item in implements) + "\n"
-
-        return self.doc(f"features/{feature}/plan-{identifier}.md", f'''# Plan {{type=plan, id="{identifier}"}}
-
-## Техническое решение
-
-Использовать существующий обработчик.
-
-## Tasks
-
-### Implementation {{id="{task}"}}
-Status: {status}
-{links}Expected: "Ожидаемое поведение."
-Review: "Проверить вручную."
-
-Настройка обработчика нужна для выполнения изменения.
-''')
-
-    def report(self, *, feature=F, task=T, result="passed", duplicate=False, empty=False):
-        check = f'''## Manual review
-Task: [task](ref:{task})
-Result: {result}
-Ran: "2026-11-20T12:00:00+01:00"
-
-Проверено вручную, результат соответствует ожиданию.
-'''
-
-        return self.doc(f"features/{feature}/testrun.md", f'# Results {{type=testrun, id="{R}"}}\n\n'
-                        + ("" if empty else check * (2 if duplicate else 1)))
-
-    def contract(self, feature=F, added=False):
-        operation = "Change: ADDED\n" if added else ""
-        parent = f"Parent: [API](ref:{H})\n" if added else ""
-
-        return self.doc("api.md", f'''# API {{type=contract, id="{H}"}}
-{operation}Source: [feature](ref:{feature})
-
-Описание API.
-
-## Login {{id="{X}"}}
-{operation}{parent}Source: [feature](ref:{feature})
-Type: operation
-
-Вход пользователя.
-''')
-
-    def evidence(self, **values):
-        return replace(StageEvidence(), **values)
-
-    def prepare(self, spec, event, evidence=None, confirmed=True):
-        return self.machine.prepare(spec, TransitionRequest(event, confirmed), evidence=evidence)
-
-    def good(self, result, stage):
-        self.assertTrue(result.ok, [str(item) for item in result.diagnostics])
-        self.assertEqual(result.transition.after, stage)
-        self.assertTrue(self.validator.validate(result.transition.spec.tree).ok)
-
-        return result.transition
-
-    def bad(self, result, *codes):
-        self.assertFalse(result.ok)
-        self.assertIsNone(result.transition)
-        self.assertTrue(set(codes) <= {item.code for item in result.diagnostics},
-                        [str(item) for item in result.diagnostics])
-
-    def archive(self):
-        archived = self.spec(Stage.CLOSED, identifier=A)
-        main = self.contract(A)
-        history = archived
-        built = WorkspaceBuilder(self.validator).build([archived, main])
-        self.assertTrue(built.ok, built.diagnostics)
-
-        return self.evidence(main=(main,), completed=(history,))
-
+class ProcessTests(ProcessTestCase):
     def test_full_route_without_delta_and_manual_testrun(self):
         spec = self.spec()
 
@@ -231,7 +121,6 @@ Type: operation
     def test_closing_repeats_checks_and_does_not_trust_implemented_status(self):
         self.bad(self.prepare(self.spec(Stage.IMPLEMENTED), Event.CLOSE,
             self.evidence(plan=self.plan(status="done"), testrun=self.report(result="failed"))), "profile.equals")
-
 
 
     def test_removed_element_is_a_valid_coverage_target(self):
@@ -356,14 +245,13 @@ Source: [feature](ref:{F})
                 replace(package, plan=self.plan(implements=(X,)))), Stage.PLAN_APPROVED)
 
     def test_cascade_requires_coverage_for_each_eligible_removed_target(self):
-        # Расширяем лишь тестовую схему. Согласованный прототип plan в repo
-        # сохраняет прежние ограничения целей Implements.
-        definitions, _ = self.prototypes()
+        # Покрытие проверяется по целям ref, объявленным тестовой схемой.
+        definitions = self.process_schemas()
         definitions = [self.schema(Serializer().schema(tree).replace(
             "ref(requirements.Requirement, contract.Element)",
             "ref(requirements.Requirement, contract.Element, contract.Header)")) for tree in definitions]
         self.validator = DocumentValidator(self.compiler.compile(definitions).catalog)
-        self.machine = ProcessStateMachine(self.validator, load_profile(PROJECT / "skills/profiles/default.md", self.validator))
+        self.machine = ProcessStateMachine(self.validator, process_profile(self.validator))
         evidence = self.archive()
         delta = self.doc("api.md", f'''# API {{type=contract, id="{H}"}}
 Change: REMOVED

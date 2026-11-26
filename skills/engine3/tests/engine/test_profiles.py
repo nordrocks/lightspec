@@ -5,18 +5,14 @@ import json
 import unittest
 
 from skills.engine3 import DocumentValidator, Serializer, ProcessStateMachine, WorkspaceBuilder
-from skills.engine3.adapters.inputs import load_catalog, load_profile
-from skills.engine3.core.formats.controls import process_controls
 from skills.engine3.core.models.common import Source
 from skills.engine3.core.models.common.builtins import ENGINE_TYPES, ChangeKind, Stage, Route
-from skills.engine3.core.models.delta import DeltaBatch
 from skills.engine3.core.models.process import Event, TransitionRequest
 from skills.engine3.core.models.workspace import DocumentInput
 from skills.engine3.core.models.syntax import DocumentSyntax
 from skills.engine3.core.profiles import ProfileCompiler, ProfileLoader, ProfileEvaluator, RuleContext
-from skills.engine3.tests.test_formats import FormatTestCase, PROJECT
-from skills.engine3.tests import test_process as process_examples
-from skills.engine3.tests.test_process import A, F, H, X, P, T, R
+from skills.engine3.tests.support import EngineTestCase
+from skills.engine3.tests import support as process_examples
 
 TARGETS = '''{type=inventory}
 kind: enum(active, retired)
@@ -35,7 +31,7 @@ Note: text {count=0..1}
 IDS = [f'{value:016x}' for value in range(301, 311)]
 
 
-class ProfileTests(FormatTestCase):
+class ProfileTests(EngineTestCase):
     def setUp(self):
         super().setUp()
         self.catalog_ = self.catalog(TARGETS, SOURCES)
@@ -253,7 +249,7 @@ class ProfileTests(FormatTestCase):
 
 class ProfileProcessTests(unittest.TestCase):
     def setUp(self):
-        self.example = process_examples.ProcessTests()
+        self.example = process_examples.ProcessTestCase()
         self.example.setUp()
         self.validator = self.example.validator
 
@@ -272,13 +268,13 @@ class ProfileProcessTests(unittest.TestCase):
 
     def test_renamed_stage_route_task_and_check_properties_work(self):
         example = self.example
-        definitions, _ = example.prototypes()
+        definitions = example.process_schemas()
         definitions = [example.schema(Serializer().schema(tree).replace('Status:', 'State:').replace('Route:', 'Path:')
             .replace('Task:', 'Work:').replace('Result:', 'Outcome:')) for tree in definitions]
         validator = DocumentValidator(example.compiler.compile(definitions).catalog)
-        raw = (PROJECT / 'skills/profiles/default.md').read_text().replace('.Status"', '.State"').replace('.Route"', '.Path"')
-        raw = raw.replace('.Task"', '.Work"').replace('.Result"', '.Outcome"')
-        profile = ProfileLoader(validator.catalog).parse(Source('profile', raw))
+        profile = ProfileCompiler(validator.catalog).compile({'version': 1, 'guards': [
+            {'before': ['complete'], 'equals': {'plan.Task.State': 'done', 'testrun.Check.Outcome': 'passed'},
+             'coverage': {'testrun.Check.Work': '1'}}]})
         self.assertTrue(profile.ok, profile.diagnostics)
         machine = ProcessStateMachine(validator, profile.profile)
 
@@ -294,7 +290,7 @@ class ProfileProcessTests(unittest.TestCase):
 
     def test_missing_ambiguous_optional_controls_are_schema_errors_before_transition(self):
         example = self.example
-        definitions, _ = example.prototypes()
+        definitions = example.process_schemas()
 
         for replacement in ('Status: text {count=1}', 'Status: engine.stage {count=0..1}',
                             'Status: engine.stage {count=1}\nOther: engine.stage {count=1}'):
@@ -306,7 +302,7 @@ class ProfileProcessTests(unittest.TestCase):
 
     def test_profile_from_another_catalog_is_rejected_instead_of_empty_selections(self):
         example = self.example
-        definitions, _ = example.prototypes()
+        definitions = example.process_schemas()
         other = DocumentValidator(example.compiler.compile(definitions).catalog)
         machine = ProcessStateMachine(other, example.machine.profile)
         result = machine.prepare(example.spec(), TransitionRequest(Event.APPROVE_SPEC, True), evidence=example.evidence())
@@ -328,24 +324,3 @@ class ProfileProcessTests(unittest.TestCase):
         result = example.prepare(example.spec(Stage.SPEC_APPROVED), Event.APPROVE_PLAN,
                                  replace(evidence, plan=example.plan()))
         self.assertTrue(result.ok, result.diagnostics)
-
-    def test_minimal_registry_profile_supports_full_and_quick(self):
-        validator = load_catalog(PROJECT / 'examples/minimal-sdd/formats')
-        profile = load_profile(PROJECT / 'examples/minimal-sdd/profile.md', validator)
-        machine = ProcessStateMachine(validator, profile)
-        example = self.example
-
-        for route in (Route.FULL, Route.QUICK):
-            spec = example.spec(route=route)
-            events = [Event.APPROVE_PLAN, Event.COMPLETE, Event.CLOSE]
-
-            if route == Route.FULL:
-                events.insert(0, Event.APPROVE_SPEC)
-
-            for event in events:
-                result = machine.prepare(spec, TransitionRequest(event, True), evidence=example.evidence(
-                    plan=example.plan(status='done'), testrun=example.report()))
-                self.assertTrue(result.ok, result.diagnostics)
-                spec = result.transition.spec
-
-            self.assertEqual(result.transition.after, Stage.CLOSED)

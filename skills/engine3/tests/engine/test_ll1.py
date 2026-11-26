@@ -7,7 +7,6 @@ from pathlib import Path
 import unittest
 
 from skills.engine3 import Lexer, Parser, Source, Span
-from skills.engine3.core.models.syntax import CodeBlockSyntax
 from skills.engine3.core.syntax.lexer import LexMode, LexResult, Token, TokenKind as K
 from skills.engine3.tests.check_grammar import (
     END, EPSILON, GRAMMAR_PATH, REPORT_PATH, Grammar, accepts, analyze, report, token_terminals,
@@ -128,7 +127,7 @@ class LanguageGrammarTests(unittest.TestCase):
             '{type=x}\n# T\nP:list(list(ref(x)))\n', '{type=x}\n# T\nP:x.y.z\n',
             '{type=x}\n# T\n\nprose\n', '{type=x}\n', '# T\n', '',
         ]
-        fixtures = Path(__file__).parent / "fixtures"
+        fixtures = Path(__file__).resolve().parents[1] / "fixtures"
         documents.extend((fixtures / name).read_text() for name in ["document.md", "delta.md"])
         schemas.append((fixtures / "format.md").read_text())
 
@@ -137,29 +136,6 @@ class LanguageGrammarTests(unittest.TestCase):
                 with self.subTest(mode=mode, text=text):
                     self.assert_source_decision(text, mode)
 
-    def test_agreed_registry_spans_match_table(self):
-        project = Path(__file__).resolve().parents[3]
-        parser = Parser(Lexer())
-
-        def parts(nodes):
-            for node in nodes:
-                yield node
-                yield from parts(node.children)
-
-        for name in ["spec", "plan", "testrun", "contracts"]:
-            with self.subTest(name=name):
-                path = project / "engine2g" / f"02-{name}-prototype.md"
-                outer = Source(path.name, path.read_text())
-                scanned = Lexer().scan(outer)
-                self.assertTrue(scanned.ok)
-                self.assertTrue(accepts(self.analyses[LexMode.DOCUMENT], token_terminals(scanned.tokens)))
-                document = parser.parse_document(outer).tree
-                registry = next(node for node in parts(document.parts) if node.title.text == "Registry")
-                block = next(item for item in registry.body
-                             if isinstance(item, CodeBlockSyntax) and item.info == "lightspec")
-                scanned = Lexer().scan(block.content_span, LexMode.SCHEMA)
-                self.assertTrue(scanned.ok)
-                self.assertTrue(accepts(self.analyses[LexMode.SCHEMA], token_terminals(scanned.tokens)))
 
     def test_token_mutations_match_handwritten_parser(self):
         """Проверить решения грамматики независимо от генерации исходников и лексера."""
