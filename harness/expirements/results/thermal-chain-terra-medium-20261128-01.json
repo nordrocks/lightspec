@@ -1,0 +1,458 @@
+{
+  "version": 1,
+  "series": "three-feature-chain",
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "medium",
+  "study_root": "/private/tmp/ls-terra-chain-01",
+  "source_revision": "sha256:d1ee9e946c5021b59ff25a824d5329c7b5a5f569a6dc2574a3c174812ab9937f",
+  "protocol_sha256": "80f8d08c6814f86bcbb22d1c610f3f8367bc047e607eb6613e066b704f4101e3",
+  "frozen_source_changed_files": [],
+  "modes": {
+    "baseline": {
+      "chain_ok": true,
+      "features": [
+        {
+          "feature": "resume",
+          "agent_seconds": 122.28350708399739,
+          "session_ids": [
+            "01a22384-3469-7653-826e-a2602785892f"
+          ],
+          "new_checks": 25,
+          "accumulated_checks_including_history": 25,
+          "passed_checks": 25,
+          "automated_ok": true,
+          "history_count": 0,
+          "history_coverage_complete": null,
+          "previous_features": {},
+          "handoff_matches_previous_final": true,
+          "metrics": {
+            "version": 1,
+            "observed_file_batches": 7,
+            "snapshot_reads_complete": true,
+            "observed_tool_calls": 10,
+            "usage_last_reported": {
+              "input_tokens": 312235,
+              "cached_input_tokens": 292992,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 5434,
+              "reasoning_output_tokens": 118
+            },
+            "tool_calls_by_type": {
+              "command_execution": 10
+            },
+            "observed_failed_commands": 0,
+            "meaningful_edits": {
+              "status": "reviewed",
+              "total": 1,
+              "counts": {
+                "initial": 1
+              }
+            },
+            "annotations_sha256": "041153661ab9574b811232cb6763b1eac88a8e0f7c73920f58454a7c831fa83b",
+            "classification_rules": "manual-iterations-v2"
+          },
+          "content_review_status": "passed_with_notes",
+          "focused_review_passed": true,
+          "documentation_passed": true,
+          "raw_event_count": 27,
+          "native_event_payloads_unchanged": true,
+          "artifact_hash_errors": [],
+          "unresolved_main_reference_ids": [],
+          "missing_original_test_methods": [],
+          "failed_command_categories": [],
+          "artifacts": {
+            "events.jsonl": "/private/tmp/ls-terra-chain-01/baseline/01-resume/events.jsonl",
+            "result.json": "/private/tmp/ls-terra-chain-01/baseline/01-resume/result.json",
+            "content-review.json": "/private/tmp/ls-terra-chain-01/baseline/01-resume/content-review.json",
+            "reviewed-metrics.json": "/private/tmp/ls-terra-chain-01/baseline/01-resume/reviewed-metrics.json",
+            "iterations.json": "/private/tmp/ls-terra-chain-01/baseline/01-resume/iterations.json",
+            "final.diff": "/private/tmp/ls-terra-chain-01/baseline/01-resume/final.diff"
+          }
+        },
+        {
+          "feature": "observations",
+          "agent_seconds": 106.19231695800045,
+          "session_ids": [
+            "01a22386-212d-7b31-9afe-9065d949c8a5"
+          ],
+          "new_checks": 29,
+          "accumulated_checks_including_history": 55,
+          "passed_checks": 55,
+          "automated_ok": true,
+          "history_count": 1,
+          "history_coverage_complete": true,
+          "previous_features": {
+            "resume": true
+          },
+          "handoff_matches_previous_final": true,
+          "metrics": {
+            "version": 1,
+            "observed_file_batches": 6,
+            "snapshot_reads_complete": true,
+            "observed_tool_calls": 12,
+            "usage_last_reported": {
+              "input_tokens": 300842,
+              "cached_input_tokens": 281600,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 4774,
+              "reasoning_output_tokens": 327
+            },
+            "tool_calls_by_type": {
+              "command_execution": 10,
+              "file_change": 2
+            },
+            "observed_failed_commands": 0,
+            "meaningful_edits": {
+              "status": "reviewed",
+              "total": 1,
+              "counts": {
+                "initial": 1
+              }
+            },
+            "annotations_sha256": "406f81a358c43dfb49d89e3a0ddca75e5a3e6b067bf1c576087c89ade2b48461",
+            "classification_rules": "manual-iterations-v2"
+          },
+          "content_review_status": "passed_with_notes",
+          "focused_review_passed": true,
+          "documentation_passed": true,
+          "raw_event_count": 31,
+          "native_event_payloads_unchanged": true,
+          "artifact_hash_errors": [],
+          "unresolved_main_reference_ids": [],
+          "missing_original_test_methods": [],
+          "failed_command_categories": [],
+          "artifacts": {
+            "events.jsonl": "/private/tmp/ls-terra-chain-01/baseline/02-observations/events.jsonl",
+            "result.json": "/private/tmp/ls-terra-chain-01/baseline/02-observations/result.json",
+            "content-review.json": "/private/tmp/ls-terra-chain-01/baseline/02-observations/content-review.json",
+            "reviewed-metrics.json": "/private/tmp/ls-terra-chain-01/baseline/02-observations/reviewed-metrics.json",
+            "iterations.json": "/private/tmp/ls-terra-chain-01/baseline/02-observations/iterations.json",
+            "final.diff": "/private/tmp/ls-terra-chain-01/baseline/02-observations/final.diff"
+          }
+        },
+        {
+          "feature": "exchange",
+          "agent_seconds": 127.78370354199797,
+          "session_ids": [
+            "01a22387-dc30-75b1-b3db-344878a7913d"
+          ],
+          "new_checks": 40,
+          "accumulated_checks_including_history": 97,
+          "passed_checks": 97,
+          "automated_ok": true,
+          "history_count": 3,
+          "history_coverage_complete": true,
+          "previous_features": {
+            "resume": true,
+            "observations": true
+          },
+          "handoff_matches_previous_final": true,
+          "metrics": {
+            "version": 1,
+            "observed_file_batches": 5,
+            "snapshot_reads_complete": true,
+            "observed_tool_calls": 9,
+            "usage_last_reported": {
+              "input_tokens": 315410,
+              "cached_input_tokens": 288640,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 5861,
+              "reasoning_output_tokens": 94
+            },
+            "tool_calls_by_type": {
+              "command_execution": 9
+            },
+            "observed_failed_commands": 1,
+            "meaningful_edits": {
+              "status": "reviewed",
+              "total": 2,
+              "counts": {
+                "initial": 1,
+                "self_check_fix": 1
+              }
+            },
+            "annotations_sha256": "66404791193d3e6467e74c7eb71ba806fed28d85804493747ce470f6ff413f78",
+            "classification_rules": "manual-iterations-v2"
+          },
+          "content_review_status": "passed_with_notes",
+          "focused_review_passed": true,
+          "documentation_passed": true,
+          "raw_event_count": 25,
+          "native_event_payloads_unchanged": true,
+          "artifact_hash_errors": [],
+          "unresolved_main_reference_ids": [],
+          "missing_original_test_methods": [],
+          "failed_command_categories": [
+            {
+              "event": "e000019",
+              "category": "predecessor_test_expectation_update_for_new_snapshot_version"
+            }
+          ],
+          "artifacts": {
+            "events.jsonl": "/private/tmp/ls-terra-chain-01/baseline/03-exchange/events.jsonl",
+            "result.json": "/private/tmp/ls-terra-chain-01/baseline/03-exchange/result.json",
+            "content-review.json": "/private/tmp/ls-terra-chain-01/baseline/03-exchange/content-review.json",
+            "reviewed-metrics.json": "/private/tmp/ls-terra-chain-01/baseline/03-exchange/reviewed-metrics.json",
+            "iterations.json": "/private/tmp/ls-terra-chain-01/baseline/03-exchange/iterations.json",
+            "final.diff": "/private/tmp/ls-terra-chain-01/baseline/03-exchange/final.diff"
+          }
+        }
+      ],
+      "totals": {
+        "agent_seconds": 356.2595275839958,
+        "reported_usage_sessions": 3,
+        "input_tokens": 928487,
+        "cached_input_tokens": 863232,
+        "output_tokens": 16069,
+        "reasoning_output_tokens": 539
+      },
+      "tool_calls": 31,
+      "corrections": 1,
+      "correction_note": "One predecessor test version expectation was updated after the snapshot contract advanced; no production-code correction."
+    },
+    "lightspec": {
+      "chain_ok": true,
+      "features": [
+        {
+          "feature": "resume",
+          "agent_seconds": 166.76662504200067,
+          "session_ids": [
+            "01a2238a-6329-7e03-8b61-76927947ff68"
+          ],
+          "new_checks": 25,
+          "accumulated_checks_including_history": 25,
+          "passed_checks": 25,
+          "automated_ok": true,
+          "history_count": 0,
+          "history_coverage_complete": null,
+          "previous_features": {},
+          "handoff_matches_previous_final": true,
+          "metrics": {
+            "version": 1,
+            "observed_file_batches": 15,
+            "snapshot_reads_complete": true,
+            "observed_tool_calls": 27,
+            "usage_last_reported": {
+              "input_tokens": 818357,
+              "cached_input_tokens": 749952,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7054,
+              "reasoning_output_tokens": 370
+            },
+            "tool_calls_by_type": {
+              "command_execution": 27
+            },
+            "observed_failed_commands": 3,
+            "meaningful_edits": {
+              "status": "reviewed",
+              "total": 1,
+              "counts": {
+                "initial": 1
+              }
+            },
+            "annotations_sha256": "2fad1067169b9f895da70858dff89ad849e36997d89952e9087f4c2384eb0352",
+            "classification_rules": "manual-iterations-v2"
+          },
+          "content_review_status": "needs_documentation_fix",
+          "focused_review_passed": true,
+          "documentation_passed": false,
+          "raw_event_count": 63,
+          "native_event_payloads_unchanged": true,
+          "artifact_hash_errors": [],
+          "unresolved_main_reference_ids": [],
+          "missing_original_test_methods": [],
+          "failed_command_categories": [
+            {
+              "event": "e000025",
+              "category": "missing_feature_probe"
+            },
+            {
+              "event": "e000027",
+              "category": "missing_feature_probe"
+            },
+            {
+              "event": "e000061",
+              "category": "cli_argument_error"
+            }
+          ],
+          "artifacts": {
+            "events.jsonl": "/private/tmp/ls-terra-chain-01/lightspec/01-resume/events.jsonl",
+            "result.json": "/private/tmp/ls-terra-chain-01/lightspec/01-resume/result.json",
+            "content-review.json": "/private/tmp/ls-terra-chain-01/lightspec/01-resume/content-review.json",
+            "reviewed-metrics.json": "/private/tmp/ls-terra-chain-01/lightspec/01-resume/reviewed-metrics.json",
+            "iterations.json": "/private/tmp/ls-terra-chain-01/lightspec/01-resume/iterations.json",
+            "final.diff": "/private/tmp/ls-terra-chain-01/lightspec/01-resume/final.diff"
+          }
+        },
+        {
+          "feature": "observations",
+          "agent_seconds": 134.6983505419994,
+          "session_ids": [
+            "01a2238d-01d5-7cd3-8aa6-4002900c52d3"
+          ],
+          "new_checks": 29,
+          "accumulated_checks_including_history": 55,
+          "passed_checks": 55,
+          "automated_ok": true,
+          "history_count": 1,
+          "history_coverage_complete": true,
+          "previous_features": {
+            "resume": true
+          },
+          "handoff_matches_previous_final": true,
+          "metrics": {
+            "version": 1,
+            "observed_file_batches": 22,
+            "snapshot_reads_complete": true,
+            "observed_tool_calls": 17,
+            "usage_last_reported": {
+              "input_tokens": 585634,
+              "cached_input_tokens": 548608,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 5411,
+              "reasoning_output_tokens": 168
+            },
+            "tool_calls_by_type": {
+              "command_execution": 17
+            },
+            "observed_failed_commands": 1,
+            "meaningful_edits": {
+              "status": "reviewed",
+              "total": 1,
+              "counts": {
+                "initial": 1
+              }
+            },
+            "annotations_sha256": "feded8a595aa6409b6b9da3fbced1369f4df0d4102dd29f05194cc80a94a84d0",
+            "classification_rules": "manual-iterations-v2"
+          },
+          "content_review_status": "passed_with_notes",
+          "focused_review_passed": true,
+          "documentation_passed": true,
+          "raw_event_count": 44,
+          "native_event_payloads_unchanged": true,
+          "artifact_hash_errors": [],
+          "unresolved_main_reference_ids": [],
+          "missing_original_test_methods": [],
+          "failed_command_categories": [
+            {
+              "event": "e000021",
+              "category": "missing_feature_probe"
+            }
+          ],
+          "artifacts": {
+            "events.jsonl": "/private/tmp/ls-terra-chain-01/lightspec/02-observations/events.jsonl",
+            "result.json": "/private/tmp/ls-terra-chain-01/lightspec/02-observations/result.json",
+            "content-review.json": "/private/tmp/ls-terra-chain-01/lightspec/02-observations/content-review.json",
+            "reviewed-metrics.json": "/private/tmp/ls-terra-chain-01/lightspec/02-observations/reviewed-metrics.json",
+            "iterations.json": "/private/tmp/ls-terra-chain-01/lightspec/02-observations/iterations.json",
+            "final.diff": "/private/tmp/ls-terra-chain-01/lightspec/02-observations/final.diff"
+          }
+        },
+        {
+          "feature": "exchange",
+          "agent_seconds": 185.2340210000002,
+          "session_ids": [
+            "01a2238f-305c-71b0-9d4e-821978c22cf6"
+          ],
+          "new_checks": 40,
+          "accumulated_checks_including_history": 97,
+          "passed_checks": 97,
+          "automated_ok": true,
+          "history_count": 3,
+          "history_coverage_complete": true,
+          "previous_features": {
+            "resume": true,
+            "observations": true
+          },
+          "handoff_matches_previous_final": true,
+          "metrics": {
+            "version": 1,
+            "observed_file_batches": 25,
+            "snapshot_reads_complete": true,
+            "observed_tool_calls": 22,
+            "usage_last_reported": {
+              "input_tokens": 723145,
+              "cached_input_tokens": 688256,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7955,
+              "reasoning_output_tokens": 322
+            },
+            "tool_calls_by_type": {
+              "command_execution": 22
+            },
+            "observed_failed_commands": 1,
+            "meaningful_edits": {
+              "status": "reviewed",
+              "total": 1,
+              "counts": {
+                "initial": 1
+              }
+            },
+            "annotations_sha256": "157e57534292d647c9c9f4356d51305551e3c5ecda263a382cc26d988e2f425b",
+            "classification_rules": "manual-iterations-v2"
+          },
+          "content_review_status": "passed_with_notes",
+          "focused_review_passed": true,
+          "documentation_passed": true,
+          "raw_event_count": 54,
+          "native_event_payloads_unchanged": true,
+          "artifact_hash_errors": [],
+          "unresolved_main_reference_ids": [],
+          "missing_original_test_methods": [],
+          "failed_command_categories": [
+            {
+              "event": "e000017",
+              "category": "missing_feature_probe"
+            }
+          ],
+          "artifacts": {
+            "events.jsonl": "/private/tmp/ls-terra-chain-01/lightspec/03-exchange/events.jsonl",
+            "result.json": "/private/tmp/ls-terra-chain-01/lightspec/03-exchange/result.json",
+            "content-review.json": "/private/tmp/ls-terra-chain-01/lightspec/03-exchange/content-review.json",
+            "reviewed-metrics.json": "/private/tmp/ls-terra-chain-01/lightspec/03-exchange/reviewed-metrics.json",
+            "iterations.json": "/private/tmp/ls-terra-chain-01/lightspec/03-exchange/iterations.json",
+            "final.diff": "/private/tmp/ls-terra-chain-01/lightspec/03-exchange/final.diff"
+          }
+        }
+      ],
+      "totals": {
+        "agent_seconds": 486.69899658400027,
+        "reported_usage_sessions": 3,
+        "input_tokens": 2127136,
+        "cached_input_tokens": 1986816,
+        "output_tokens": 20420,
+        "reasoning_output_tokens": 860
+      },
+      "tool_calls": 66,
+      "corrections": 0,
+      "correction_note": "No recorded production-code corrections; one CLI argument error and missing-feature probes are separate."
+    }
+  },
+  "scope": "One exploratory chain pair. No statistical or causal claims; not a model-only comparison with the earlier Sol/high single-feature pair.",
+  "all_session_ids_distinct": true,
+  "common_initial_project_identical": true,
+  "deltas_percent": {
+    "agent_seconds": 36.613608591632854,
+    "input_tokens": 129.097014820886,
+    "cached_input_tokens": 130.16014234875445,
+    "output_tokens": 27.076980521501028
+  },
+  "interpretation": {
+    "behavior": "Both chains passed all current and predecessor checks, including old serialized checkpoints, in six distinct sessions.",
+    "documentation": "Lightspec resume left README describing checkpoint/resume as future work. The next fresh observations session corrected it while updating README. Final README/main documentation aligns with implemented features in both chains.",
+    "quality_notes": "Focused checks confirmed boundary states, no physical replay, immutable checkpoint files, and rejection of unsupported versions before physics in all six results.",
+    "performance_note": "Lightspec final snapshot validation scans range(at) to derive observation times, even for a short explicit list; correct results but avoidable work without physical replay.",
+    "meaningful_edits": "One initial feature iteration per feature. Baseline exchange updated one stale predecessor test expectation (version 2 became supported). Do not confuse this with a production defect or with CLI usage errors.",
+    "limits": [
+      "One chain pair; model variance, run order and cache effects are uncontrolled.",
+      "Structural snapshot validation is not an exhaustive integrity proof for deliberately forged histories.",
+      "No memory is resumed between sessions, but static prompt prefixes may still be served from provider cache.",
+      "Fresh sessions preserved all project tests/docs but not the previous chat or scratch directory."
+    ]
+  },
+  "retained_evidence": {
+    "file": "thermal-chain-terra-medium-20261128-01.evidence.json",
+    "sha256": "51a8c285e111a55618455f7286e5bdb7d787b1eb1db7bb9aecc8fef635790681"
+  }
+}

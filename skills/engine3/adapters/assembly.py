@@ -13,7 +13,6 @@ from ..operations.authoring import AuthoringOperations
 from ..operations.files import WorkspaceFiles
 from ..operations.ports import FileImage
 from ..operations.service import WorkspaceOperations
-from .inputs import load_profile
 
 
 def assemble_workspace(
@@ -21,18 +20,17 @@ def assemble_workspace(
     storage: StoragePort,
     layout: WorkspaceLayout | None = None,
     *,
-    profile: Profile | None = None,
+    profile: Profile,
     target_main: Mapping[str, FileImage] | None = None,
     target_feature: str | None = None,
 ) -> tuple[WorkspaceOperations, AuthoringOperations]:
     """Создать два сервиса с общими файлами, сборщиком и конфигурацией процесса.
 
     validator задаёт один каталог схем, storage — одно хранилище проекта.
-    При отсутствии profile загружается стандартный профиль движка.
+    profile передаётся явно вызывающей стороной.
     target_main подменяет вход T для обоих сервисов. Состояние конкретной
     операции не создаётся до вызова соответствующего метода.
     """
-    profile = load_profile(None, validator) if profile is None else profile
     files = WorkspaceFiles(storage, layout, target_main=target_main, target_feature=target_feature)
     composer = FeatureWorkspaceComposer(validator)
     checker = ProcessStageChecker(validator, composer)

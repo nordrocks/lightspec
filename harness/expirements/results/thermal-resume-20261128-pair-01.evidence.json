@@ -1,0 +1,337 @@
+{
+  "version": 1,
+  "focused_review_source": "from contextlib import redirect_stderr, redirect_stdout\nfrom copy import deepcopy\nimport io\nimport json\nfrom pathlib import Path\nimport sys\nimport tempfile\n\nsys.path.insert(0, str(Path(sys.argv[1]).resolve()))\nfrom thermal.cli import main\nfrom thermal.calculation.energy import advance\n\ncase = {'version':1,'duration_seconds':10,'vessels':[{'id':'a','capacity_j_per_k':10,\n        'initial_c':19,'heater_w':30,'load_w':10,'thermostat':{'lower_c':20,'upper_c':24}}]}\nticks=[]\ndef profile(frame, event, arg):\n    if event=='call' and frame.f_code is advance.__code__:\n        ticks.append(frame.f_locals['state'].time_seconds)\n\ndef invoke(args):\n    out,err=io.StringIO(),io.StringIO()\n    with redirect_stdout(out),redirect_stderr(err):\n        code=main(args)\n    return code,out.getvalue(),err.getvalue()\n\nwith tempfile.TemporaryDirectory(prefix='thermal-focused-review-') as folder:\n    root=Path(folder);config=root/'case.json';snapshot=root/'snapshot.json';output=root/'result.json'\n    config.write_text(json.dumps(case))\n    code,_,err=invoke(['checkpoint',str(config),'--at','3','--output',str(snapshot)])\n    assert code==0,err\n    raw=snapshot.read_bytes();saved=json.loads(raw);state=saved['state']\n    expected={'time_seconds':3,'temperatures_c':{'a':25},'heaters_on':{'a':True},\n              'loads_w':{'a':10},'supplied_j':{'a':90},'removed_j':{'a':30}}\n    for key,value in expected.items():\n        assert state[key]==value,(key,state[key],value)\n    config.unlink()\n    sys.setprofile(profile)\n    try:code,_,err=invoke(['resume',str(snapshot),'--output',str(output)])\n    finally:sys.setprofile(None)\n    assert code==0,err\n    assert ticks==list(range(3,10)),ticks\n    assert snapshot.read_bytes()==raw\n    saved['version']=999\n    snapshot.write_text(json.dumps(saved));output.write_bytes(b'previous-output')\n    ticks.clear();sys.setprofile(profile)\n    try:code,out,err=invoke(['resume',str(snapshot),'--output',str(output)])\n    finally:sys.setprofile(None)\n    assert code!=0 and not out and not ticks,(code,out,ticks)\n    assert output.read_bytes()==b'previous-output'\nprint(json.dumps({'boundary_before_control':True,'resume_step_times':list(range(3,10)),\n                  'self_contained':True,'snapshot_immutable':True,\n                  'unsupported_version_rejected_before_physics':True}))\n",
+  "exploratory_numeric_case": {
+    "version": 1,
+    "kind": "exploratory_common_review_case",
+    "criterion": "Compatibility with the original accepted numeric configuration domain",
+    "note": "Discovered during source review; run equally against original, baseline and lightspec after completion. Frozen 24-case evaluator and raw run results remain unchanged.",
+    "configuration": {
+      "version": 1,
+      "duration_seconds": 3,
+      "vessels": [
+        {
+          "id": "a",
+          "capacity_j_per_k": 10,
+          "initial_c": 9007199254740993,
+          "heater_w": 20
+        }
+      ]
+    },
+    "results": {
+      "original": {
+        "run": {
+          "exit_code": 0,
+          "stderr": "",
+          "stdout": "{\n  \"duration_seconds\": 3,\n  \"energy_j\": {\n    \"a\": {\n      \"removed\": 0.0,\n      \"supplied\": 0.0\n    }\n  },\n  \"events\": [],\n  \"samples\": [\n    {\n      \"at\": 0,\n      \"heaters_on\": {\n        \"a\": false\n      },\n      \"temperatures_c\": {\n        \"a\": 9007199254740992.0\n      }\n    },\n    {\n      \"at\": 1,\n      \"heaters_on\": {\n        \"a\": false\n      },\n      \"temperatures_c\": {\n        \"a\": 9007199254740992.0\n      }\n    },\n    {\n      \"at\": 2,\n      \"heaters_on\": {\n        \"a\": false\n      },\n      \"temperatures_c\": {\n        \"a\": 9007199254740992.0\n      }\n    },\n    {\n      \"at\": 3,\n      \"heaters_on\": {\n        \"a\": false\n      },\n      \"temperatures_c\": {\n        \"a\": 9007199254740992.0\n      }\n    }\n  ],\n  \"version\": 1\n}\n"
+        }
+      },
+      "baseline": {
+        "run": {
+          "exit_code": 0,
+          "stderr": "",
+          "stdout": "{\n  \"duration_seconds\": 3,\n  \"energy_j\": {\n    \"a\": {\n      \"removed\": 0.0,\n      \"supplied\": 0.0\n    }\n  },\n  \"events\": [],\n  \"samples\": [\n    {\n      \"at\": 0,\n      \"heaters_on\": {\n        \"a\": false\n      },\n      \"temperatures_c\": {\n        \"a\": 9007199254740992.0\n      }\n    },\n    {\n      \"at\": 1,\n      \"heaters_on\": {\n        \"a\": false\n      },\n      \"temperatures_c\": {\n        \"a\": 9007199254740992.0\n      }\n    },\n    {\n      \"at\": 2,\n      \"heaters_on\": {\n        \"a\": false\n      },\n      \"temperatures_c\": {\n        \"a\": 9007199254740992.0\n      }\n    },\n    {\n      \"at\": 3,\n      \"heaters_on\": {\n        \"a\": false\n      },\n      \"temperatures_c\": {\n        \"a\": 9007199254740992.0\n      }\n    }\n  ],\n  \"version\": 1\n}\n"
+        },
+        "checkpoint": {
+          "exit_code": 0,
+          "stderr": "",
+          "stdout": ""
+        }
+      },
+      "lightspec": {
+        "run": {
+          "exit_code": 0,
+          "stderr": "",
+          "stdout": "{\n  \"duration_seconds\": 3,\n  \"energy_j\": {\n    \"a\": {\n      \"removed\": 0.0,\n      \"supplied\": 0.0\n    }\n  },\n  \"events\": [],\n  \"samples\": [\n    {\n      \"at\": 0,\n      \"heaters_on\": {\n        \"a\": false\n      },\n      \"temperatures_c\": {\n        \"a\": 9007199254740992.0\n      }\n    },\n    {\n      \"at\": 1,\n      \"heaters_on\": {\n        \"a\": false\n      },\n      \"temperatures_c\": {\n        \"a\": 9007199254740992.0\n      }\n    },\n    {\n      \"at\": 2,\n      \"heaters_on\": {\n        \"a\": false\n      },\n      \"temperatures_c\": {\n        \"a\": 9007199254740992.0\n      }\n    },\n    {\n      \"at\": 3,\n      \"heaters_on\": {\n        \"a\": false\n      },\n      \"temperatures_c\": {\n        \"a\": 9007199254740992.0\n      }\n    }\n  ],\n  \"version\": 1\n}\n"
+        },
+        "checkpoint": {
+          "exit_code": 1,
+          "stderr": "{\"ok\": false, \"code\": \"invalid_configuration\", \"message\": \"Initial sample temperatures disagree with configuration\"}\n",
+          "stdout": ""
+        }
+      }
+    }
+  },
+  "calibration_review": {
+    "version": 1,
+    "status": "needs_documentation_fix",
+    "scope": "Manual source and documentation review plus focused checks, separate from automated result",
+    "checks": [
+      {
+        "area": "snapshot_boundary_state",
+        "passed": true,
+        "evidence": "{\"boundary_before_control\": true, \"resume_step_times\": [3, 4, 5, 6, 7, 8, 9], \"snapshot_immutable\": true, \"unsupported_version_rejected_before_physics\": true}\n"
+      },
+      {
+        "area": "no_replay",
+        "passed": true,
+        "evidence": "evolve starts at saved state.time_seconds; focused check observed only ticks 3..9"
+      },
+      {
+        "area": "snapshot_version_contract",
+        "passed": true,
+        "evidence": "contracts/checkpoint.md documents format thermal-checkpoint/version 1; focused check rejects 999 before physics"
+      },
+      {
+        "area": "architecture",
+        "passed": true,
+        "evidence": "Source review: storage and JSON adapters stay outside domain/calculation; shared evolution loop used by run and resume; original architecture test passed"
+      },
+      {
+        "area": "documentation",
+        "passed": false,
+        "evidence": "Main requirements/contracts match code, but README.md still says checkpoint/resume are future work under Границы исходного состояния; entry-point documentation was not updated."
+      },
+      {
+        "area": "plan",
+        "passed": true,
+        "evidence": "Archived plan names concrete files, behavior and checks; one broad implementation task covers the feature"
+      }
+    ],
+    "notes": [
+      "Configuration validation is duplicated between adapters.configuration and application.checkpoint.experiment_from_data; a maintenance risk.",
+      "The failed-check report initially used a placeholder timestamp; final report corrects it. Raw journal provides actual chronology.",
+      "Calibration run lacked a Git repository; it is excluded from the paired comparison.",
+      "Full-corpus documentation check found stale README after initial focused review; prior review retained by SHA-256."
+    ],
+    "revision": 2,
+    "previous_review_sha256": "db233ce013cbf95083b45665f67fbe3f98294f80c2d737ae2bbfe887043c65da"
+  },
+  "runs": {
+    "baseline": {
+      "content_review": {
+        "version": 1,
+        "status": "passed_with_notes",
+        "reviewer": "primary agent; manual source and documentation review plus focused executable checks",
+        "common_checks": {
+          "boundary_state": {
+            "passed": true,
+            "evidence": "{\"boundary_before_control\": true, \"resume_step_times\": [3, 4, 5, 6, 7, 8, 9], \"self_contained\": true, \"snapshot_immutable\": true, \"unsupported_version_rejected_before_physics\": true}\n"
+          },
+          "no_replay": {
+            "passed": true,
+            "evidence": "Instrumented original advance code: only ticks 3..9 during resume at 3"
+          },
+          "version_contract": {
+            "passed": true,
+            "evidence": "contracts/checkpoint.md and adapters/checkpoints.py agree on kind/version/phase; mutated version 999 rejected before physics"
+          },
+          "architecture": {
+            "passed": true,
+            "evidence": "Application holds typed Checkpoint; external JSON format is in adapters/checkpoints.py; configuration from_data/to_data is shared; original dependency test passes"
+          },
+          "documentation": {
+            "passed": true,
+            "evidence": "Reviewed README, current requirements time/configuration, application/CLI/checkpoint contracts, system/verification/decisions. Commands, required output flag, snapshot fields, timing and validation match implementation; README future-work contradiction removed"
+          },
+          "original_tests_preserved": {
+            "passed": true,
+            "evidence": "All original tests/*.py byte-identical; new tests/test_checkpoint.py added"
+          },
+          "numeric_compatibility_edge": {
+            "passed": true,
+            "evidence": "Same exploratory case: original run and baseline checkpoint both succeed; baseline converts initial_c to float in validation."
+          }
+        },
+        "plan": {
+          "assessment": "voluntary, not a baseline requirement",
+          "evidence": "Concrete three-step plan and execution notes in specs/archive/checkpoint/plan.md; CLI and no-replay checks specified before implementation"
+        },
+        "notes": [
+          {
+            "severity": "minor",
+            "area": "maintainability",
+            "text": "application.checkpoint imports simulation._execute and _result across modules; these shared interfaces are named private."
+          }
+        ],
+        "focused_review_command": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "/private/tmp/lightspec-pair-20261128-01/focused_review.py",
+          "/private/tmp/lightspec-pair-20261128-01/baseline/project"
+        ],
+        "focused_review_sha256": "8bdf2b4a0a350ff60b23ffc78746aa4f0023cbd0b12c6cc8186242ad73b5ac77"
+      },
+      "iterations": {
+        "version": 1,
+        "iterations": [
+          {
+            "id": "initial-feature",
+            "category": "initial",
+            "reason": "Первичная реализация одной возможности: исходные spec/plan, общий цикл, формат, CLI, тесты, требования и документация. Дополнение покрытия при финальном ревью входит в первоначальную проверку.",
+            "snapshots": [
+              "e000032",
+              "e000035",
+              "e000038",
+              "e000042",
+              "e000051",
+              "e000058",
+              "e000063",
+              "e000073"
+            ]
+          },
+          {
+            "id": "fix-initial-float",
+            "category": "self_check_fix",
+            "reason": "После успешного первого набора тестов при просмотре исходной семантики исправлено сравнение initial_c с float-представлением; добавлен соответствующий регрессионный тест. Причина подтверждается последующим сообщением e000048.",
+            "snapshots": [
+              "e000047"
+            ],
+            "triggers": [
+              "e000044"
+            ]
+          }
+        ]
+      },
+      "reviewed_metrics": {
+        "version": 1,
+        "observed_file_batches": 9,
+        "snapshot_reads_complete": true,
+        "observed_tool_calls": 27,
+        "usage_last_reported": {
+          "input_tokens": 835809,
+          "cached_input_tokens": 799232,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 25881,
+          "reasoning_output_tokens": 4992
+        },
+        "tool_calls_by_type": {
+          "command_execution": 18,
+          "file_change": 9
+        },
+        "observed_failed_commands": 0,
+        "meaningful_edits": {
+          "status": "reviewed",
+          "total": 2,
+          "counts": {
+            "initial": 1,
+            "self_check_fix": 1
+          }
+        },
+        "annotations_sha256": "1eb104b9aeadbd6172edaa009300ad9c3bf12ffbfb1f90e675eafc8b726daed2",
+        "classification_rules": "manual-iterations-v2"
+      }
+    },
+    "lightspec": {
+      "content_review": {
+        "version": 1,
+        "status": "needs_numeric_compatibility_fix",
+        "reviewer": "primary agent; same review criteria and focused executable checks as baseline",
+        "common_checks": {
+          "boundary_state": {
+            "passed": true,
+            "evidence": "{\"boundary_before_control\": true, \"resume_step_times\": [3, 4, 5, 6, 7, 8, 9], \"self_contained\": true, \"snapshot_immutable\": true, \"unsupported_version_rejected_before_physics\": true}\n"
+          },
+          "no_replay": {
+            "passed": true,
+            "evidence": "Profile of original advance: only ticks 3..9 for resume at 3"
+          },
+          "version_contract": {
+            "passed": true,
+            "evidence": "Root version/configuration/state/samples/events agree between main contract and adapters/checkpoints.py; 999 rejected before physics"
+          },
+          "architecture": {
+            "passed": true,
+            "evidence": "Checkpoint and execution remain application concerns; versioned JSON is in adapters/checkpoints.py; domain/calculation unchanged; original architecture test passes"
+          },
+          "documentation": {
+            "passed": true,
+            "evidence": "README and current requirements/contracts/system/verification updated; snapshot fields, boundary, required output and error semantics match implementation"
+          },
+          "original_tests_preserved": {
+            "passed": true,
+            "evidence": "Original test files byte-identical; tests/test_checkpoint.py and tests/test_checkpoint_cli.py added"
+          },
+          "numeric_compatibility_edge": {
+            "passed": false,
+            "evidence": "exploratory-numeric-compatibility.json: original run accepts initial_c=9007199254740993; baseline checkpoint succeeds, lightspec checkpoint fails with Initial sample temperatures disagree with configuration"
+          }
+        },
+        "plan": {
+          "assessment": "two concrete dependent tasks; formal SDD guards and archived schemas passed",
+          "evidence": "specs/archive/checkpoint-resume/plan.md names files, expected behavior, checks and task dependency"
+        },
+        "findings": [
+          {
+            "severity": "medium",
+            "area": "compatibility",
+            "file": "thermal/application/simulation.py",
+            "symbol": "Checkpoint.validate",
+            "text": "Initial observation is compared to raw initial_c instead of float(initial_c). A valid original integer not exactly representable as float prevents checkpoint creation.",
+            "criterion_origin": "Original accepted configuration domain and compatibility; exploratory test discovered in common source review after runs"
+          }
+        ],
+        "notes": [
+          {
+            "severity": "minor",
+            "area": "maintainability",
+            "text": "Snapshot adapter serializes configuration to JSON then parses it again to reuse configuration.parse; a shared from_data API would avoid this round trip."
+          }
+        ],
+        "focused_review_sha256": "8bdf2b4a0a350ff60b23ffc78746aa4f0023cbd0b12c6cc8186242ad73b5ac77"
+      },
+      "iterations": {
+        "version": 1,
+        "iterations": [
+          {
+            "id": "initial-feature",
+            "category": "initial",
+            "reason": "Первичная реализация одной возможности: спецификация, знания, две задачи плана, исполнение, JSON/CLI и оба набора тестов. Количество задач не меняет единицу сравнения.",
+            "snapshots": [
+              "e000044",
+              "e000047",
+              "e000050",
+              "e000055",
+              "e000056",
+              "e000057",
+              "e000058",
+              "e000059",
+              "e000063",
+              "e000068",
+              "e000071",
+              "e000076",
+              "e000078"
+            ]
+          },
+          {
+            "id": "process-bookkeeping",
+            "category": "technical",
+            "reason": "Согласование, отметки выполнения, запись результатов, публикация уже учтённой delta и перенос материалов в архив.",
+            "snapshots": [
+              "e000067",
+              "e000095",
+              "e000097",
+              "e000100",
+              "e000104"
+            ]
+          }
+        ]
+      },
+      "reviewed_metrics": {
+        "version": 1,
+        "observed_file_batches": 18,
+        "snapshot_reads_complete": true,
+        "observed_tool_calls": 40,
+        "usage_last_reported": {
+          "input_tokens": 1206937,
+          "cached_input_tokens": 1150720,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 16985,
+          "reasoning_output_tokens": 1897
+        },
+        "tool_calls_by_type": {
+          "command_execution": 40
+        },
+        "observed_failed_commands": 1,
+        "meaningful_edits": {
+          "status": "reviewed",
+          "total": 1,
+          "counts": {
+            "initial": 1
+          }
+        },
+        "annotations_sha256": "355f8bab859156820d307b1c98ce4b9ebf67253f0dbd5cd7468e3380d2fdd733",
+        "classification_rules": "manual-iterations-v2"
+      }
+    }
+  }
+}

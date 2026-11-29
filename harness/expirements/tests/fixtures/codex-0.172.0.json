@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "cli_version": "codex-cli 0.172.0",
+  "source_run": "lightspec-real-lightspec-20261128-02",
+  "source_stdout_sha256": "8c101df9649c1eeda1bbed1fef9a12f7769d98bacfc85cdba58ef940b15c1ab2",
+  "source_line_numbers": [
+    1,
+    2,
+    3,
+    43,
+    44,
+    53,
+    54,
+    58
+  ],
+  "source_native_event_count": 58,
+  "fixture_sha256": "da5ec551d11a437340b88c675702236e0e4e04ceccbb86d28be4776760f771db",
+  "expected_tool_calls": 2,
+  "expected_failed_commands": 1,
+  "expected_usage": {
+    "input_tokens": 859889,
+    "cached_input_tokens": 805888,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 11964,
+    "reasoning_output_tokens": 1399
+  },
+  "documentation": "https://learn.chatgpt.com/docs/non-interactive-mode"
+}

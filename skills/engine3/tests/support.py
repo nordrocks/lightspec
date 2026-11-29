@@ -141,7 +141,9 @@ class ProcessTestCase(EngineTestCase):
     def setUp(self):
         super().setUp()
         definitions = self.process_schemas()
-        self.validator = DocumentValidator(self.compiler.compile(definitions).catalog)
+        compiled = self.compiler.compile(definitions)
+        self.assertTrue(compiled.ok, compiled.diagnostics)
+        self.validator = DocumentValidator(compiled.catalog)
         self.profile = self.make_profile(self.validator)
         self.machine = ProcessStateMachine(self.validator, self.profile)
         empty = WorkspaceBuilder(self.validator).build([])

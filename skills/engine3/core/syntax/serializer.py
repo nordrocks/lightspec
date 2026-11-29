@@ -133,7 +133,7 @@ class Serializer:
         text = "#" * part.level + " " + title
 
         if part.annotation is not None:
-            order = ("label", "identifiable", "count", "body", "when") if schema else ("type", "id")
+            order = ("label", "identifiable", "extendable", "count", "body", "when") if schema else ("type", "id")
             text += " " + self.annotation(part.annotation, order)
 
         return text

@@ -213,3 +213,12 @@ class FormatSyntax:
     parts: list[PartSyntax[PropertyDeclarationSyntax]] = field(default_factory=list)
     # Диапазон исходного текста; None у узла без исходной записи.
     span: Span | None = None
+
+
+@dataclass
+class ExtensionSyntax:
+    """Объявления дополнительных свойств без шапки формата и дерева частей."""
+
+    properties: list[PropertyDeclarationSyntax] = field(default_factory=list)
+    source: Source | None = None
+    span: Span | None = None

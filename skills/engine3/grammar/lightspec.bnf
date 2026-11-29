@@ -1,6 +1,8 @@
 # Authoritative structural grammar after contextual lexing; see README.md.
 # Terminals are quoted; epsilon is the empty production.
-%start Document Schema
+%start Document Schema Extension
+
+Extension ::= Blanks SchemaProperty SchemaProperties Blanks 'EOF'
 
 Document ::= Blanks DocumentPart DocumentPartsTail 'EOF'
 DocumentPartsTail ::= DocumentPart DocumentPartsTail | epsilon

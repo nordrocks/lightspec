@@ -61,7 +61,7 @@ def value_type(item: ValueType) -> dict[str, object]:
 
 def schema_part(item: PartSchema) -> dict[str, object]:
     """Рекурсивное описание роли схемы для schema, без экземпляров документов."""
-    return {"label": item.label, "title": item.title, "level": item.level, "identifiable": item.identifiable,
+    return {"label": item.label, "title": item.title, "level": item.level, "identifiable": item.identifiable, "extendable": item.extendable,
             "count": str(item.count), "body": item.body,
             "when": None if item.when is None else {"property": item.when.property, "values": list(item.when.alternatives)},
             "properties": [{"name": prop.name, **value_type(prop.value_type), "count": str(prop.count),

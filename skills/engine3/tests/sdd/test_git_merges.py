@@ -42,8 +42,9 @@ class GitMergeTests(unittest.TestCase):
         compiled = self.fixture.compiler.compile([*definitions, self.fixture.schema(TREE)])
         self.assertTrue(compiled.ok, compiled.diagnostics)
         self.validator = DocumentValidator(compiled.catalog)
+        self.profile = self.fixture.make_profile(self.validator)
         self.storage = self.fixture.storage
-        self.operations = assemble_workspace(self.validator, self.storage)[0]
+        self.operations = assemble_workspace(self.validator, self.storage, profile=self.profile)[0]
         self.fixture.put('.gitignore', b'.lightspec/\n')
         self.fixture.put('specs/archive/base/spec.md', self.fixture.spec(Stage.CLOSED, identifier=A))
 
@@ -123,7 +124,7 @@ Deep description.
         for path, text in delta.items():
             self.fixture.put(active + '/delta/' + path, text.encode())
 
-        service = assemble_workspace(self.validator, self.storage, target_main=self.base)[0]
+        service = assemble_workspace(self.validator, self.storage, profile=self.profile, target_main=self.base)[0]
         self.materials(name, feature)
         for event in (Event.APPROVE_SPEC, Event.APPROVE_PLAN, Event.COMPLETE, Event.CLOSE):
             self.good(service.execute(name + '-' + event.value, name, TransitionRequest(event, confirmed=True)))
@@ -152,7 +153,7 @@ Deep description.
         self.result = {'scenario': self._testMethodName, 'git_clean': merged.returncode == 0,
                        'workspace_valid_before_close': self.operations.validate_workspace().ok}
         self.good(self.operations.execute('reopen-left', 'left', TransitionRequest(Event.REVISE_IMPLEMENTATION)))
-        self.service = assemble_workspace(self.validator, self.storage, target_main=target)[0]
+        self.service = assemble_workspace(self.validator, self.storage, profile=self.profile, target_main=target)[0]
 
         return target
 

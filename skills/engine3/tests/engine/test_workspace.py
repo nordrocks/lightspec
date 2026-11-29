@@ -344,6 +344,14 @@ class QueryTests(WorkspaceTestCase):
         self.assertEqual(queries.search("needle", formats={"spec"}).items, ())
         self.assertEqual(len(queries.search("needle", parts={"Header"}).items), 3)
         self.assertEqual(queries.search("needle", parts={"Item"}).items, ())
+        metadata = queries.search("needle", metadata_only=True)
+        self.assertEqual([item.object.identifier for item in metadata.items], [ROOT, ONE])
+        self.assertTrue(all(item.snippet == item.object.title for item in metadata.items))
+        self.assertEqual([item.object.identifier for item in queries.search("need", metadata_only=True).items],
+                         [ROOT, ONE])
+        self.assertEqual([item.object.identifier for item in queries.search(TWO, metadata_only=True).items], [TWO])
+        self.assertEqual([item.object.identifier for item in queries.search(f"main/{TWO}.md", metadata_only=True).items], [TWO])
+        self.assertEqual(len(queries.search("docs", parts={"Header"}, metadata_only=True).items), 3)
         graph_queries = WorkspaceQueries(self.graph(), "main")
         self.assertEqual([item.object.identifier for item in graph_queries.search("Hiddenneedle").items], [ONE])
 

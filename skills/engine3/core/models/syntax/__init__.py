@@ -2,7 +2,7 @@
 
 from .results import ParseResult
 from .trees import (
-    CodeBlockSyntax, DocumentSyntax, EnumDeclarationSyntax, FormatSyntax, ListTypeSyntax,
+    CodeBlockSyntax, DocumentSyntax, EnumDeclarationSyntax, ExtensionSyntax, FormatSyntax, ListTypeSyntax,
     NamedTypeSyntax, PartSyntax, PropertyDeclarationSyntax, PropertySyntax, QualifiedNameSyntax,
     RefTypeSyntax, TextSyntax, TypeExpressionSyntax,
 )
@@ -37,5 +37,6 @@ __all__ = [
     'PartSyntax',
     'DocumentSyntax',
     'FormatSyntax',
+    'ExtensionSyntax',
     'ParseResult',
 ]

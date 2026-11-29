@@ -5,6 +5,12 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
+
+from skills.engine3.adapters import FileStorage
+from skills.engine3.adapters.assembly import assemble_workspace
+from skills.engine3.adapters.commands.shared import CliCommandContext
+from skills.engine3.adapters.inputs import load_catalog, load_profile
 
 from skills.engine3.adapters.cli import main
 
@@ -31,9 +37,13 @@ class CustomRegistryTests(unittest.TestCase):
 
                     def run(*args, payload=""):
                         output = io.StringIO()
-                        code = main(["--root", str(project), "--formats", str(formats),
-                                     "--profile", str(profile), *args],
-                                    stdin=io.StringIO(payload), stdout=output)
+                        validator = load_catalog(formats)
+                        storage = FileStorage(project)
+                        operations, authoring = assemble_workspace(validator, storage, profile=load_profile(profile, validator))
+                        with patch("skills.engine3.adapters.cli.command_context", return_value=
+                                   CliCommandContext(storage, validator, operations, authoring)):
+                            code = main(["--root", str(project), *args],
+                                        stdin=io.StringIO(payload), stdout=output)
                         self.assertEqual(code, 0, output.getvalue())
                         return json.loads(output.getvalue())
 

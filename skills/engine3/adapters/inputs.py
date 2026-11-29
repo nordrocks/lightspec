@@ -25,11 +25,11 @@ from ..operations.ports import FileImage
 from .filesystem import FileStorage
 
 
-def load_profile(path: str | Path | None, validator: DocumentValidator) -> Profile:
-    """Загрузить стандартный профиль либо явно выбранный файл."""
+def load_profile(path: str | Path, validator: DocumentValidator) -> Profile:
+    """Загрузить единственный явно выбранный профиль пресета."""
     from ..core.profiles import ProfileLoader
 
-    path = Path(path) if path is not None else Path(__file__).resolve().parents[2] / "profiles/default.md"
+    path = Path(path)
     try:
         result = ProfileLoader(validator.catalog).parse(Source(str(path), Path(path).read_text(encoding="utf-8")))
     except (OSError, UnicodeError) as error:
@@ -193,7 +193,7 @@ def change_inputs(data: object) -> list[DeltaChangeInput]:
     if not isinstance(data, list):
         raise CliInputError("Delta input must be a list of change objects")
 
-    result = []
+    result: list[DeltaChangeInput] = []
 
     for item in data:
         if not isinstance(item, dict) or set(item) - {"change", "path", "format", "label", "data", "id", "parent"}:
@@ -228,12 +228,19 @@ def change_inputs(data: object) -> list[DeltaChangeInput]:
     return result
 
 
-def load_catalog(directory: str | Path) -> DocumentValidator:
+def load_catalog(directory: str | Path | tuple[Path, ...]) -> DocumentValidator:
     """Прочитать блоки lightspec из каталога и совместно скомпилировать схемы."""
     parser = Parser(Lexer())
     definitions = []
 
-    for path in sorted(Path(directory).glob("*.md")):
+    directories = directory if isinstance(directory, tuple) else (Path(directory),)
+    paths = []
+    for folder in directories:
+        if not folder.is_dir():
+            raise CliInputError(f"Formats directory does not exist: {folder}")
+        paths.extend(sorted(folder.glob("*.md")))
+
+    for path in paths:
         source = Source(str(path), path.read_text(encoding="utf-8"))
 
         if not any(re.fullmatch(r"(?:`{3,}|~{3,})[ \t]*lightspec[ \t]*", line) for line in source.text.splitlines()):

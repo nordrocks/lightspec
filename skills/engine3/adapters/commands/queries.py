@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 from typing import TextIO
 
+from ...core.models.workspace import ObjectNode
 from ...core.workspace import WorkspaceQueries
 from ..inputs import CliInputError
 from ..output import content, diagnostic, node, relation
@@ -20,6 +21,8 @@ def get_arguments(args: argparse.Namespace) -> None:
     """Markdown-вывод требует одного уникального ID."""
     if args.text and len(set(args.ids)) != 1:
         raise CliInputError("get --text requires exactly one unique ID")
+    if args.text and args.metadata_only:
+        raise CliInputError("get --text cannot be combined with --metadata-only")
 
 
 def register(group: CliCommandGroup) -> None:
@@ -36,18 +39,23 @@ def register(group: CliCommandGroup) -> None:
         command.add_argument("--target-main-root", help="Export containing target specs/main before this feature")
         command.add_argument("--view", choices=("main", "feature"))
         if name == "search":
+            command.add_argument("--metadata-only", action="store_true",
+                                 help="Match title, ID, path, format and part without searching bodies")
             command.add_argument("query", nargs="?", default="")
             command.add_argument("--format", action="append")
             command.add_argument("--part", action="append")
             command.add_argument("--limit", type=int, default=20)
             command.add_argument("--offset", type=int, default=0)
         elif name == "get":
+            command.add_argument("--metadata-only", action="store_true",
+                                 help="Return metadata, children and references without Markdown")
             command.add_argument("ids", nargs="+", metavar="ID")
             command.add_argument("--include-removed", action="store_true")
             command.add_argument("--text", action="store_true", help="Return one object's own Markdown for editing")
 
 
-def read_objects(queries: WorkspaceQueries, identifiers: list[str], *, include_removed: bool) -> dict[str, object]:
+def read_objects(queries: WorkspaceQueries, identifiers: list[str], *, include_removed: bool,
+                 metadata_only: bool = False) -> dict[str, object]:
     """Прочитать явные ID без обхода; общие связи и справочные узлы выдать один раз.
 
     Независимые дети перечисляются по ID внутри своего владельца. Метаданные
@@ -57,7 +65,7 @@ def read_objects(queries: WorkspaceQueries, identifiers: list[str], *, include_r
     """
     ids = dict.fromkeys(identifiers)
     objects = [queries.get(identifier, include_removed=include_removed) for identifier in ids]
-    references = {}
+    references: dict[str, ObjectNode] = {}
     relations = []
     seen = set()
     for item in objects:
@@ -72,7 +80,14 @@ def read_objects(queries: WorkspaceQueries, identifiers: list[str], *, include_r
                 relations.append(edge)
             for endpoint in (edge.source, edge.target):
                 references.setdefault(endpoint.identifier, endpoint)
-    return {"objects": [content(item) for item in objects],
+    records = []
+    for item in objects:
+        record = content(item)
+        if metadata_only:
+            record.pop("markdown")
+            record["title"] = item.object.title
+        records.append(record)
+    return {"objects": records,
             "relations": [relation(edge) for edge in relations],
             "references": [node(item) for identifier, item in references.items() if identifier not in ids]}
 
@@ -96,11 +111,14 @@ def query(args: argparse.Namespace, stdin: TextIO, context: CliCommandContext) -
     if args.command == "get":
         if args.text:
             return queries.get(args.ids[0], include_removed=args.include_removed).text
-        data = read_objects(queries, args.ids, include_removed=args.include_removed)
+        data = read_objects(queries, args.ids, include_removed=args.include_removed,
+                            metadata_only=args.metadata_only)
     elif args.command == "search":
         page = queries.search(args.query, formats=set(args.format) if args.format else None,
-            parts=set(args.part) if args.part else None, limit=args.limit, offset=args.offset)
-        data = {"items": [{**node(item.object), **({"snippet": item.snippet} if item.snippet != item.object.title else {})}
+            parts=set(args.part) if args.part else None, limit=args.limit, offset=args.offset,
+            metadata_only=args.metadata_only)
+        data = {"items": [{**node(item.object), **({"snippet": item.snippet}
+                          if not args.metadata_only and item.snippet != item.object.title else {})}
                           for item in page.items], "next_offset": page.next_offset}
     else:
         data = {"nodes": [{**node(item), "parent": item.parent_id, "source": item.source}

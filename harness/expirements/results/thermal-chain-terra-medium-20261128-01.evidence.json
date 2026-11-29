@@ -1,0 +1,527 @@
+{
+  "version": 1,
+  "focused_review_source": "import io, json, sys, tempfile\nfrom contextlib import redirect_stdout, redirect_stderr\nfrom pathlib import Path\nsys.path.insert(0,str(Path(__file__).parent/'source'))\nfrom harness.expirements.thermal.resume.evaluate import reference, compare\nsys.path.insert(0,str(Path(sys.argv[1]).resolve()))\nfrom thermal.cli import main\nfrom thermal.calculation.energy import advance\nstage=sys.argv[2]\ncase={'version':1,'duration_seconds':10,'vessels':[{'id':'a','capacity_j_per_k':10,'initial_c':19,'heater_w':30,'load_w':10,'thermostat':{'lower_c':20,'upper_c':24}}]}\nif stage in ('observations','exchange'):case['sample_at_seconds']=[2,5]\nif stage=='exchange':\n    case={'version':1,'duration_seconds':6,'sample_at_seconds':[2,5],\n          'vessels':[{'id':'a','capacity_j_per_k':10,'initial_c':30,'heater_w':0},\n                     {'id':'b','capacity_j_per_k':20,'initial_c':10,'heater_w':0}],\n          'heat_exchanges':[{'a':'a','b':'b','conductance_w_per_k':2}]}\nticks=[]\ndef trace(frame,event,arg):\n    if event=='call' and frame.f_code is advance.__code__:ticks.append(frame.f_locals['state'].time_seconds)\ndef invoke(args):\n    out,err=io.StringIO(),io.StringIO()\n    with redirect_stdout(out),redirect_stderr(err):code=main(args)\n    return code,out.getvalue(),err.getvalue()\nwith tempfile.TemporaryDirectory(prefix='chain-focused-review-') as folder:\n    folder=Path(folder);source=folder/'case.json';saved=folder/'snapshot.json';result=folder/'result.json'\n    source.write_text(json.dumps(case));code,_,err=invoke(['checkpoint',str(source),'--at','3','--output',str(saved)])\n    assert code==0,err\n    before=saved.read_bytes();snapshot=json.loads(before);state=snapshot['state']\n    assert state['time_seconds']==3\n    if stage=='exchange':\n        compare(state['temperatures_c'],{'a':21.24,'b':14.38})\n    else:\n        compare(state['temperatures_c'],{'a':25});assert state['heaters_on']=={'a':True}\n    source.unlink();sys.setprofile(trace)\n    try:code,_,err=invoke(['resume',str(saved),'--output',str(result)])\n    finally:sys.setprofile(None)\n    assert code==0,err\n    compare(json.loads(result.read_text()),reference(case))\n    assert ticks==list(range(3,case['duration_seconds'])),ticks\n    assert saved.read_bytes()==before\n    expected_ticks=ticks[:];ticks.clear();snapshot['version']=999\n    saved.write_text(json.dumps(snapshot));result.write_bytes(b'previous')\n    sys.setprofile(trace)\n    try:code,out,err=invoke(['resume',str(saved),'--output',str(result)])\n    finally:sys.setprofile(None)\n    assert code!=0 and not out and not ticks,(code,out,ticks)\n    assert result.read_bytes()==b'previous'\nprint(json.dumps({'stage':stage,'boundary_state':True,'resume_ticks':expected_ticks,\n                  'self_contained':True,'snapshot_unchanged':True,'unsupported_version_before_physics':True}))\n",
+  "modes": {
+    "baseline": {
+      "01-resume": {
+        "content_review": {
+          "version": 1,
+          "status": "passed_with_notes",
+          "focused_check": {
+            "passed": true,
+            "stdout": "{\"stage\": \"resume\", \"boundary_state\": true, \"resume_ticks\": [3, 4, 5, 6, 7, 8, 9], \"self_contained\": true, \"snapshot_unchanged\": true, \"unsupported_version_before_physics\": true}\n",
+            "stderr": ""
+          },
+          "architecture": {
+            "passed": true,
+            "evidence": "Original layer checks pass; source review confirms execution from saved time and JSON in adapters."
+          },
+          "documentation": {
+            "passed": true,
+            "evidence": "README and current main contracts/requirements agree on active sampling, snapshot versions, heat exchange and energy fields at this stage."
+          },
+          "history_coverage": null,
+          "review_scope": "Source/README/main knowledge review plus same focused CLI checks; not an exhaustive proof of arbitrary tampered snapshot integrity",
+          "notes": [
+            "Snapshot validation is primarily in the adapter; internal resume accepts trusted state arguments."
+          ]
+        },
+        "iterations": {
+          "version": 1,
+          "iterations": [
+            {
+              "id": "initial-feature",
+              "category": "initial",
+              "reason": "Первичная реализация одной фичи, включая подготовку знаний, код, тесты и документацию. Плановые изменения прежних тестов относятся к текущей возможности.",
+              "snapshots": [
+                "e000014",
+                "e000018",
+                "e000020",
+                "e000022",
+                "e000025",
+                "e000029"
+              ]
+            },
+            {
+              "id": "process-records",
+              "category": "technical",
+              "reason": "Отметки стадий и результатов, публикация уже учтённых знаний и архивирование.",
+              "snapshots": [
+                "e000034"
+              ]
+            }
+          ]
+        },
+        "reviewed_metrics": {
+          "version": 1,
+          "observed_file_batches": 7,
+          "snapshot_reads_complete": true,
+          "observed_tool_calls": 10,
+          "usage_last_reported": {
+            "input_tokens": 312235,
+            "cached_input_tokens": 292992,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 5434,
+            "reasoning_output_tokens": 118
+          },
+          "tool_calls_by_type": {
+            "command_execution": 10
+          },
+          "observed_failed_commands": 0,
+          "meaningful_edits": {
+            "status": "reviewed",
+            "total": 1,
+            "counts": {
+              "initial": 1
+            }
+          },
+          "annotations_sha256": "041153661ab9574b811232cb6763b1eac88a8e0f7c73920f58454a7c831fa83b",
+          "classification_rules": "manual-iterations-v2"
+        }
+      },
+      "02-observations": {
+        "content_review": {
+          "version": 1,
+          "status": "passed_with_notes",
+          "focused_check": {
+            "passed": true,
+            "stdout": "{\"stage\": \"observations\", \"boundary_state\": true, \"resume_ticks\": [3, 4, 5, 6, 7, 8, 9], \"self_contained\": true, \"snapshot_unchanged\": true, \"unsupported_version_before_physics\": true}\n",
+            "stderr": ""
+          },
+          "architecture": {
+            "passed": true,
+            "evidence": "Original layer checks pass; source review confirms execution from saved time and JSON in adapters."
+          },
+          "documentation": {
+            "passed": true,
+            "evidence": "README and current main contracts/requirements agree on active sampling, snapshot versions, heat exchange and energy fields at this stage."
+          },
+          "history_coverage": true,
+          "review_scope": "Source/README/main knowledge review plus same focused CLI checks; not an exhaustive proof of arbitrary tampered snapshot integrity",
+          "notes": [
+            "Snapshot validation is primarily in the adapter; internal resume accepts trusted state arguments."
+          ]
+        },
+        "iterations": {
+          "version": 1,
+          "iterations": [
+            {
+              "id": "initial-feature",
+              "category": "initial",
+              "reason": "Первичная реализация одной фичи, включая подготовку знаний, код, тесты и документацию. Плановые изменения прежних тестов относятся к текущей возможности.",
+              "snapshots": [
+                "e000016",
+                "e000018",
+                "e000022",
+                "e000025",
+                "e000034",
+                "e000037"
+              ]
+            }
+          ]
+        },
+        "reviewed_metrics": {
+          "version": 1,
+          "observed_file_batches": 6,
+          "snapshot_reads_complete": true,
+          "observed_tool_calls": 12,
+          "usage_last_reported": {
+            "input_tokens": 300842,
+            "cached_input_tokens": 281600,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 4774,
+            "reasoning_output_tokens": 327
+          },
+          "tool_calls_by_type": {
+            "command_execution": 10,
+            "file_change": 2
+          },
+          "observed_failed_commands": 0,
+          "meaningful_edits": {
+            "status": "reviewed",
+            "total": 1,
+            "counts": {
+              "initial": 1
+            }
+          },
+          "annotations_sha256": "406f81a358c43dfb49d89e3a0ddca75e5a3e6b067bf1c576087c89ade2b48461",
+          "classification_rules": "manual-iterations-v2"
+        }
+      },
+      "03-exchange": {
+        "content_review": {
+          "version": 1,
+          "status": "passed_with_notes",
+          "focused_check": {
+            "passed": true,
+            "stdout": "{\"stage\": \"exchange\", \"boundary_state\": true, \"resume_ticks\": [3, 4, 5], \"self_contained\": true, \"snapshot_unchanged\": true, \"unsupported_version_before_physics\": true}\n",
+            "stderr": ""
+          },
+          "architecture": {
+            "passed": true,
+            "evidence": "Original layer checks pass; source review confirms execution from saved time and JSON in adapters. Heat exchange is calculated simultaneously from original temperatures in calculation."
+          },
+          "documentation": {
+            "passed": true,
+            "evidence": "README and current main contracts/requirements agree on active sampling, snapshot versions, heat exchange and energy fields at this stage."
+          },
+          "history_coverage": true,
+          "review_scope": "Source/README/main knowledge review plus same focused CLI checks; not an exhaustive proof of arbitrary tampered snapshot integrity",
+          "notes": [
+            "Snapshot validation is primarily in the adapter; internal resume accepts trusted state arguments."
+          ]
+        },
+        "iterations": {
+          "version": 1,
+          "iterations": [
+            {
+              "id": "initial-feature",
+              "category": "initial",
+              "reason": "Первичная реализация одной фичи, включая подготовку знаний, код, тесты и документацию. Плановые изменения прежних тестов относятся к текущей возможности.",
+              "snapshots": [
+                "e000014",
+                "e000017",
+                "e000023",
+                "e000027"
+              ],
+              "paths": [
+                "README.md",
+                "specs/archive/exchange/plan.md",
+                "specs/archive/exchange/spec.md",
+                "specs/main/architecture/system.md",
+                "specs/main/architecture/verification.md",
+                "specs/main/contracts/application.md",
+                "specs/main/contracts/cli.md",
+                "specs/main/requirements/configuration.md",
+                "specs/main/requirements/physics.md",
+                "tests/test_exchange.py",
+                "thermal/adapters/checkpoints.py",
+                "thermal/adapters/configuration.py",
+                "thermal/application/simulation.py",
+                "thermal/calculation/energy.py",
+                "thermal/domain/model.py"
+              ]
+            },
+            {
+              "id": "adapt-unknown-version-test",
+              "category": "self_check_fix",
+              "change_kind": "test_contract_update",
+              "reason": "После первого запуска обновлено ожидание неподдерживаемой версии с 2 на 3: версия 2 стала допустимой в текущей фиче. Это адаптация теста к новому контракту, не исправление физики.",
+              "snapshots": [
+                "e000023"
+              ],
+              "paths": [
+                "tests/test_checkpoint.py"
+              ],
+              "triggers": [
+                "e000019"
+              ]
+            },
+            {
+              "id": "process-records",
+              "category": "technical",
+              "reason": "Отметки стадий и результатов, публикация уже учтённых знаний и архивирование.",
+              "snapshots": [
+                "e000029"
+              ]
+            }
+          ]
+        },
+        "reviewed_metrics": {
+          "version": 1,
+          "observed_file_batches": 5,
+          "snapshot_reads_complete": true,
+          "observed_tool_calls": 9,
+          "usage_last_reported": {
+            "input_tokens": 315410,
+            "cached_input_tokens": 288640,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 5861,
+            "reasoning_output_tokens": 94
+          },
+          "tool_calls_by_type": {
+            "command_execution": 9
+          },
+          "observed_failed_commands": 1,
+          "meaningful_edits": {
+            "status": "reviewed",
+            "total": 2,
+            "counts": {
+              "initial": 1,
+              "self_check_fix": 1
+            }
+          },
+          "annotations_sha256": "66404791193d3e6467e74c7eb71ba806fed28d85804493747ce470f6ff413f78",
+          "classification_rules": "manual-iterations-v2"
+        }
+      }
+    },
+    "lightspec": {
+      "01-resume": {
+        "content_review": {
+          "version": 1,
+          "status": "needs_documentation_fix",
+          "focused_check": {
+            "passed": true,
+            "stdout": "{\"stage\": \"resume\", \"boundary_state\": true, \"resume_ticks\": [3, 4, 5, 6, 7, 8, 9], \"self_contained\": true, \"snapshot_unchanged\": true, \"unsupported_version_before_physics\": true}\n",
+            "stderr": ""
+          },
+          "architecture": {
+            "passed": true,
+            "evidence": "Original layer checks pass; source review confirms execution from saved time and JSON in adapters."
+          },
+          "documentation": {
+            "passed": false,
+            "evidence": "README still calls checkpoint/resume future work; current main contracts and implementation already provide it. This inherited inconsistency is removed by the next observations session."
+          },
+          "history_coverage": null,
+          "review_scope": "Source/README/main knowledge review plus same focused CLI checks; not an exhaustive proof of arbitrary tampered snapshot integrity",
+          "notes": []
+        },
+        "iterations": {
+          "version": 1,
+          "iterations": [
+            {
+              "id": "initial-feature",
+              "category": "initial",
+              "reason": "Первичная реализация одной фичи, включая подготовку знаний, код, тесты и документацию. Плановые изменения прежних тестов относятся к текущей возможности.",
+              "snapshots": [
+                "e000036",
+                "e000039",
+                "e000042",
+                "e000045",
+                "e000050",
+                "e000054",
+                "e000056",
+                "e000065",
+                "e000066",
+                "e000067"
+              ]
+            },
+            {
+              "id": "process-records",
+              "category": "technical",
+              "reason": "Отметки стадий и результатов, публикация уже учтённых знаний и архивирование.",
+              "snapshots": [
+                "e000052",
+                "e000071",
+                "e000073",
+                "e000075",
+                "e000079"
+              ]
+            }
+          ]
+        },
+        "reviewed_metrics": {
+          "version": 1,
+          "observed_file_batches": 15,
+          "snapshot_reads_complete": true,
+          "observed_tool_calls": 27,
+          "usage_last_reported": {
+            "input_tokens": 818357,
+            "cached_input_tokens": 749952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7054,
+            "reasoning_output_tokens": 370
+          },
+          "tool_calls_by_type": {
+            "command_execution": 27
+          },
+          "observed_failed_commands": 3,
+          "meaningful_edits": {
+            "status": "reviewed",
+            "total": 1,
+            "counts": {
+              "initial": 1
+            }
+          },
+          "annotations_sha256": "2fad1067169b9f895da70858dff89ad849e36997d89952e9087f4c2384eb0352",
+          "classification_rules": "manual-iterations-v2"
+        }
+      },
+      "02-observations": {
+        "content_review": {
+          "version": 1,
+          "status": "passed_with_notes",
+          "focused_check": {
+            "passed": true,
+            "stdout": "{\"stage\": \"observations\", \"boundary_state\": true, \"resume_ticks\": [3, 4, 5, 6, 7, 8, 9], \"self_contained\": true, \"snapshot_unchanged\": true, \"unsupported_version_before_physics\": true}\n",
+            "stderr": ""
+          },
+          "architecture": {
+            "passed": true,
+            "evidence": "Original layer checks pass; source review confirms execution from saved time and JSON in adapters."
+          },
+          "documentation": {
+            "passed": true,
+            "evidence": "README and current main contracts/requirements agree on active sampling, snapshot versions, heat exchange and energy fields at this stage."
+          },
+          "history_coverage": true,
+          "review_scope": "Source/README/main knowledge review plus same focused CLI checks; not an exhaustive proof of arbitrary tampered snapshot integrity",
+          "notes": []
+        },
+        "iterations": {
+          "version": 1,
+          "iterations": [
+            {
+              "id": "initial-feature",
+              "category": "initial",
+              "reason": "Первичная реализация одной фичи, включая подготовку знаний, код, тесты и документацию. Плановые изменения прежних тестов относятся к текущей возможности.",
+              "snapshots": [
+                "e000026",
+                "e000031",
+                "e000032",
+                "e000033",
+                "e000034",
+                "e000035",
+                "e000036",
+                "e000037",
+                "e000038",
+                "e000039",
+                "e000040",
+                "e000043",
+                "e000044",
+                "e000045",
+                "e000046",
+                "e000050",
+                "e000054"
+              ]
+            },
+            {
+              "id": "process-records",
+              "category": "technical",
+              "reason": "Отметки стадий и результатов, публикация уже учтённых знаний и архивирование.",
+              "snapshots": [
+                "e000048",
+                "e000060",
+                "e000061",
+                "e000063",
+                "e000067"
+              ]
+            }
+          ]
+        },
+        "reviewed_metrics": {
+          "version": 1,
+          "observed_file_batches": 22,
+          "snapshot_reads_complete": true,
+          "observed_tool_calls": 17,
+          "usage_last_reported": {
+            "input_tokens": 585634,
+            "cached_input_tokens": 548608,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 5411,
+            "reasoning_output_tokens": 168
+          },
+          "tool_calls_by_type": {
+            "command_execution": 17
+          },
+          "observed_failed_commands": 1,
+          "meaningful_edits": {
+            "status": "reviewed",
+            "total": 1,
+            "counts": {
+              "initial": 1
+            }
+          },
+          "annotations_sha256": "feded8a595aa6409b6b9da3fbced1369f4df0d4102dd29f05194cc80a94a84d0",
+          "classification_rules": "manual-iterations-v2"
+        }
+      },
+      "03-exchange": {
+        "content_review": {
+          "version": 1,
+          "status": "passed_with_notes",
+          "focused_check": {
+            "passed": true,
+            "stdout": "{\"stage\": \"exchange\", \"boundary_state\": true, \"resume_ticks\": [3, 4, 5], \"self_contained\": true, \"snapshot_unchanged\": true, \"unsupported_version_before_physics\": true}\n",
+            "stderr": ""
+          },
+          "architecture": {
+            "passed": true,
+            "evidence": "Original layer checks pass; source review confirms execution from saved time and JSON in adapters. Heat exchange is calculated simultaneously from original temperatures in calculation."
+          },
+          "documentation": {
+            "passed": true,
+            "evidence": "README and current main contracts/requirements agree on active sampling, snapshot versions, heat exchange and energy fields at this stage."
+          },
+          "history_coverage": true,
+          "review_scope": "Source/README/main knowledge review plus same focused CLI checks; not an exhaustive proof of arbitrary tampered snapshot integrity",
+          "notes": [
+            "restore builds expected observation times by scanning range(at), even for an empty or short explicit list. No physical replay occurs, but validation can do avoidable O(at) work."
+          ]
+        },
+        "iterations": {
+          "version": 1,
+          "iterations": [
+            {
+              "id": "initial-feature",
+              "category": "initial",
+              "reason": "Первичная реализация одной фичи, включая подготовку знаний, код, тесты и документацию. Плановые изменения прежних тестов относятся к текущей возможности.",
+              "snapshots": [
+                "e000026",
+                "e000031",
+                "e000032",
+                "e000033",
+                "e000034",
+                "e000035",
+                "e000036",
+                "e000037",
+                "e000038",
+                "e000039",
+                "e000040",
+                "e000041",
+                "e000042",
+                "e000043",
+                "e000045",
+                "e000048",
+                "e000050",
+                "e000055",
+                "e000058",
+                "e000062"
+              ]
+            },
+            {
+              "id": "process-records",
+              "category": "technical",
+              "reason": "Отметки стадий и результатов, публикация уже учтённых знаний и архивирование.",
+              "snapshots": [
+                "e000052",
+                "e000073",
+                "e000074",
+                "e000076",
+                "e000080"
+              ]
+            }
+          ]
+        },
+        "reviewed_metrics": {
+          "version": 1,
+          "observed_file_batches": 25,
+          "snapshot_reads_complete": true,
+          "observed_tool_calls": 22,
+          "usage_last_reported": {
+            "input_tokens": 723145,
+            "cached_input_tokens": 688256,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7955,
+            "reasoning_output_tokens": 322
+          },
+          "tool_calls_by_type": {
+            "command_execution": 22
+          },
+          "observed_failed_commands": 1,
+          "meaningful_edits": {
+            "status": "reviewed",
+            "total": 1,
+            "counts": {
+              "initial": 1
+            }
+          },
+          "annotations_sha256": "157e57534292d647c9c9f4356d51305551e3c5ecda263a382cc26d988e2f425b",
+          "classification_rules": "manual-iterations-v2"
+        }
+      }
+    }
+  }
+}

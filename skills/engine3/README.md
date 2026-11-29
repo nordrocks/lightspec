@@ -9,6 +9,28 @@ Python 3.10+; файловый адаптер поддерживает POSIX и 
 
 ## Использование
 
+### Форматы проекта
+
+В комплекте остаются процессные форматы `spec`, `plan`, `testrun`.
+Обязательный `lightspec.json` выбирает один пресет: `{"version": 1, "preset": "lightspec"}`.
+Пресет содержит форматы знаний, расширения и единственный `profile.md`.
+[Пресет default](../../presets/default/README.md) устанавливается в проект отдельно.
+
+`bootstrap` выдаёт карту форматов, авторский Markdown базовых описаний
+с дописанным в конец Markdown расширений и протокол delta одним пакетом с ревизией.
+Registry и профиль остаются внутри сборки и проверок; требования профиля
+описываются в содержании соответствующих форматов. Ревизия учитывает также
+скрытые схемы и профиль, чтобы изменение проверок не оставалось незамеченным.
+`schema <тип> --text` использует ту же итоговую проекцию.
+Сборщик распознаёт только машинный блок `lightspec` и его метаданные.
+Названия, число и порядок авторских разделов произвольны; примеры являются
+обычным Markdown и не выбираются, не заменяются и не валидируются bootstrap.
+`SchemaCompiler.compile(..., extensions=...)` позволяет добавлять свойства
+частям с `extendable` через Python API без проектной конфигурации.
+Параметры и контракт — в [CLI](CLI.md#пресет-проекта).
+
+### Python API
+
 Из корня репозитория:
 
 ```python
@@ -29,7 +51,7 @@ ID abc в примере намеренно синтаксически допу�
 его в AST; DocumentValidator сообщит об ошибке формата ID.
 
 Один Lexer передаётся Parser через конструктор. parse_document и
-parse_schema используют общую лексику и отдельные точки входа грамматики.
+parse_schema и parse_extension используют общую лексику и отдельные точки входа грамматики.
 Состояние сканирования принадлежит одному вызову, экземпляры сервисов
 можно переиспользовать.
 
@@ -143,6 +165,11 @@ Previous выполняется при применении к текущему 
 ID — коллизия; MODIFIED/MOVE/REMOVED не считаются новыми созданиями. Даже
 после удаления ID остаётся занятым. Source и Previous разрешаются на
 метаданные spec; совпадение Source не доказывает равенство ревизий текста.
+
+`search(..., metadata_only=True)` ищет по заголовку, ID, пути, формату и роли
+части, без совпадений в собственном теле. В CLI этот режим выбирается через
+`search --metadata-only`; `get --metadata-only` возвращает структуру и связи
+без Markdown для объектов, файлы которых уже прочитаны.
 
 Запросы get/search/relations/context читают выбранный view. Части без ID
 сохраняют привязку к схеме и ближайшему адресуемому владельцу. Контекст
@@ -310,7 +337,8 @@ python3 -m skills.engine3.tests.check_grammar
 В engine3 две группы тестов. `tests/engine` проверяет механизмы движка
 на самостоятельных схемах и профиле из `tests/support.py`, без чтения
 форматов SDD, примеров или архивов. `tests/sdd` проверяет интеграцию
-с актуальными `skills/formats/` и `skills/profiles/default.md`.
+с процессными `skills/formats/`, стандартным проектным набором и профилем,
+а также с самостоятельно определёнными знаниями другого проекта.
 Обе группы вместе запускаются через `python3 -m unittest discover -s skills/engine3/tests`.
 Тесты `filetx` проверяют отдельную библиотеку файловых транзакций.
 
@@ -322,7 +350,8 @@ python3 -m mypy --config-file skills/engine3/mypy.ini
 
 Команда запускается из корня репозитория и требует установленного `mypy`.
 Он нужен только для разработки; движок по-прежнему работает на стандартной
-библиотеке. На входе JSON используется `object` до проверки формы, затем
+библиотеке. В проверку входят рабочие модули; тесты и утилита обмена CLI
+исключены. На входе JSON используется `object` до проверки формы, затем
 данные передаются через `PartInput` и конкретные варианты `DeltaChangeInput`.
 Аннотации коллекций указывают типы элементов; ошибки результата проверяются
 до обращения к его AST или Workspace. Внешний filetx здесь используется
@@ -350,8 +379,8 @@ python3 -m skills.engine3.tests.sdd.test_git_merges
 ## Профили правил
 
 Registry описывает структуру, enum и ref; профиль задаёт дополнительные
-условия прямых переходов. CLI загружает [default.md](../profiles/default.md) по умолчанию.
-Другой Markdown/JSON-файл выбирается глобальным `--profile <path>`.
+условия прямых переходов. CLI загружает единственный `profile.md` выбранного
+пресета после объединения схем. Пример: [профиль default](../../presets/default/profile.md).
 
 В профиле только `version: 1` и `guards`. Guard содержит `before`, необязательный
 `when` и одну или несколько операций:
@@ -427,7 +456,7 @@ from skills.engine3.core.models.process import Event, StageEvidence, TransitionR
 evidence = StageEvidence(main=tuple(main_docs), completed=tuple(completed),
                          delta=tuple(delta_docs), declarations=tuple(declarations), plan=plan)
 from skills.engine3.adapters.inputs import load_profile
-profile = load_profile("skills/profiles/default.md", validator)
+profile = load_profile("presets/default/profile.md", validator)
 result = ProcessStateMachine(validator, profile).prepare(
     spec, TransitionRequest(Event.APPROVE_PLAN, confirmed=True), evidence=evidence)
 if result.ok:

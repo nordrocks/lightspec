@@ -10,6 +10,7 @@ from typing import Callable, NoReturn, Protocol, TextIO
 from ...core.formats import DocumentValidator
 from ...operations import AuthoringOperations, StoragePort, WorkspaceOperations
 from ..inputs import CliInputError
+from ..bootstrap import BootstrapPackage
 
 
 class CliArguments(argparse.ArgumentParser):
@@ -38,6 +39,8 @@ class CliCommandContext:
     validator: DocumentValidator | None = None
     operations: WorkspaceOperations | None = None
     authoring: AuthoringOperations | None = None
+    configuration: dict[str, object] | None = None
+    bootstrap: BootstrapPackage | None = None
 
 
 class CliSubparsers(Protocol):

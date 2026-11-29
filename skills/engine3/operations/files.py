@@ -74,7 +74,7 @@ class WorkspaceFiles:
         return self._open(use_target=False)
 
     def _open(self, *, use_target: bool) -> WorkspaceSnapshotReader:
-        scopes = (self.layout.main, self.layout.archive, self.layout.active)
+        scopes: tuple[str, ...] = (self.layout.main, self.layout.archive, self.layout.active)
         if self.target_scope is not None:
             scopes += (self.target_scope,)
         snapshot = self.storage.snapshot(scopes)

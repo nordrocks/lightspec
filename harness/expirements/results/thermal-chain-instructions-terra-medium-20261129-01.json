@@ -1,0 +1,389 @@
+{
+  "version": 1,
+  "variant": "lightspec-instructions-v1",
+  "study_root": "/private/tmp/ls-instructions-chain-01",
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "medium",
+  "agent_version": "codex-cli 0.172.0",
+  "reference_comparison": "thermal-chain-terra-medium-20261128-01.json",
+  "protocol_sha256": "d20619c040b7020f3df044b947f0da2e8e3e6dd5feb88821317fcb172913a30d",
+  "instruction_files_changed": [
+    "skills/rules.md",
+    "skills/sdd-apply/SKILL.md",
+    "skills/sdd-plan/SKILL.md",
+    "skills/sdd-quick/SKILL.md",
+    "skills/sdd-spec/SKILL.md",
+    "skills/sdd-sync/SKILL.md"
+  ],
+  "references_added": [
+    "skills/references/authoring.md",
+    "skills/references/integration.md",
+    "skills/references/revisions.md"
+  ],
+  "only_instruction_files_differ": true,
+  "comparisons": {
+    "retained_lightspec": {
+      "totals": {
+        "agent_seconds": 486.69899658400027,
+        "reported_usage_sessions": 3,
+        "input_tokens": 2127136,
+        "cached_input_tokens": 1986816,
+        "output_tokens": 20420,
+        "reasoning_output_tokens": 860,
+        "uncached_input_tokens": 140320
+      },
+      "tool_calls": 66,
+      "final_documentation_passed": true
+    },
+    "instructions_v1": {
+      "totals": {
+        "agent_seconds": 466.51430270900164,
+        "reported_usage_sessions": 3,
+        "input_tokens": 1961104,
+        "cached_input_tokens": 1828608,
+        "output_tokens": 20169,
+        "reasoning_output_tokens": 798,
+        "uncached_input_tokens": 132496
+      },
+      "tool_calls": 67,
+      "final_documentation_passed": false,
+      "automated_ok": true
+    },
+    "baseline": {
+      "totals": {
+        "agent_seconds": 356.2595275839958,
+        "reported_usage_sessions": 3,
+        "input_tokens": 928487,
+        "cached_input_tokens": 863232,
+        "output_tokens": 16069,
+        "reasoning_output_tokens": 539,
+        "uncached_input_tokens": 65255
+      },
+      "tool_calls": 31
+    }
+  },
+  "deltas_percent_vs_retained_lightspec": {
+    "agent_seconds": -4.147264329014266,
+    "input_tokens": -7.805424758924673,
+    "uncached_input_tokens": -5.57582668187001,
+    "output_tokens": -1.2291870714985276,
+    "tool_calls": 1.5151515151515138
+  },
+  "features": [
+    {
+      "feature": "resume",
+      "status": "finished",
+      "agent_seconds": 180.03928054199787,
+      "automated_ok": true,
+      "new_checks": 25,
+      "accumulated_checks_including_history": 25,
+      "passed_checks": 25,
+      "session_ids": [
+        "01a2259b-fc29-74f3-b330-ff181dc5bfa8"
+      ],
+      "metrics": {
+        "version": 1,
+        "observed_file_batches": 11,
+        "snapshot_reads_complete": true,
+        "observed_tool_calls": 24,
+        "usage_last_reported": {
+          "input_tokens": 684840,
+          "cached_input_tokens": 654720,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 7463,
+          "reasoning_output_tokens": 411
+        },
+        "tool_calls_by_type": {
+          "command_execution": 24
+        },
+        "observed_failed_commands": 4,
+        "meaningful_edits": {
+          "status": "reviewed",
+          "total": 2,
+          "counts": {
+            "initial": 1,
+            "self_check_fix": 1
+          }
+        },
+        "annotations_sha256": "ba3c371196f0d41a2194c950cedcdd0d70e3a54c2683f283eb629cfef150db99",
+        "classification_rules": "manual-iterations-v2"
+      },
+      "command_output_characters": 83561,
+      "content_review": {
+        "version": 1,
+        "status": "passed_with_notes",
+        "documentation_passed": true,
+        "focused_review": {
+          "stage": "resume",
+          "boundary_state": true,
+          "resume_ticks": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "self_contained": true,
+          "snapshot_unchanged": true,
+          "unsupported_version_before_physics": true
+        },
+        "notes": [
+          "Only quick skill and shared rules loaded; no full-route skills or conditional references loaded.",
+          "Knowledge search and batched get preceded code reads; no blanket cat of specs/main.",
+          "README, CLI/application/time/system knowledge describe checkpoint/resume.",
+          "Boundary is snapshot.at; focused probe adapted only for field location and rerun successfully on nine retained controls. Automated evaluators unchanged.",
+          "Proactive history consistency correction counted after the first successful test batch; no failed product tests observed.",
+          "Two storage.busy retries after concurrent engine queries, one absent-feature file probe, one delta body-heading syntax retry. No stage or behavioral check failed."
+        ]
+      },
+      "paths": {
+        "manifest.json": "/private/tmp/ls-instructions-chain-01/lightspec/01-resume/manifest.json",
+        "events.jsonl": "/private/tmp/ls-instructions-chain-01/lightspec/01-resume/events.jsonl",
+        "agent.stdout": "/private/tmp/ls-instructions-chain-01/lightspec/01-resume/agent.stdout",
+        "result.json": "/private/tmp/ls-instructions-chain-01/lightspec/01-resume/result.json",
+        "metrics.json": "/private/tmp/ls-instructions-chain-01/lightspec/01-resume/metrics.json",
+        "final.diff": "/private/tmp/ls-instructions-chain-01/lightspec/01-resume/final.diff"
+      }
+    },
+    {
+      "feature": "observations",
+      "status": "finished",
+      "agent_seconds": 130.81524341700424,
+      "automated_ok": true,
+      "new_checks": 29,
+      "accumulated_checks_including_history": 55,
+      "passed_checks": 55,
+      "session_ids": [
+        "01a2259e-cda4-7671-a3b4-1c896db5c9be"
+      ],
+      "metrics": {
+        "version": 1,
+        "observed_file_batches": 20,
+        "snapshot_reads_complete": true,
+        "observed_tool_calls": 25,
+        "usage_last_reported": {
+          "input_tokens": 711149,
+          "cached_input_tokens": 674688,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5565,
+          "reasoning_output_tokens": 212
+        },
+        "tool_calls_by_type": {
+          "command_execution": 25
+        },
+        "observed_failed_commands": 1,
+        "meaningful_edits": {
+          "status": "reviewed",
+          "total": 2,
+          "counts": {
+            "initial": 1,
+            "self_check_fix": 1
+          }
+        },
+        "annotations_sha256": "4e300740dd1c7586b8fa5878cd5dd3bab43616af9a89af28fa98f86ce19980d1",
+        "classification_rules": "manual-iterations-v2"
+      },
+      "command_output_characters": 108395,
+      "content_review": {
+        "version": 1,
+        "status": "passed_with_notes",
+        "documentation_passed": true,
+        "focused_review": {
+          "stage": "observations",
+          "boundary_state": true,
+          "resume_ticks": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "self_contained": true,
+          "snapshot_unchanged": true,
+          "unsupported_version_before_physics": true
+        },
+        "notes": [
+          "Only quick/shared rules plus conditional revisions reference loaded; no full-route skills loaded.",
+          "Search was used, but broad rg across docs/code/tests and full-document cat were followed by overlapping get; the intended replacement of broad reading was incomplete.",
+          "Native tool calls increased from 17 to 25 versus the retained lightspec observations session.",
+          "Final review removed a set containing every periodic sample time; no failed product tests observed.",
+          "Implementation changed while IMPLEMENTED before revise-implementation; the agent then revised, reran tests/completed and closed. Final conformance passed, but return ordering did not follow the stated before-edit rule.",
+          "One missing-file probe guessed references/delta-examples.md; actual file is at skills/delta-examples.md.",
+          "README and relevant configuration/time/CLI/application/system documents updated; actual historical snapshot compatibility passed."
+        ]
+      },
+      "paths": {
+        "manifest.json": "/private/tmp/ls-instructions-chain-01/lightspec/02-observations/manifest.json",
+        "events.jsonl": "/private/tmp/ls-instructions-chain-01/lightspec/02-observations/events.jsonl",
+        "agent.stdout": "/private/tmp/ls-instructions-chain-01/lightspec/02-observations/agent.stdout",
+        "result.json": "/private/tmp/ls-instructions-chain-01/lightspec/02-observations/result.json",
+        "metrics.json": "/private/tmp/ls-instructions-chain-01/lightspec/02-observations/metrics.json",
+        "final.diff": "/private/tmp/ls-instructions-chain-01/lightspec/02-observations/final.diff"
+      }
+    },
+    {
+      "feature": "exchange",
+      "status": "finished",
+      "agent_seconds": 155.65977874999953,
+      "automated_ok": true,
+      "new_checks": 40,
+      "accumulated_checks_including_history": 97,
+      "passed_checks": 97,
+      "session_ids": [
+        "01a225a0-ebdd-7c70-865e-9a6053505a5b"
+      ],
+      "metrics": {
+        "version": 1,
+        "observed_file_batches": 11,
+        "snapshot_reads_complete": true,
+        "observed_tool_calls": 18,
+        "usage_last_reported": {
+          "input_tokens": 565115,
+          "cached_input_tokens": 499200,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 7141,
+          "reasoning_output_tokens": 175
+        },
+        "tool_calls_by_type": {
+          "command_execution": 18
+        },
+        "observed_failed_commands": 2,
+        "meaningful_edits": {
+          "status": "reviewed",
+          "total": 1,
+          "counts": {
+            "initial": 1
+          }
+        },
+        "annotations_sha256": "1a80ac8b0fe0cf15d8c1ff0b7399a3f4048d48f46c31aa4aa82c3e5cded0d5e1",
+        "classification_rules": "manual-iterations-v2"
+      },
+      "command_output_characters": 100870,
+      "content_review": {
+        "version": 1,
+        "status": "needs_documentation_fix",
+        "documentation_passed": false,
+        "focused_review": {
+          "stage": "exchange",
+          "boundary_state": true,
+          "resume_ticks": [
+            3,
+            4,
+            5
+          ],
+          "self_contained": true,
+          "snapshot_unchanged": true,
+          "unsupported_version_before_physics": true
+        },
+        "notes": [
+          "Only quick/shared rules loaded; documentation search/get preceded code reads, without blanket cat of specs/main.",
+          "Full engine CLI.md was loaded in a combined command (17,623 output characters including file inventory), offsetting part of the shorter skill context.",
+          "Two concurrent searches returned storage.busy; other searches supplied enough IDs for get.",
+          "Core uses canonical endpoint ordering, common pre-step temperatures and math.fsum; exact no-link arithmetic path preserved.",
+          "Snapshot v1 without links and v2 with links; real old serialized snapshots from both predecessors passed.",
+          "README adds correct heat-exchange section but retains the old statement that heat exchange is outside the model. Under the same review criterion used for prior studies this needs clarification.",
+          "No failed product tests or observed production corrections in this feature."
+        ],
+        "documentation_evidence": {
+          "path": "README.md",
+          "stale_text": "Теплообмен между ёмкостями не входит в модель.",
+          "new_section": "### Теплообмен"
+        }
+      },
+      "paths": {
+        "manifest.json": "/private/tmp/ls-instructions-chain-01/lightspec/03-exchange/manifest.json",
+        "events.jsonl": "/private/tmp/ls-instructions-chain-01/lightspec/03-exchange/events.jsonl",
+        "agent.stdout": "/private/tmp/ls-instructions-chain-01/lightspec/03-exchange/agent.stdout",
+        "result.json": "/private/tmp/ls-instructions-chain-01/lightspec/03-exchange/result.json",
+        "metrics.json": "/private/tmp/ls-instructions-chain-01/lightspec/03-exchange/metrics.json",
+        "final.diff": "/private/tmp/ls-instructions-chain-01/lightspec/03-exchange/final.diff"
+      }
+    }
+  ],
+  "audit_passed": true,
+  "all_nine_control_and_candidate_sessions_distinct": true,
+  "static_instruction_characters": {
+    "before": 30880,
+    "after": 15930,
+    "quick_and_core_after": 10497
+  },
+  "behavioral_observations": {
+    "all_three_sessions_loaded_only_quick_and_core": true,
+    "conditional_reference_loaded": "revisions.md in observations only",
+    "search_invocations_in_native_commands": 10,
+    "search_invocations_in_retained_lightspec": 0,
+    "storage_busy_count": 4,
+    "failed_commands": [
+      {
+        "feature": "resume",
+        "event": "e000018",
+        "category": "absent_feature_probe",
+        "output": "ls: specs/new/checkpoint-resume/spec.md: No such file or directory\n"
+      },
+      {
+        "feature": "resume",
+        "event": "e000022",
+        "category": "storage_lock_contention",
+        "output": "{\"ok\":false,\"data\":{},\"diagnostics\":[{\"code\":\"storage.busy\",\"message\":\"Another workspace operation holds the write lock\"}]}\n"
+      },
+      {
+        "feature": "resume",
+        "event": "e000023",
+        "category": "storage_lock_contention",
+        "output": "{\"ok\":false,\"data\":{},\"diagnostics\":[{\"code\":\"storage.busy\",\"message\":\"Another workspace operation holds the write lock\"}]}\n"
+      },
+      {
+        "feature": "resume",
+        "event": "e000038",
+        "category": "delta_body_shape",
+        "output": "{\"ok\":false,\"status\":\"failed\",\"operation_id\":\"3b180cec75e94e11a15df31d9f61d887\",\"data\":{},\"diagnostics\":[{\"code\":\"create.body_heading\",\"message\":\"Rule body cannot introduce structural headings\",\"path\":\"/private/tmp/ls-instructions-chain-01/lightspec/01-resume/project/lightspec/formats/rules.md\",\"line\":10,\"column\":1}]}\n"
+      },
+      {
+        "feature": "observations",
+        "event": "e000025",
+        "category": "reference_path_probe",
+        "output": "cat: .agents/skills/references/delta-examples.md: No such file or directory\n"
+      },
+      {
+        "feature": "exchange",
+        "event": "e000018",
+        "category": "storage_lock_contention",
+        "output": "{\"ok\":false,\"data\":{},\"diagnostics\":[{\"code\":\"storage.busy\",\"message\":\"Another workspace operation holds the write lock\"}]}\n"
+      },
+      {
+        "feature": "exchange",
+        "event": "e000019",
+        "category": "storage_lock_contention",
+        "output": "{\"ok\":false,\"data\":{},\"diagnostics\":[{\"code\":\"storage.busy\",\"message\":\"Another workspace operation holds the write lock\"}]}\n"
+      }
+    ],
+    "remaining_duplicate_reading": "observations: broad rg across docs/code/tests, then full-document cat, then overlapping get",
+    "large_cli_guide_read": "exchange: combined inventory and full CLI.md produced 17,623 characters",
+    "final_readme_contradiction": true
+  },
+  "meaningful_iterations": {
+    "initial": 3,
+    "self_check_fix": 2,
+    "notes": "Proactive history consistency check in resume; periodic-sampling memory correction after complete in observations. No failed product-test batch observed."
+  },
+  "usage_definition": "input includes cached; uncached = input - cached; output is provider-reported, reasoning is not added again. Native tool count is not model-request count or internal CLI invocation count.",
+  "interpretation": [
+    "Modest token reduction: input -7.8%, uncached input -5.6%; agent time -4.1%. Native tools did not decrease (67 vs 66).",
+    "All immutable regression/numerical checks, accumulated 25/55/97 feature checks, historical snapshots and SDD conformance passed.",
+    "Manual final README review found a stale assertion that heat exchange is outside the model next to the new heat-exchange section. Candidate outputs were not edited after the run.",
+    "Smaller skill text changed loading behavior, but documentation-first retrieval was inconsistent and broad reading plus get still duplicated context.",
+    "This pilot does not establish an overall quality/economy improvement. Input remains about 2.11 times baseline. Further work should address context delivery and repeated steps rather than only shorten instructions."
+  ],
+  "limitations": [
+    "One new chain against retained controls; order and cache effects uncontrolled.",
+    "Instructions form a combined intervention; no separate attribution to each wording change.",
+    "Setup and evaluator time are outside actor runtime as in the controls.",
+    "Uncached input is affected by uncontrolled cache state; no monetary cost inferred.",
+    "Manual focused probe accepted boundary time at snapshot.at in addition to state.time_seconds. Same adapted probe passed all nine retained controls; automated evaluators unchanged."
+  ],
+  "retained_evidence": "thermal-chain-instructions-terra-medium-20261129-01.evidence.json"
+}

@@ -25,8 +25,12 @@ def register(group: CliCommandGroup) -> None:
     validate — путь к одному файлу.
     --delta-feature — переключение на матрицу delta.
     """
+    bootstrap = group.add_parser("bootstrap", help="Read effective formats, examples and the preset profile", handler=inspect_bootstrap)
+    bootstrap.add_argument("--json", action="store_true", help="Return the versioned bootstrap envelope")
     schema = group.add_parser("schema", help="Inspect the compiled Registry", handler=inspect_schema)
     schema.add_argument("format", nargs="?")
+    schema.add_argument("--text", action="store_true", help="Read the selected format's Registry and authoring guidance")
+    group.add_parser("config", help="Show the resolved project configuration and format locations", handler=inspect_configuration)
 
     validate = group.add_parser("validate", help="Validate a document or the recorded workspace", handler=validate_file,
                                 preflight=validate_arguments)
@@ -49,7 +53,7 @@ def inspect_schema(
     args: argparse.Namespace,
     stdin: TextIO,
     context: CliCommandContext,
-) -> dict[str, object]:
+) -> dict[str, object] | str:
     """schema [format]: вернуть описание одного формата либо всего каталога.
 
     JSON data содержит деревья объявлений, разрешённые типы, enum,
@@ -64,7 +68,26 @@ def inspect_schema(
     if any(name not in context.validator.catalog.schemas for name in names):
         raise CliInputError("Unknown schema format")
 
+    if args.text:
+        if not args.format:
+            raise CliInputError("schema --text requires one format")
+        assert context.bootstrap is not None
+        return context.bootstrap.descriptions[args.format]
+
     return {"ok": True, "data": {name: schema_part(context.validator.catalog.schemas[name].root) for name in names}, "diagnostics": []}
+
+
+def inspect_bootstrap(args: argparse.Namespace, stdin: TextIO,
+                      context: CliCommandContext) -> dict[str, object] | str:
+    assert context.bootstrap is not None
+    if args.json:
+        return {"ok": True, "data": context.bootstrap.data(), "diagnostics": []}
+    return context.bootstrap.markdown
+
+
+def inspect_configuration(args: argparse.Namespace, stdin: TextIO,
+                          context: CliCommandContext) -> dict[str, object]:
+    return {"ok": True, "data": context.configuration or {}, "diagnostics": []}
 
 
 def validate_file(

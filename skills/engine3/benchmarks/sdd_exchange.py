@@ -41,7 +41,7 @@ def measure():
 
     spec=heredoc(blocks('skills/sdd-spec/SKILL.md','sh')[0])
     contract=heredoc(next(b for b in blocks('skills/delta-examples.md','sh') if 'cat > /tmp/auth-api.md' in b))
-    plan_template=blocks('skills/sdd-plan/SKILL.md','markdown')[0]
+    plan_template=new_document('presets/default/formats/task.md','0000000000000003')
     report_template=blocks('skills/sdd-apply/SKILL.md','markdown')[0]
 
     all_traces={}
@@ -49,6 +49,7 @@ def measure():
         trace=[]
         with tempfile.TemporaryDirectory(prefix='lightspec-token-trace-') as folder:
             root=Path(folder)
+            (root/'lightspec.json').write_text(json.dumps({'version':1,'preset':str(PROJECT/'presets/default')}))
             def run(*args,body='',phase=None):
                 output=io.StringIO()
                 code=main(['--root',str(root),*args],stdin=io.StringIO(body),stdout=output)
@@ -73,8 +74,8 @@ def measure():
                 return run('create','--feature',feature,'testrun','--input','-',body=text,phase=phase)
             run('new','--feature','base','--input','-',body=spec.replace('# Второй фактор при входе','# Базовая авторизация',1))
             element=run('delta','--feature','base','--path','_contracts/auth-api.md','--input','-',body=contract)['data']['ids'][1]
-            requirement=run('delta','--feature','base','--path','auth/login-requirements.md','--input','-',body=new_document('skills/formats/requirements.md',element))['data']['ids'][1]
-            block=run('delta','--feature','base','--path','auth/login.md','--input','-',body=new_document('skills/formats/domain-docs.md',element))['data']['ids'][1]
+            requirement=run('delta','--feature','base','--path','auth/login-requirements.md','--input','-',body=new_document('presets/default/formats/requirements.md',element))['data']['ids'][1]
+            block=run('delta','--feature','base','--path','auth/login.md','--input','-',body=new_document('presets/default/formats/domain-docs.md',element))['data']['ids'][1]
             run('transition','--feature','base','approve-spec','--confirmed')
             task=make_plan('base',requirement,element)
             run('transition','--feature','base','approve-plan','--confirmed')
@@ -82,6 +83,7 @@ def measure():
             run('transition','--feature','base','complete')
             run('transition','--feature','base','close','--confirmed')
 
+            run('bootstrap','--json',phase='spec')
             run('new','--feature','login-mfa','--route',route,'--input','-',body=spec,phase='spec')
             run('search','второй','--format','requirements','--limit','5',phase='spec')
             objects=run('get',requirement,element,'--feature','login-mfa',phase='spec')['data']['objects']
@@ -99,10 +101,8 @@ def measure():
             run('transition','--feature','login-mfa','close','--confirmed',phase='sync')
         all_traces[route]=trace
     files = [PROJECT / 'skills/rules.md', *sorted((PROJECT / 'skills').glob('sdd-*/SKILL.md')),
-             *sorted((PROJECT / 'skills/formats').glob('*.md')), PROJECT / 'skills/delta-examples.md']
-    common_files = ['skills/rules.md',
-        *['skills/formats/' + name + '.md' for name in ('entities', 'spec', 'requirements', 'contracts', 'delta', 'domain-docs', 'plan', 'testrun')],
-        'skills/delta-examples.md']
+             PROJECT / 'skills/delta-examples.md']
+    common_files = ['skills/rules.md', 'skills/delta-examples.md']
     loads = {route: common_files + ['skills/sdd-' + stage + '/SKILL.md' for stage in stages]
              for route, stages in ((Route.FULL.value, ('spec', 'plan', 'apply', 'sync')),
                                    (Route.QUICK.value, (Route.QUICK.value, 'spec', 'plan', 'apply', 'sync')))}

@@ -161,6 +161,8 @@ class PartSchema:
     span: Span | None = None
     # Позиция заголовка объявления для ошибок сопоставления.
     title_span: Span | None = None
+    # Разрешено ли пресету добавлять свойства этой части.
+    extendable: bool = False
 
     def walk(self) -> Iterator[PartSchema]:
         """Обойти объявления в глубину, сначала сам узел, затем его детей."""

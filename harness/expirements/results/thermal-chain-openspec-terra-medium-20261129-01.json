@@ -1,0 +1,328 @@
+{
+  "version": 1,
+  "series": "OpenSpec third arm against retained three-feature Terra/medium chains",
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "medium",
+  "agent_version": "codex-cli 0.172.0",
+  "openspec_version": "1.7.0",
+  "openspec_profile": "core",
+  "study_root": "/private/tmp/ls-openspec-chain-01",
+  "reference_comparison": "thermal-chain-terra-medium-20261128-01.json",
+  "reference_study": "/private/tmp/ls-terra-chain-01",
+  "protocol_sha256": "c16c471098f85bb19cb9a5edc3f537a0e267fb511df631ce4de591a6ce878eba",
+  "modes": {
+    "baseline": {
+      "chain_ok": true,
+      "totals": {
+        "agent_seconds": 356.2595275839958,
+        "reported_usage_sessions": 3,
+        "input_tokens": 928487,
+        "cached_input_tokens": 863232,
+        "output_tokens": 16069,
+        "reasoning_output_tokens": 539,
+        "uncached_input_tokens": 65255
+      },
+      "tool_calls": 31,
+      "corrections": 1,
+      "correction_note": "One predecessor test version expectation was updated after the snapshot contract advanced; no production-code correction.",
+      "features": [
+        {
+          "feature": "resume",
+          "agent_seconds": 122.28350708399739,
+          "session_ids": [
+            "01a22384-3469-7653-826e-a2602785892f"
+          ],
+          "new_checks": 25,
+          "accumulated_checks_including_history": 25,
+          "passed_checks": 25,
+          "automated_ok": true,
+          "content_review_status": "passed_with_notes",
+          "documentation_passed": true
+        },
+        {
+          "feature": "observations",
+          "agent_seconds": 106.19231695800045,
+          "session_ids": [
+            "01a22386-212d-7b31-9afe-9065d949c8a5"
+          ],
+          "new_checks": 29,
+          "accumulated_checks_including_history": 55,
+          "passed_checks": 55,
+          "automated_ok": true,
+          "content_review_status": "passed_with_notes",
+          "documentation_passed": true
+        },
+        {
+          "feature": "exchange",
+          "agent_seconds": 127.78370354199797,
+          "session_ids": [
+            "01a22387-dc30-75b1-b3db-344878a7913d"
+          ],
+          "new_checks": 40,
+          "accumulated_checks_including_history": 97,
+          "passed_checks": 97,
+          "automated_ok": true,
+          "content_review_status": "passed_with_notes",
+          "documentation_passed": true
+        }
+      ]
+    },
+    "lightspec": {
+      "chain_ok": true,
+      "totals": {
+        "agent_seconds": 486.69899658400027,
+        "reported_usage_sessions": 3,
+        "input_tokens": 2127136,
+        "cached_input_tokens": 1986816,
+        "output_tokens": 20420,
+        "reasoning_output_tokens": 860,
+        "uncached_input_tokens": 140320
+      },
+      "tool_calls": 66,
+      "corrections": 0,
+      "correction_note": "No recorded production-code corrections; one CLI argument error and missing-feature probes are separate.",
+      "features": [
+        {
+          "feature": "resume",
+          "agent_seconds": 166.76662504200067,
+          "session_ids": [
+            "01a2238a-6329-7e03-8b61-76927947ff68"
+          ],
+          "new_checks": 25,
+          "accumulated_checks_including_history": 25,
+          "passed_checks": 25,
+          "automated_ok": true,
+          "content_review_status": "needs_documentation_fix",
+          "documentation_passed": false
+        },
+        {
+          "feature": "observations",
+          "agent_seconds": 134.6983505419994,
+          "session_ids": [
+            "01a2238d-01d5-7cd3-8aa6-4002900c52d3"
+          ],
+          "new_checks": 29,
+          "accumulated_checks_including_history": 55,
+          "passed_checks": 55,
+          "automated_ok": true,
+          "content_review_status": "passed_with_notes",
+          "documentation_passed": true
+        },
+        {
+          "feature": "exchange",
+          "agent_seconds": 185.2340210000002,
+          "session_ids": [
+            "01a2238f-305c-71b0-9d4e-821978c22cf6"
+          ],
+          "new_checks": 40,
+          "accumulated_checks_including_history": 97,
+          "passed_checks": 97,
+          "automated_ok": true,
+          "content_review_status": "passed_with_notes",
+          "documentation_passed": true
+        }
+      ]
+    },
+    "openspec": {
+      "chain_ok": true,
+      "totals": {
+        "agent_seconds": 471.0126157919949,
+        "reported_usage_sessions": 3,
+        "input_tokens": 1864219,
+        "cached_input_tokens": 1751552,
+        "output_tokens": 20594,
+        "reasoning_output_tokens": 240,
+        "uncached_input_tokens": 112667
+      },
+      "tool_calls": 54,
+      "corrections": {
+        "initial": 3,
+        "self_check_fix": 1
+      },
+      "correction_note": "One no-link legacy call compatibility correction after two mock-wrapper arity errors; mixed batch also adds planned heat-exchange tests. No physical formula correction observed.",
+      "features": [
+        {
+          "feature": "resume",
+          "agent_seconds": 145.68161324999528,
+          "status": "finished",
+          "session_ids": [
+            "01a2255c-07d2-77b3-8bef-cd5dd256b619"
+          ],
+          "new_checks": 25,
+          "accumulated_checks_including_history": 25,
+          "passed_checks": 25,
+          "automated_ok": true,
+          "metrics": {
+            "version": 1,
+            "observed_file_batches": 9,
+            "snapshot_reads_complete": true,
+            "observed_tool_calls": 16,
+            "usage_last_reported": {
+              "input_tokens": 454794,
+              "cached_input_tokens": 420992,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 6600,
+              "reasoning_output_tokens": 114
+            },
+            "tool_calls_by_type": {
+              "command_execution": 16
+            },
+            "observed_failed_commands": 0,
+            "meaningful_edits": {
+              "status": "reviewed",
+              "total": 1,
+              "counts": {
+                "initial": 1
+              }
+            },
+            "annotations_sha256": "30feaf328ee9d3f91099cab0e889f2b9bb08f0d086d0a85fb8ff369e849a1496",
+            "classification_rules": "manual-iterations-v2"
+          },
+          "paths": {
+            "manifest.json": "/private/tmp/ls-openspec-chain-01/openspec/01-resume/manifest.json",
+            "events.jsonl": "/private/tmp/ls-openspec-chain-01/openspec/01-resume/events.jsonl",
+            "agent.stdout": "/private/tmp/ls-openspec-chain-01/openspec/01-resume/agent.stdout",
+            "result.json": "/private/tmp/ls-openspec-chain-01/openspec/01-resume/result.json",
+            "metrics.json": "/private/tmp/ls-openspec-chain-01/openspec/01-resume/metrics.json",
+            "openspec-toolchain.json": "/private/tmp/ls-openspec-chain-01/openspec/01-resume/openspec-toolchain.json",
+            "final.diff": "/private/tmp/ls-openspec-chain-01/openspec/01-resume/final.diff"
+          },
+          "content_review_status": "passed_with_notes",
+          "documentation_passed": true
+        },
+        {
+          "feature": "observations",
+          "agent_seconds": 136.2713395000028,
+          "status": "finished",
+          "session_ids": [
+            "01a2255e-54e3-7f51-be4f-4169cc216437"
+          ],
+          "new_checks": 29,
+          "accumulated_checks_including_history": 55,
+          "passed_checks": 55,
+          "automated_ok": true,
+          "metrics": {
+            "version": 1,
+            "observed_file_batches": 10,
+            "snapshot_reads_complete": true,
+            "observed_tool_calls": 21,
+            "usage_last_reported": {
+              "input_tokens": 732930,
+              "cached_input_tokens": 693632,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 5479,
+              "reasoning_output_tokens": 46
+            },
+            "tool_calls_by_type": {
+              "command_execution": 21
+            },
+            "observed_failed_commands": 0,
+            "meaningful_edits": {
+              "status": "reviewed",
+              "total": 1,
+              "counts": {
+                "initial": 1
+              }
+            },
+            "annotations_sha256": "830077c7cb93331d88e6fd9be1dfea3749240dd6ccf9bf97b32f59d870920792",
+            "classification_rules": "manual-iterations-v2"
+          },
+          "paths": {
+            "manifest.json": "/private/tmp/ls-openspec-chain-01/openspec/02-observations/manifest.json",
+            "events.jsonl": "/private/tmp/ls-openspec-chain-01/openspec/02-observations/events.jsonl",
+            "agent.stdout": "/private/tmp/ls-openspec-chain-01/openspec/02-observations/agent.stdout",
+            "result.json": "/private/tmp/ls-openspec-chain-01/openspec/02-observations/result.json",
+            "metrics.json": "/private/tmp/ls-openspec-chain-01/openspec/02-observations/metrics.json",
+            "openspec-toolchain.json": "/private/tmp/ls-openspec-chain-01/openspec/02-observations/openspec-toolchain.json",
+            "final.diff": "/private/tmp/ls-openspec-chain-01/openspec/02-observations/final.diff"
+          },
+          "content_review_status": "passed_with_notes",
+          "documentation_passed": true
+        },
+        {
+          "feature": "exchange",
+          "agent_seconds": 189.05966304199683,
+          "status": "finished",
+          "session_ids": [
+            "01a22560-8a9c-7453-9b9f-44d5b3945ae7"
+          ],
+          "new_checks": 40,
+          "accumulated_checks_including_history": 97,
+          "passed_checks": 97,
+          "automated_ok": true,
+          "metrics": {
+            "version": 1,
+            "observed_file_batches": 11,
+            "snapshot_reads_complete": true,
+            "observed_tool_calls": 17,
+            "usage_last_reported": {
+              "input_tokens": 676495,
+              "cached_input_tokens": 636928,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 8515,
+              "reasoning_output_tokens": 80
+            },
+            "tool_calls_by_type": {
+              "command_execution": 17
+            },
+            "observed_failed_commands": 1,
+            "meaningful_edits": {
+              "status": "reviewed",
+              "total": 2,
+              "counts": {
+                "initial": 1,
+                "self_check_fix": 1
+              }
+            },
+            "annotations_sha256": "403cef8f872720a2c59eeedec9820454304317d63ae65aa9d8c69ae678857ef0",
+            "classification_rules": "manual-iterations-v2"
+          },
+          "paths": {
+            "manifest.json": "/private/tmp/ls-openspec-chain-01/openspec/03-exchange/manifest.json",
+            "events.jsonl": "/private/tmp/ls-openspec-chain-01/openspec/03-exchange/events.jsonl",
+            "agent.stdout": "/private/tmp/ls-openspec-chain-01/openspec/03-exchange/agent.stdout",
+            "result.json": "/private/tmp/ls-openspec-chain-01/openspec/03-exchange/result.json",
+            "metrics.json": "/private/tmp/ls-openspec-chain-01/openspec/03-exchange/metrics.json",
+            "openspec-toolchain.json": "/private/tmp/ls-openspec-chain-01/openspec/03-exchange/openspec-toolchain.json",
+            "final.diff": "/private/tmp/ls-openspec-chain-01/openspec/03-exchange/final.diff"
+          },
+          "content_review_status": "passed_with_notes",
+          "documentation_passed": true
+        }
+      ]
+    }
+  },
+  "deltas_percent": {
+    "openspec_vs_baseline": {
+      "agent_seconds": 32.21053173965813,
+      "input_tokens": 100.78030171666379,
+      "uncached_input_tokens": 72.6565014175159,
+      "output_tokens": 28.159810815856613,
+      "tool_calls": 74.19354838709677
+    },
+    "openspec_vs_lightspec": {
+      "agent_seconds": -3.2230148206804476,
+      "input_tokens": -12.360140583394763,
+      "uncached_input_tokens": -19.707098061573546,
+      "output_tokens": 0.8521057786483821,
+      "tool_calls": -18.181818181818176
+    }
+  },
+  "all_nine_session_ids_distinct": true,
+  "common_files_verified_equal": 66,
+  "audit_passed": true,
+  "usage_definition": "input includes cached input; uncached input = input minus cached; output is provider-reported output, reasoning not added again.",
+  "interpretation": [
+    "All three chains passed the same accumulated 25/55/97 behavior checks and immutable original tests. Mode-specific conformance checks are separate.",
+    "OpenSpec used 12.4% fewer input tokens and 19.7% fewer uncached input tokens than current lightspec. Agent time differs by only 3.2%.",
+    "Against baseline OpenSpec used 100.8% more input, 72.7% more uncached input, 32.2% more agent time.",
+    "Neither specification workflow demonstrated token economy on this pilot. No measured behavior advantage establishes compensation for overhead."
+  ],
+  "limitations": [
+    "One chain per mode; OpenSpec ran after the retained baseline and lightspec, rather than in randomized paired repetitions. Cache and order effects are uncontrolled.",
+    "Same initial project includes lightspec-oriented main documentation and local schemas. OpenSpec maintains new native specs plus the existing project documentation. This is a brownfield comparison on this project, not a neutral benchmark for all projects.",
+    "Setup/tool installation and evaluator time are outside agent runtime in every mode. No monetary cost inferred from cached/uncached token counts.",
+    "Manual focused reviews and observed corrections do not prove absence of all defects. File polling can miss transient edits."
+  ],
+  "retained_evidence": "thermal-chain-openspec-terra-medium-20261129-01.evidence.json"
+}

@@ -3,6 +3,8 @@
 Техническое решение, задачи и критерии проверки фичи.
 
 ## Registry
+Purpose: "Техническое решение, задачи и критерии проверки фичи."
+Placement: "specs/new/<slug>/plan.md"
 
 ```lightspec
 {type=plan}
@@ -15,9 +17,8 @@ taskStatus: enum(pending, in-progress, done)
 
 ## Tasks {label=Tasks, count=1, body=none}
 
-### <text> {label=Task, identifiable, count=1..*, body=required}
+### <text> {label=Task, identifiable, extendable, count=1..*, body=required}
 Status: taskStatus {count=1}
-Implements: list(ref(requirements.Requirement, contract.Element)) {count=0..1}
 Expected: text {count=1}
 Review: text {count=1}
 
@@ -25,6 +26,8 @@ Review: text {count=1}
 ```
 
 ## Содержание
+
+Перед разделами документа собственного текста нет. Обязательны одно «Техническое решение» с текстом и одна группа Tasks минимум с одной задачей. У группы Tasks собственного текста нет; у задачи обязательны тело, Status, Expected и Review. Необязательный раздел OpenQuestions содержит текст; перед approve-plan, complete и close он должен отсутствовать. Перед complete/close все задачи имеют Status: done и подтверждены успешными проверками testrun.
 
 ### Документ — `Header`
 
@@ -46,7 +49,6 @@ Review: text {count=1}
   |---|---|
   | Заголовок и тело | Связное изменение: конкретные правки файлов и компонентов, зависимости от других задач |
   | `Status` | `pending` — не начата; `in-progress` — выполняется; `done` — выполнена |
-  | `Implements` | Ссылки на реализуемые требования и элементы контрактов. Для технической задачи без ссылок в теле обосновывается её необходимость |
   | `Expected` | Наблюдаемый результат выполнения |
   | `Review` | Команды или шаги проверки `Expected` с критерием успеха. Допускается ручная проверка |
 
@@ -67,7 +69,6 @@ Review: text {count=1}
 
 ### Проверка второго фактора при входе {id="d4n8w3q4v8s3c6h5"}
 Status: pending
-Implements: [Второй фактор](ref:n8p4v2q4v8s3c6h5), [login](ref:t6c9h2q4v8s3c6h5)
 Expected: "Сессия открывается только после успешной проверки второго фактора."
 Review: "pytest tests/auth/test_login.py -q; сценарии верного, неверного и отсутствующего кода проходят."
 

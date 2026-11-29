@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "duration_seconds": 12,
+  "sample_every_seconds": 2,
+  "vessels": [
+    {"id": "controlled", "capacity_j_per_k": 10, "initial_c": 19,
+     "heater_w": 30, "load_w": 10, "thermostat": {"lower_c": 20, "upper_c": 24}},
+    {"id": "manual", "capacity_j_per_k": 20, "initial_c": 10,
+     "heater_w": 40, "initially_on": true}
+  ],
+  "events": [
+    {"at": 4, "vessel": "manual", "kind": "set_heater", "value": false},
+    {"at": 6, "vessel": "controlled", "kind": "set_load", "value": 20},
+    {"at": 8, "vessel": "manual", "kind": "set_load", "value": 10}
+  ]
+}

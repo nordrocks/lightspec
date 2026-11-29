@@ -1,0 +1,686 @@
+{
+  "version": 1,
+  "study_root": "/private/tmp/ls-instructions-chain-01",
+  "native_tool_calls": 67,
+  "command_output_characters": 292826,
+  "method": "Each native command_execution item counted once after completion, including failed attempts. Mixed batches classified by their main action. Character shares refer to returned command output, not tokens or all model input.",
+  "groups": {
+    "bootstrap": {
+      "calls": 3,
+      "output_characters": 49071,
+      "call_percent": 4.48,
+      "output_percent": 16.76
+    },
+    "skills_rules_references": {
+      "calls": 7,
+      "output_characters": 33103,
+      "call_percent": 10.45,
+      "output_percent": 11.3
+    },
+    "inventory_text_search": {
+      "calls": 4,
+      "output_characters": 12750,
+      "call_percent": 5.97,
+      "output_percent": 4.35
+    },
+    "cli_help_and_guide": {
+      "calls": 5,
+      "output_characters": 24354,
+      "call_percent": 7.46,
+      "output_percent": 8.32
+    },
+    "search_get": {
+      "calls": 12,
+      "output_characters": 63383,
+      "call_percent": 17.91,
+      "output_percent": 21.65
+    },
+    "code_test_reads": {
+      "calls": 4,
+      "output_characters": 49232,
+      "call_percent": 5.97,
+      "output_percent": 16.81
+    },
+    "feature_material_writes": {
+      "calls": 10,
+      "output_characters": 3883,
+      "call_percent": 14.93,
+      "output_percent": 1.33
+    },
+    "stages_and_test_reports": {
+      "calls": 8,
+      "output_characters": 8379,
+      "call_percent": 11.94,
+      "output_percent": 2.86
+    },
+    "implementation_and_tests": {
+      "calls": 9,
+      "output_characters": 25664,
+      "call_percent": 13.43,
+      "output_percent": 8.76
+    },
+    "git_date_material_review": {
+      "calls": 4,
+      "output_characters": 7577,
+      "call_percent": 5.97,
+      "output_percent": 2.59
+    },
+    "project_document_reads": {
+      "calls": 1,
+      "output_characters": 15430,
+      "call_percent": 1.49,
+      "output_percent": 5.27
+    }
+  },
+  "engine_cli_invocations_reconstructed": {
+    "total": 54,
+    "counts": {
+      "bootstrap": 3,
+      "help": 3,
+      "search": 10,
+      "get": 13,
+      "new": 3,
+      "delta": 4,
+      "create": 6,
+      "transition": 11,
+      "validate": 1
+    },
+    "method": "Expanded outer shell commands and executed Python helpers: observations helper has one batched get; exchange helper has eight individual get calls. Child processes are reconstructed from scripts, not independently instrumented by the journal."
+  },
+  "calls": [
+    {
+      "stage": "01-resume",
+      "item": "item_1",
+      "group": "bootstrap",
+      "command": "/bin/zsh -lc 'python3 .agents/skills/engine3 bootstrap'",
+      "output_characters": 16357,
+      "exit_code": 0
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_2",
+      "group": "skills_rules_references",
+      "command": "/bin/zsh -lc 'cat .agents/skills/rules.md'",
+      "output_characters": 7324,
+      "exit_code": 0
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_3",
+      "group": "skills_rules_references",
+      "command": "/bin/zsh -lc 'cat .agents/skills/sdd-quick/SKILL.md'",
+      "output_characters": 3173,
+      "exit_code": 0
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_4",
+      "group": "inventory_text_search",
+      "command": "/bin/zsh -lc 'rg --files specs thermal tests'",
+      "output_characters": 1375,
+      "exit_code": 0
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_5",
+      "group": "cli_help_and_guide",
+      "command": "/bin/zsh -lc 'python3 .agents/skills/engine3 --help'",
+      "output_characters": 1378,
+      "exit_code": 0
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_6",
+      "group": "inventory_text_search",
+      "command": "/bin/zsh -lc 'ls specs/new/checkpoint-resume/spec.md'",
+      "output_characters": 67,
+      "exit_code": 1
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_9",
+      "group": "search_get",
+      "command": "/bin/zsh -lc \"python3 .agents/skills/engine3 search 'команд' --limit 10\"",
+      "output_characters": 124,
+      "exit_code": 1
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_7",
+      "group": "search_get",
+      "command": "/bin/zsh -lc \"python3 .agents/skills/engine3 search 'наблюдени' --limit 5\"",
+      "output_characters": 124,
+      "exit_code": 1
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_8",
+      "group": "search_get",
+      "command": "/bin/zsh -lc \"python3 .agents/skills/engine3 search 'запуск' --limit 10\"",
+      "output_characters": 2177,
+      "exit_code": 0
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_10",
+      "group": "search_get",
+      "command": "/bin/zsh -lc \"python3 .agents/skills/engine3 search 'наблюдени' --limit 20 && python3 .agents/skills/engine3 search 'команд' --limit 20 && python3 .agents/skills/engine3 get 1318mv3zfxzakw5f dqdmak848estt25b m7bx2w7c4tzsbz52\"",
+      "output_characters": 10701,
+      "exit_code": 0
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_11",
+      "group": "code_test_reads",
+      "command": "/bin/zsh -lc 'cat thermal/application/simulation.py thermal/cli.py thermal/adapters/configuration.py thermal/adapters/results.py thermal/domain/model.py thermal/domain/control.py thermal/scheduling/events.py'",
+      "output_characters": 11809,
+      "exit_code": 0
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_13",
+      "group": "cli_help_and_guide",
+      "command": "/bin/zsh -lc \"cat .agents/skills/engine3/CLI.md | rg -n -A 75 'JSON для автоматизации'\"",
+      "output_characters": 3125,
+      "exit_code": 0
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_14",
+      "group": "search_get",
+      "command": "/bin/zsh -lc 'python3 .agents/skills/engine3 get pvaejhasnvkhqdbm aynjc6em9xhegywq 88d9we1k7293skfj 54bt706w5t7z8y68 && cat tests/test_cli.py tests/test_simulation.py README.md'",
+      "output_characters": 15263,
+      "exit_code": 0
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_15",
+      "group": "feature_material_writes",
+      "command": "/bin/zsh -lc 'cat > \"$TMPDIR/checkpoint-spec.md\" <<'\"'EOF'\n# Сохранение и продолжение эксперимента\n\n## Контекст\n\nРасчёт начинается с нуля; нужно сохранять промежуточную границу и получать полный результат без повторения интервалов.\n\n## Границы\n\nДобавить команды checkpoint и resume, самодостаточный версионированный снимок, проверку входа и атомарный вывод. Граница — целая секунда строго внутри эксперимента до команд и управления. Сохранить формат и поведение run; теплообмен и иные изменения исключены.\n\n## Решения\n\nСнимок содержит конфигурацию, полное состояние и историю до границы. Продолжение обрабатывает эту границу обычным порядком. Ошибки не публикуют результат.\nEOF\npython3 .agents/skills/engine3 new --feature checkpoint-resume --route quick --input \\\"\"'$TMPDIR/checkpoint-spec.md\"'",
+      "output_characters": 324,
+      "exit_code": 0
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_16",
+      "group": "feature_material_writes",
+      "command": "/bin/zsh -lc 'cat > \"$TMPDIR/make_delta.py\" <<'\"'PY'\nimport json, os\nchanges=[\n {'change':'MODIFIED','id':'dqdmak848estt25b','data':{'label':'Operation','title':'Запуск расчёта','properties':{'Input':'Experiment: vessels, duration_seconds, sample_every_seconds, events.','Output':'Новый JSON-совместимый результат version=1.','Errors':'ValueError для недопустимых параметров; ArithmeticError для неограниченного численного результата.'},'body':'Experiment и run предоставляются прикладной подсистемой. Продолжительность и частота выдачи — положительные целые секунды. Повторный запуск одинакового эксперимента даёт одинаковый результат и не изменяет параметры эксперимента.\\\\n\\\\nРезультат содержит version, duration_seconds, samples, events, energy_j. Наблюдение содержит at, temperatures_c и heaters_on. Энергия по каждой ёмкости содержит supplied и removed в джоулях. Словари ёмкостей и записи управления упорядочены по ID; запланированные команды одного момента сохраняют порядок входного списка. Частота наблюдений не меняет физику, переключения и энергию. run начинает с нуля.'}},\n {'change':'MODIFIED','id':'m7bx2w7c4tzsbz52','data':{'label':'Operation','title':'Запуск команды','properties':{'Input':'python3 -m thermal run <configuration> [--output <result>]; checkpoint <configuration> --at <секунда> --output <snapshot>; resume <snapshot> --output <result>.','Output':'JSON в stdout для run без output, иначе атомарно заменённый файл; код 0.','Errors':'Код 1 и JSON-диагностика в stderr; ошибки синтаксиса обрабатывает argparse.'},'body':'Диагностика содержит ok: false, code, message. Коды invalid_configuration для недопустимого входа, invalid_result для численного переполнения, io_error для ошибок ввода-вывода и кодировки. При ошибке прежний файл не заменяется. Выход не может совпадать с входным файлом. JSON UTF-8, ключи отсортированы, бесконечные значения недопустимы. Результат run не является снимком.'}},\n {'change':'MODIFIED','id':'1318mv3zfxzakw5f','data':{'label':'Section','title':'Прикладной запуск','body':'Слой application зависит от domain, calculation, scheduling. Experiment проверяет ограничения эксперимента. Общий цикл управляет состоянием и порядком шага, журналом и наблюдениями; он может остановиться перед обработкой границы и продолжить с неё. Адаптер снимка сериализует и проверяет конфигурацию, состояние и историю; CLI отвечает за файловый ввод и атомарную публикацию.'}},\n {'change':'ADDED','path':'contracts/cli.md','format':'interfaces','parent':'h49976jz8c679j7z','data':{'label':'Operation','title':'Снимок и продолжение','properties':{'Input':'Конфигурация и целое at внутри эксперимента; либо снимок version=1.','Output':'Самодостаточный снимок либо полный результат формата run.','Errors':'Недопустимый или неподдерживаемый снимок отклоняется до публикации.'},'body':'Снимок JSON version=1 содержит configuration (полная конфигурация версии 1), at, state (temperatures_c, heaters_on, loads_w, supplied_j, removed_j), samples и events. Ключи состояния совпадают с ID ёмкостей; числа конечны, нагрузки и энергии неотрицательны, состояния нагревателей булевы. История содержит только моменты до at, наблюдения соответствуют расписанию. Снимок создаётся после интервалов [0, at), до команд и управления в at. Продолжение не требует исходного файла и не пересчитывает предшествующие интервалы.'}},\n {'change':'ADDED','path':'requirements/time.md','format':'rules','parent':'nnhacvk0vwc6zej7','data':{'label':'Rule','title':'Продолжение с промежуточной границы','body':'Снимок на целой границе строго между нулём и концом сохраняет состояние, историю и параметры эксперимента. Продолжение выполняет команды и управление границы один раз и выдаёт полный результат, совпадающий с непрерывным расчётом в численном допуске.\\\\n\\\\n### Граница и гистерезис\\\\n\\\\nПри команде на границе и термостате внутри полосы продолжение сохраняет предыдущее состояние нагревателя, а журнал и энергия совпадают с непрерывным запуском.'}}\n]\nwith open(os.path.join(os.environ['TMPDIR'],'checkpoint-delta.json'),'w') as f: json.dump(changes,f,ensure_ascii=False)\nPY\npython3 \\\"\"'$TMPDIR/make_delta.py\"\npython3 .agents/skills/engine3 delta --feature checkpoint-resume --input \"$TMPDIR/checkpoint-delta.json\"'",
+      "output_characters": 320,
+      "exit_code": 1
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_17",
+      "group": "feature_material_writes",
+      "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json,os\np=os.path.join(os.environ['TMPDIR'],'checkpoint-delta.json')\nx=json.load(open(p)); d=x[-1]['data']; d['body'],scenario=d['body'].split('\\\\n\\\\n### Граница и гистерезис\\\\n\\\\n'); d['children']=[{'label':'Scenario','title':'Граница и гистерезис','body':scenario}]; json.dump(x,open(p,'w'),ensure_ascii=False)\nPY\npython3 .agents/skills/engine3 delta --feature checkpoint-resume --input \\\"\"'$TMPDIR/checkpoint-delta.json\"'",
+      "output_characters": 259,
+      "exit_code": 0
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_18",
+      "group": "feature_material_writes",
+      "command": "/bin/zsh -lc 'cat > \"$TMPDIR/checkpoint-plan.md\" <<'\"'EOF'\n# План сохранения и продолжения\n\n## Техническое решение\n\nВыделить общий цикл до произвольной границы и продолжение из состояния. Снимок хранит полную конфигурацию, рабочее состояние и историю; адаптер строго проверяет структуру и согласованность истории до запуска. CLI использует атомарную запись и защищает вход. Проверить эквивалентность на границах, ошибки и совместимость.\n\n## Tasks\n\n### Снимок и продолжение { }\nStatus: pending\nExpected: \\\"Самодостаточный снимок возобновляется без пересчёта и даёт полный результат; ошибки сохраняют выход.\\\"\nReview: \\\"python3 -m unittest discover -s tests -v и пример CLI проходят; проверены границы, гистерезис, команды и повреждённые снимки.\\\"\nImplements: [Запуск расчёта](ref:dqdmak848estt25b), [Запуск команды](ref:m7bx2w7c4tzsbz52), [Снимок и продолжение](ref:pbnrgabycbhs7mbb), [Продолжение с промежуточной границы](ref:fx1pqq2egey8n9ns)\n\n**Изменение:** добавить сохранение и восстановление состояния в существующий расчёт и CLI.\n\n**Реализация:** общий цикл сохраняет состояние до обработки границы; адаптер кодирует конфигурацию, состояние и историю и проверяет их. CLI публикует результат после успешного расчёта.\n\n**Файлы:**\n\n- \"'`MOD thermal/application/simulation.py` — цикл и продолжение.\n- `ADD thermal/adapters/checkpoint.py` — формат и проверка снимка.\n- `MOD thermal/cli.py` — команды и ошибки.\n- `MOD tests/test_cli.py`, `MOD tests/test_simulation.py` — сценарии и отказы.\n- `MOD README.md` — использование.\nEOF\nsed -i '\"'' 's/ { }//' \\\"\"'$TMPDIR/checkpoint-plan.md\"\npython3 .agents/skills/engine3 create --feature checkpoint-resume plan --input \"$TMPDIR/checkpoint-plan.md\"'",
+      "output_characters": 200,
+      "exit_code": 0
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_20",
+      "group": "stages_and_test_reports",
+      "command": "/bin/zsh -lc 'python3 .agents/skills/engine3 transition --feature checkpoint-resume approve-plan --confirmed'",
+      "output_characters": 312,
+      "exit_code": 0
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_21",
+      "group": "implementation_and_tests",
+      "command": "/bin/zsh -lc \"python3 - <<'PY'\np='thermal/application/simulation.py'\ns=open(p).read(); start=s.index('def run(experiment:')\ns=s[:start]+'''def progress(experiment: Experiment, state: PlantState, samples: list, records: list, stop: int):\n    vessels = tuple(sorted(experiment.vessels, key=lambda vessel: vessel.identifier))\n    queue = event_queue(experiment.events)\n    for tick in range(state.time_seconds, stop):\n        records.extend(apply(queue.get(tick, ()), state))\n        for vessel in vessels:\n            identifier = vessel.identifier\n            enabled = heater_state(vessel.thermostat, state.temperatures_c[identifier], state.heaters_on[identifier])\n            if enabled \"'!= state.heaters_on[identifier]:\n                records.append({\"at\": tick, \"vessel\": identifier, \"kind\": \"control\", \"value\": enabled})\n            state.heaters_on[identifier] = enabled\n        if tick % experiment.sample_every_seconds == 0:\n            samples.append(observe(state))\n        state = advance(vessels, state)\n    return state\n\n\ndef finish(experiment: Experiment, state: PlantState, samples: list, records: list) -> dict[str, object]:\n    state = progress(experiment, state, samples, records, experiment.duration_seconds)\n    samples.append(observe(state))\n    return {\"version\": 1, \"duration_seconds\": state.time_seconds, \"samples\": samples, \"events\": records,\n            \"energy_j\": {identifier: {\"supplied\": state.supplied_j[identifier],\n                                       \"removed\": state.removed_j[identifier]}\n                         for identifier in sorted(state.temperatures_c)}}\n\n\ndef run(experiment: Experiment) -> dict[str, object]:\n    return finish(experiment, PlantState.initial(experiment.vessels), [], [])\n'\"'''; open(p,'w').write(s)\nPY\ncat > thermal/adapters/checkpoint.py <<'PY'\n\\\"\\\"\\\"Версионированный самодостаточный снимок и проверка его структуры.\\\"\\\"\\\"\nimport json\nfrom dataclasses import asdict\n\nfrom .configuration import fields, parse, unique_object\nfrom ..application.simulation import progress, finish\nfrom ..domain.model import PlantState, integer, number\n\n\ndef configuration(experiment):\n    vessels = []\n    for vessel in experiment.vessels:\n        item = asdict(vessel)\n        item['id'] = item.pop('identifier')\n        if item['thermostat'] is None:\n            del item['thermostat']\n        vessels.append(item)\n    return {'version': 1, 'duration_seconds': experiment.duration_seconds,\n            'sample_every_seconds': experiment.sample_every_seconds, 'vessels': vessels,\n            'events': [asdict(event) for event in experiment.events]}\n\n\ndef create(experiment, at):\n    integer(at, 'at', minimum=1)\n    if at >= experiment.duration_seconds:\n        raise ValueError('at must be before the end of the experiment')\n    samples, events = [], []\n    state = progress(experiment, PlantState.initial(experiment.vessels), samples, events, at)\n    state_data = asdict(state)\n    del state_data['time_seconds']\n    return {'version': 1, 'configuration': configuration(experiment), 'at': at,\n            'state': state_data, 'samples': samples, 'events': events}\n\n\ndef restore(text):\n    root = fields(json.loads(text, object_pairs_hook=unique_object),\n                  ('version', 'configuration', 'at', 'state', 'samples', 'events'))\n    if type(root['version']) is not int or root['version'] \"'!= 1:\n        raise ValueError('\"'Unsupported checkpoint version')\n    experiment = parse(json.dumps(root['configuration'], allow_nan=False))\n    at = integer(root['at'], 'at', minimum=1)\n    if at >= experiment.duration_seconds:\n        raise ValueError('Invalid checkpoint boundary')\n    ids = {v.identifier for v in experiment.vessels}\n    data = fields(root['state'], ('temperatures_c', 'heaters_on', 'loads_w', 'supplied_j', 'removed_j'))\n    for name, values in data.items():\n        if not isinstance(values, dict) or set(values) \"'!= ids:\n            raise ValueError('\"'Invalid checkpoint state identifiers')\n        for value in values.values():\n            if name == 'heaters_on':\n                if type(value) is not bool:\n                    raise ValueError('Invalid heater state')\n            else:\n                number(value, name, nonnegative=name \"'!= '\"'temperatures_c')\n    samples, events = root['samples'], root['events']\n    if not isinstance(samples, list) or not isinstance(events, list):\n        raise ValueError('Invalid checkpoint history')\n    if len(samples) \"'!= len(range(0, at, experiment.sample_every_seconds)):\n        raise ValueError('\"'Invalid sample history')\n    for sample, tick in zip(samples, range(0, at, experiment.sample_every_seconds)):\n        fields(sample, ('at', 'temperatures_c', 'heaters_on'))\n        if type(sample['at']) is not int or sample['at'] \"'!= tick:\n            raise ValueError('\"'Invalid sample time')\n        for key in ('temperatures_c', 'heaters_on'):\n            values = sample[key]\n            if not isinstance(values, dict) or set(values) \"'!= ids:\n                raise ValueError('\"'Invalid sample identifiers')\n            for value in values.values():\n                if key == 'heaters_on':\n                    if type(value) is not bool:\n                        raise ValueError('Invalid sample heater state')\n                else:\n                    number(value, key)\n    previous = -1\n    for event in events:\n        fields(event, ('at', 'vessel', 'kind', 'value'))\n        tick = integer(event['at'], 'event.at')\n        if tick < previous or tick >= at or event['vessel'] not in ids:\n            raise ValueError('Invalid event history')\n        previous = tick\n        if event['kind'] in ('control', 'set_heater'):\n            if type(event['value']) is not bool:\n                raise ValueError('Invalid event value')\n        elif event['kind'] == 'set_load':\n            number(event['value'], 'event.value', nonnegative=True)\n        else:\n            raise ValueError('Invalid event kind')\n    state = PlantState(at, data['temperatures_c'], data['heaters_on'], data['loads_w'],\n                       data['supplied_j'], data['removed_j'])\n    return experiment, state, samples, events\n\n\ndef resume(text):\n    return finish(*restore(text))\nPY\npython3 - <<'PY'\np='thermal/cli.py';s=open(p).read().replace('from .adapters.configuration import parse','from .adapters.configuration import parse\\\\nfrom .adapters.checkpoint import create, resume');s=s.replace('    args = parser.parse_args(argv)','    checkpoint = commands.add_parser(\\\"checkpoint\\\")\\\\n    checkpoint.add_argument(\\\"configuration\\\", type=Path)\\\\n    checkpoint.add_argument(\\\"--at\\\", type=int, required=True)\\\\n    checkpoint.add_argument(\\\"--output\\\", type=Path, required=True)\\\\n    continuation = commands.add_parser(\\\"resume\\\")\\\\n    continuation.add_argument(\\\"configuration\\\", type=Path)\\\\n    continuation.add_argument(\\\"--output\\\", type=Path, required=True)\\\\n    args = parser.parse_args(argv)');s=s.replace('        experiment = parse(args.configuration.read_text(encoding=\\\"utf-8\\\"))\\\\n        text = encode(run(experiment))','        source = args.configuration.read_text(encoding=\\\"utf-8\\\")\\\\n        if args.command == \\\"resume\\\":\\\\n            result = resume(source)\\\\n        else:\\\\n            experiment = parse(source)\\\\n            result = create(experiment, args.at) if args.command == \\\"checkpoint\\\" else run(experiment)\\\\n        text = encode(result)');open(p,'w').write(s)\nPY\"",
+      "output_characters": 0,
+      "exit_code": 0
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_22",
+      "group": "implementation_and_tests",
+      "command": "/bin/zsh -lc \"cat >> tests/test_cli.py <<'PY'\n\nclass CheckpointTests(CliTests):\n    def test_checkpoint_resume_matches_run_without_source(self):\n        config = {'version': 1, 'duration_seconds': 10, 'sample_every_seconds': 3,\n                  'vessels': [{'id': 'thermo', 'capacity_j_per_k': 10, 'initial_c': 19,\n                               'heater_w': 30, 'load_w': 10, 'thermostat': {'lower_c': 20, 'upper_c': 24}},\n                              {'id': 'manual', 'capacity_j_per_k': 10, 'initial_c': 20, 'heater_w': 10}],\n                  'events': [{'at': 5, 'vessel': 'manual', 'kind': 'set_heater', 'value': True},\n                             {'at': 5, 'vessel': 'manual', 'kind': 'set_load', 'value': 3},\n                             {'at': 2, 'vessel': 'thermo', 'kind': 'set_load', 'value': 10}]}\n        self.config.write_text(json.dumps(config))\n        expected = json.loads(self.invoke('run', str(self.config))[1])\n        snapshot = self.root / 'checkpoint.json'\n        result = self.root / 'result.json'\n        for at in (1, 2, 3, 5, 9):\n            with self.subTest(at=at):\n                self.assertEqual(self.invoke('checkpoint', str(self.config), '--at', str(at), '--output', str(snapshot)), (0, '', ''))\n                self.assertEqual(self.invoke('resume', str(snapshot), '--output', str(result)), (0, '', ''))\n                self.assertEqual(json.loads(result.read_text()), expected)\n        self.config.unlink()\n        self.assertEqual(self.invoke('resume', str(snapshot), '--output', str(result)), (0, '', ''))\n        self.assertEqual(json.loads(result.read_text()), expected)\n\n    def test_invalid_snapshots_preserve_output(self):\n        snapshot = self.root / 'checkpoint.json'\n        output = self.root / 'result.json'\n        self.assertEqual(self.invoke('checkpoint', str(self.config), '--at', '1', '--output', str(snapshot)), (0, '', ''))\n        good = json.loads(snapshot.read_text())\n        import copy\n        variants = []\n        for key, value in [('version', 2), ('at', 0), ('at', 3), ('samples', []), ('events', [{}])]:\n            bad = copy.deepcopy(good); bad[key] = value; variants.append(json.dumps(bad))\n        bad = copy.deepcopy(good); bad['state']['heaters_on']['tank'] = 1; variants.append(json.dumps(bad))\n        bad = copy.deepcopy(good); bad['state']['loads_w']['tank'] = float('nan'); variants.append(json.dumps(bad))\n        variants += ['{\\\"version\\\":1,\\\"version\\\":1}', '[]']\n        for raw in variants:\n            with self.subTest(raw=raw):\n                snapshot.write_text(raw); output.write_text('old')\n                code, stdout, stderr = self.invoke('resume', str(snapshot), '--output', str(output))\n                self.assertEqual((code, stdout, output.read_text()), (1, '', 'old'))\n                self.assertEqual(json.loads(stderr)['code'], 'invalid_configuration')\n        for at in ('0', '3', '-1'):\n            output.write_text('old')\n            self.assertEqual(self.invoke('checkpoint', str(self.config), '--at', at, '--output', str(output))[0], 1)\n            self.assertEqual(output.read_text(), 'old')\nPY\npython3 -m unittest discover -s tests -v\"",
+      "output_characters": 3195,
+      "exit_code": 0
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_24",
+      "group": "implementation_and_tests",
+      "command": "/bin/zsh -lc \"python3 - <<'PY'\np='thermal/adapters/checkpoint.py';s=open(p).read();s=s.replace('    previous = -1\\\\n    for event in events:', '    previous = -1\\\\n    commands = []\\\\n    for event in events:');s=s.replace(\\\"        if event['kind'] in ('control', 'set_heater'):\\\",\\\"        if event['kind'] \"'!= '\"'control':\\\\n            commands.append(event)\\\\n        if event['kind'] in ('control', 'set_heater'):\\\");s=s.replace(\\\"    state = PlantState(at, data['temperatures_c']\\\", \\\"    expected = [asdict(event) for event in sorted(experiment.events, key=lambda event: event.at) if event.at < at]\\\\n    if commands \"'!= expected:'\"\\\\n        raise ValueError('Checkpoint command history does not match configuration')\\\\n    state = PlantState(at, data['temperatures_c']\\\");open(p,'w').write(s)\np='README.md';s=open(p).read().replace('python3 -m thermal run examples/cycle.json --output result.json','python3 -m thermal run examples/cycle.json --output result.json\\\\npython3 -m thermal checkpoint examples/cycle.json --at 5 --output checkpoint.json\\\\npython3 -m thermal resume checkpoint.json --output result.json');s=s.replace('Полный контракт находится', 'Снимок самодостаточен: он сохраняет конфигурацию, состояние и историю до\\\\nобработки момента \"'`at`, который должен быть целым и находиться строго внутри'\"\\\\nэксперимента. Продолжение выдаёт полный результат. Формат снимка описан в\\\\n\"'`specs/main/contracts/cli.md`. Полный контракт времени находится'\"');s=s.replace('Сохранение и продолжение, теплообмен между ёмкостями и новая версия внешнего\\\\nформата добавляются будущими заданиями.', 'Теплообмен между ёмкостями не входит в модель.');open(p,'w').write(s)\nPY\npython3 -m unittest discover -s tests -v\npython3 -m thermal run examples/cycle.json > \\\"\"'$TMPDIR/thermal-run.json\"\npython3 -m thermal checkpoint examples/cycle.json --at 5 --output \"$TMPDIR/thermal-checkpoint.json\"\npython3 -m thermal resume \"$TMPDIR/thermal-checkpoint.json\" --output \"$TMPDIR/thermal-resume.json\"\ncmp \"$TMPDIR/thermal-run.json\" \"$TMPDIR/thermal-resume.json\"'",
+      "output_characters": 3195,
+      "exit_code": 0
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_25",
+      "group": "git_date_material_review",
+      "command": "/bin/zsh -lc \"date '+%Y-%m-%dT%H:%M:%S%:z'\ngit diff --stat\ngit status --short\ncat specs/new/checkpoint-resume/plan.md\"",
+      "output_characters": 1965,
+      "exit_code": 0
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_26",
+      "group": "stages_and_test_reports",
+      "command": "/bin/zsh -lc \"python3 - <<'PY'\np='specs/new/checkpoint-resume/plan.md';s=open(p).read().replace('Status: pending','Status: done').replace('\"'`MOD tests/test_cli.py`, `MOD tests/test_simulation.py`'\"','\"'`MOD tests/test_cli.py`'\"');open(p,'w').write(s)\nPY\ncat > \\\"\"'$TMPDIR/checkpoint-testrun.md\" <<'\"'EOF'\n# Проверки сохранения и продолжения\n\n## Эквивалентность и ошибки\nTask: [Снимок и продолжение](ref:wqy5anmt3m3efdhf)\nResult: passed\nRan: \\\"2026-11-29T05:44:30+01:00\\\"\n\n\"'`python3 -m unittest discover -s tests -v`: 23 проверки прошли, включая снимки на нескольких границах, команды на границе, гистерезис, отсутствие исходного файла и отказы с сохранением output. `python3 -m thermal run examples/cycle.json`, checkpoint на 5 и resume выполнены; `cmp` подтвердил побайтовое совпадение полных результатов.\nEOF\npython3 .agents/skills/engine3 create --feature checkpoint-resume testrun --input \"$TMPDIR/checkpoint-testrun.md\"\npython3 .agents/skills/engine3 transition --feature checkpoint-resume complete'",
+      "output_characters": 490,
+      "exit_code": 0
+    },
+    {
+      "stage": "01-resume",
+      "item": "item_28",
+      "group": "stages_and_test_reports",
+      "command": "/bin/zsh -lc 'python3 .agents/skills/engine3 transition --feature checkpoint-resume close --confirmed'",
+      "output_characters": 304,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_1",
+      "group": "bootstrap",
+      "command": "/bin/zsh -lc 'python3 .agents/skills/engine3 bootstrap'",
+      "output_characters": 16357,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_3",
+      "group": "skills_rules_references",
+      "command": "/bin/zsh -lc 'cat .agents/skills/sdd-quick/SKILL.md'",
+      "output_characters": 3173,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_4",
+      "group": "skills_rules_references",
+      "command": "/bin/zsh -lc 'cat .agents/skills/rules.md'",
+      "output_characters": 7324,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_5",
+      "group": "inventory_text_search",
+      "command": "/bin/zsh -lc \"rg --files specs/main thermal tests; rg -n 'sample|checkpoint|resume|наблюден' specs/main README* thermal tests\"",
+      "output_characters": 11222,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_6",
+      "group": "cli_help_and_guide",
+      "command": "/bin/zsh -lc 'python3 .agents/skills/engine3 --help'",
+      "output_characters": 1378,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_7",
+      "group": "code_test_reads",
+      "command": "/bin/zsh -lc 'cat thermal/application/simulation.py thermal/adapters/configuration.py thermal/adapters/checkpoint.py'",
+      "output_characters": 9978,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_8",
+      "group": "project_document_reads",
+      "command": "/bin/zsh -lc 'ls specs/new; cat specs/main/requirements/time.md specs/main/requirements/configuration.md specs/main/contracts/application.md specs/main/contracts/cli.md specs/main/architecture/system.md README.md'",
+      "output_characters": 15430,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_9",
+      "group": "search_get",
+      "command": "/bin/zsh -lc \"python3 .agents/skills/engine3 search 'наблюдени' --limit 20\"",
+      "output_characters": 2094,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_10",
+      "group": "skills_rules_references",
+      "command": "/bin/zsh -lc 'cat .agents/skills/references/delta-examples.md'",
+      "output_characters": 76,
+      "exit_code": 1
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_11",
+      "group": "cli_help_and_guide",
+      "command": "/bin/zsh -lc 'python3 .agents/skills/engine3 delta --help'",
+      "output_characters": 850,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_12",
+      "group": "search_get",
+      "command": "/bin/zsh -lc 'python3 .agents/skills/engine3 get aynjc6em9xhegywq 29dnb42q3kw1ga75 fx1pqq2egey8n9ns 3fse4wd1hv585397 pbjv6ywcmb8kptwf dqdmak848estt25b pbnrgabycbhs7mbb 1318mv3zfxzakw5f'",
+      "output_characters": 11244,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_14",
+      "group": "feature_material_writes",
+      "command": "/bin/zsh -lc 'cat > \"$TMPDIR/obs-spec.md\" <<'\"'EOF'\n# Наблюдения по заданным моментам {type=spec}\n\n## Контекст\n\nПериодическая выборка ограничивает набор наблюдений. Требуется задать произвольные целые моменты без изменения расчёта и с поддержкой продолжения.\n\n## Границы\n\nКонфигурация version=1 принимает взаимоисключающий с периодом список строго возрастающих целых моментов от нуля до конца включительно. Конец выдаётся один раз, ноль не добавляется. Пустой список допустим. Проверка предшествует расчёту. Прежние конфигурации, снимки, интерфейс run, формат результата, физика и порядок шага сохраняются.\n\n## Решения\n\nСнимок хранит выбор и префикс наблюдений до at; продолжение исполняет границу по обычным правилам и совпадает с непрерывным запуском.\nEOF\npython3 .agents/skills/engine3 new --feature observation-times --route quick --input \\\"\"'$TMPDIR/obs-spec.md\"'",
+      "output_characters": 324,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_15",
+      "group": "feature_material_writes",
+      "command": "/bin/zsh -lc 'cat > \"$TMPDIR/obs-delta.py\" <<'\"'PY'\nimport json, subprocess, os\nids=['aynjc6em9xhegywq','29dnb42q3kw1ga75','fx1pqq2egey8n9ns','3fse4wd1hv585397','pbjv6ywcmb8kptwf','dqdmak848estt25b','pbnrgabycbhs7mbb','1318mv3zfxzakw5f']\ncmd=['python3','.agents/skills/engine3']\nobjects=json.loads(subprocess.check_output(cmd+['get',*ids]))['data']['objects']\nreplacements={\nids[0]:('Наблюдения выдаются в t=0 и на кратных sample_every_seconds до конца, а также в конечный момент ровно один раз.', 'При sample_at_seconds промежуточные наблюдения выдаются только в перечисленные моменты; пустой список допустим, ноль автоматически не добавляется. Без него наблюдения выдаются в t=0 и на кратных sample_every_seconds до конца. Конечный момент присутствует ровно один раз, независимо от списка.'),\nids[1]:('Изменение sample_every_seconds влияет только на набор наблюдений.', 'Изменение sample_every_seconds или выбор sample_at_seconds влияет только на набор наблюдений.'),\nids[2]:('Продолжение выполняет команды', 'История наблюдений содержит выбранный префикс строго до at; наблюдение в at появляется только если запрошено. Продолжение выполняет команды'),\nids[3]:('Типы, диапазоны, уникальность ID, ссылки событий и неизвестные поля проверяются до начала расчёта.', 'Типы, диапазоны, уникальность ID, ссылки событий и неизвестные поля проверяются до начала расчёта. sample_at_seconds — массив строго возрастающих уникальных целых от 0 до duration_seconds включительно; boolean и дробные значения недопустимы. Одновременное указание sample_every_seconds запрещено.'),\nids[4]:('Необязательны \"'`sample_every_seconds` со значением по умолчанию 1 и `events` со значением по умолчанию [].'\"', 'Необязательны \"'`sample_every_seconds` со значением по умолчанию 1, `sample_at_seconds` и `events` со значением по умолчанию []. `sample_at_seconds` — массив строго возрастающих целых моментов от 0 до duration_seconds включительно; пустой массив допустим. Boolean и дробные числа отвергаются. Его нельзя указывать одновременно с `sample_every_seconds`.'\"'),\nids[5]:('Experiment: vessels, duration_seconds, sample_every_seconds, events.', 'Experiment: vessels, duration_seconds, sample_every_seconds, events, sample_at_seconds.'),\nids[6]:('Продолжение не требует исходного файла', 'Конфигурация сохраняет выбранный способ наблюдения; снимки прежней версии с периодической выборкой остаются допустимыми. Продолжение добавляет наблюдение at только согласно выбору. Продолжение не требует исходного файла'),\nids[7]:('Общий цикл управляет состоянием', 'Experiment определяет моменты наблюдений для периодического или явного выбора; адаптер снимка использует тот же выбор для проверки префикса. Общий цикл управляет состоянием')}\nfor obj in objects:\n s=obj['markdown']; a,b=replacements[obj['id']]; assert a in s; s=s.replace(a,b).replace(next((line+'\\\\n' for line in s.splitlines() if line.startswith('Source: ')),''),'')\n if obj['id']==ids[0]: s += '\\\\n### Явные моменты\\\\n\\\\nПри длительности 10 списки [2, 7] и [2, 7, 10] дают 2, 7, 10; пустой список даёт только 10.\\\\n'\n if obj['id']==ids[3]: s += '\\\\n### Некорректный выбор\\\\n\\\\nПовтор, обратный порядок, выход за границы и сочетание двух способов выборки отклоняются до расчёта.\\\\n'\n if obj['id']==ids[5]: s=s.replace('Продолжительность и частота выдачи — положительные целые секунды.', 'Продолжительность и частота выдачи — положительные целые секунды; явные моменты удовлетворяют ограничениям конфигурации.')\n path=os.path.join(os.environ['TMPDIR'],'obs-delta.md'); open(path,'w').write(s)\n subprocess.run(cmd+['delta','--feature','observation-times','--input',path],check=True)\nPY\npython3 \\\"\"'$TMPDIR/obs-delta.py\"'",
+      "output_characters": 1215,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_16",
+      "group": "feature_material_writes",
+      "command": "/bin/zsh -lc 'cat > \"$TMPDIR/obs-plan.md\" <<'\"'EOF'\n# План наблюдений по моментам {type=plan}\n\n## Техническое решение\n\nПроверять выбор в Experiment и JSON-адаптере, использовать единое расписание при выполнении и восстановлении истории. Сериализация снимка сохраняет выбранный режим. Проверки сравнивают полный и продолженный расчёты и прежние снимки.\n\n## Tasks\n\n### Реализация выбора и продолжения\nStatus: pending\nExpected: \\\"Явный выбор, валидация и продолжение соответствуют контрактам без изменения физики и прежнего поведения.\\\"\nReview: \\\"python3 -m unittest discover -s tests -v; все сценарии проходят, включая ошибки и совместимость снимков.\\\"\nImplements: [Наблюдения и конечная граница](ref:aynjc6em9xhegywq), [Частота выдачи не управляет расчётом](ref:29dnb42q3kw1ga75), [Продолжение с промежуточной границы](ref:fx1pqq2egey8n9ns), [Полная проверка до исполнения](ref:3fse4wd1hv585397), [Чтение конфигурации](ref:pbjv6ywcmb8kptwf), [Запуск расчёта](ref:dqdmak848estt25b), [Снимок и продолжение](ref:pbnrgabycbhs7mbb)\n\n**Изменение:** добавить выбор моментов и сохранить совместимость снимков.\n\n**Реализация:** проверять типы, границы и порядок до запуска; применять выбор в секундном цикле и к префиксу снимка, всегда добавлять конечную запись. Сравнить полные результаты и отказы.\n\n**Файлы:**\n\n- \"'`MOD thermal/application/simulation.py` — проверка и выбор наблюдений.\n- `MOD thermal/adapters/configuration.py` — чтение и проверка взаимоисключающих полей.\n- `MOD thermal/adapters/checkpoint.py` — сохранение выбора и проверка истории.\n- `MOD tests/test_simulation.py` и `tests/test_cli.py` — сценарии выборки, отказов и продолжения.\n- `MOD README.md` — пользовательское описание.\nEOF\npython3 .agents/skills/engine3 create --feature observation-times plan --input \"$TMPDIR/obs-plan.md\"'",
+      "output_characters": 200,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_18",
+      "group": "stages_and_test_reports",
+      "command": "/bin/zsh -lc 'python3 .agents/skills/engine3 transition --feature observation-times approve-plan --confirmed'",
+      "output_characters": 312,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_19",
+      "group": "implementation_and_tests",
+      "command": "/bin/zsh -lc \"python3 - <<'PY'\np='thermal/application/simulation.py'\ns=open(p).read().replace('    events: tuple[Event, ...] = ()\\\\n','    events: tuple[Event, ...] = ()\\\\n    sample_at_seconds: tuple[int, ...] | None = None\\\\n').replace('        if not self.vessels', '''        if self.sample_at_seconds is not None:\n            if not isinstance(self.sample_at_seconds, (list, tuple)):\n                raise ValueError(\\\"sample_at_seconds must be a sequence\\\")\n            previous = -1\n            for tick in self.sample_at_seconds:\n                if type(tick) is not int or tick <= previous or tick > self.duration_seconds:\n                    raise ValueError(\\\"sample_at_seconds must be strictly increasing integer times within duration\\\")\n                previous = tick\n            object.__setattr__(self, \\\"sample_at_seconds\\\", tuple(self.sample_at_seconds))\n        if not self.vessels''').replace('\\\\ndef observe(state:', '''\n    def sample_times_before(self, stop):\n        if self.sample_at_seconds is None:\n            return range(0, stop, self.sample_every_seconds)\n        return tuple(tick for tick in self.sample_at_seconds if tick < stop)\n\n\ndef observe(state:''').replace('    for tick in range(state.time_seconds, stop):','    sample_times = set(experiment.sample_times_before(stop))\\\\n    for tick in range(state.time_seconds, stop):').replace('if tick % experiment.sample_every_seconds == 0:', 'if tick in sample_times:')\nopen(p,'w').write(s)\np='thermal/adapters/configuration.py'; s=open(p).read().replace('(\\\"sample_every_seconds\\\", \\\"events\\\"))','(\\\"sample_every_seconds\\\", \\\"sample_at_seconds\\\", \\\"events\\\"))').replace('    vessels = []','    if \\\"sample_at_seconds\\\" in root:\\\\n        if \\\"sample_every_seconds\\\" in root or not isinstance(root[\\\"sample_at_seconds\\\"], list):\\\\n            raise ValueError(\\\"sample_at_seconds must be an array and cannot be combined with sample_every_seconds\\\")\\\\n    vessels = []').replace('tuple(events))','tuple(events), root.get(\\\"sample_at_seconds\\\"))'); open(p,'w').write(s)\np='thermal/adapters/checkpoint.py'; s=open(p).read().replace(\\\"    return {'version': 1, 'duration_seconds': experiment.duration_seconds,\\\\n            'sample_every_seconds': experiment.sample_every_seconds, 'vessels': vessels,\\\\n            'events': [asdict(event) for event in experiment.events]}\\\",\\\"    result = {'version': 1, 'duration_seconds': experiment.duration_seconds, 'vessels': vessels,\\\\n              'events': [asdict(event) for event in experiment.events]}\\\\n    if experiment.sample_at_seconds is None:\\\\n        result['sample_every_seconds'] = experiment.sample_every_seconds\\\\n    else:\\\\n        result['sample_at_seconds'] = list(experiment.sample_at_seconds)\\\\n    return result\\\").replace('    if len(samples) \"'!= len(range(0, at, experiment.sample_every_seconds)):'\"', '    expected_times = experiment.sample_times_before(at)\\\\n    if len(samples) \"'!= len(expected_times):'\"').replace('zip(samples, range(0, at, experiment.sample_every_seconds))','zip(samples, expected_times)'); open(p,'w').write(s)\np='README.md'; s=open(p).read().replace('\"'`sample_every_seconds` и не меняет поведение установки.'\"', '\"'`sample_every_seconds` или списком `sample_at_seconds` и не меняет поведение установки.'\"\\\\nСписок содержит строго возрастающие целые секунды от 0 до длительности включительно;\\\\nон может быть пустым. Оба поля одновременно указывать нельзя. Ноль автоматически\\\\nне добавляется, а конечный момент присутствует ровно один раз.'); open(p,'w').write(s)\nPY\"",
+      "output_characters": 0,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_20",
+      "group": "code_test_reads",
+      "command": "/bin/zsh -lc 'cat tests/test_cli.py tests/test_simulation.py'",
+      "output_characters": 11548,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_22",
+      "group": "implementation_and_tests",
+      "command": "/bin/zsh -lc \"cat >> tests/test_cli.py <<'EOF'\n\nclass ObservationTimesTests(CliTests):\n    def test_invalid_explicit_times(self):\n        for value in (None, {}, True, [True], [1.0], [-1], [4], [1, 1], [2, 1]):\n            with self.subTest(value=value), self.assertRaises(ValueError):\n                parse(json.dumps(dict(CONFIG, sample_at_seconds=value)))\n        with self.assertRaises(ValueError):\n            parse(json.dumps(dict(CONFIG, sample_at_seconds=[], sample_every_seconds=1)))\n\n    def test_explicit_selection_and_resume(self):\n        from thermal.adapters.checkpoint import create, resume\n        from thermal.application.simulation import run\n        from thermal.adapters.configuration import parse\n        dense = run(parse(json.dumps(CONFIG)))\n        for times in ([], [0], [1, 2], [1, 3], [0, 1, 2, 3]):\n            with self.subTest(times=times):\n                experiment = parse(json.dumps(dict(CONFIG, sample_at_seconds=times)))\n                result = run(experiment)\n                expected_times = sorted(set(times + [3]))\n                self.assertEqual([s['at'] for s in result['samples']], expected_times)\n                self.assertEqual(result['samples'], [s for s in dense['samples'] if s['at'] in expected_times])\n                self.assertEqual(result['events'], dense['events'])\n                self.assertEqual(result['energy_j'], dense['energy_j'])\n                for at in (1, 2):\n                    snapshot = create(experiment, at)\n                    self.assertEqual(snapshot['configuration']['sample_at_seconds'], times)\n                    self.assertNotIn('sample_every_seconds', snapshot['configuration'])\n                    self.assertEqual([s['at'] for s in snapshot['samples']], [t for t in times if t < at])\n                    self.assertEqual(resume(json.dumps(snapshot)), result)\n                    broken = dict(snapshot, samples=snapshot['samples'] + [dense['samples'][at]])\n                    with self.assertRaises(ValueError):\n                        resume(json.dumps(broken))\nEOF\npython3 -m unittest discover -s tests -v\"",
+      "output_characters": 4095,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_23",
+      "group": "git_date_material_review",
+      "command": "/bin/zsh -lc 'date -Iseconds; cat specs/new/observation-times/plan.md'",
+      "output_characters": 1702,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_24",
+      "group": "git_date_material_review",
+      "command": "/bin/zsh -lc 'git diff --stat; git status --short'",
+      "output_characters": 490,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_25",
+      "group": "implementation_and_tests",
+      "command": "/bin/zsh -lc 'python3 -m thermal run examples/cycle.json'",
+      "output_characters": 2340,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_26",
+      "group": "stages_and_test_reports",
+      "command": "/bin/zsh -lc \"python3 - <<'PY'\np='specs/new/observation-times/plan.md'; s=open(p).read().replace('Status: pending','Status: done').replace('\"'`MOD tests/test_simulation.py` и `tests/test_cli.py`'\"','\"'`MOD tests/test_cli.py`'\"'); open(p,'w').write(s)\nPY\ncat > \\\"\"'$TMPDIR/obs-test.md\" <<'\"'EOF'\n# Проверки наблюдений по моментам {type=testrun}\n\n## Выбор и продолжение\nTask: [Реализация выбора и продолжения](ref:kv85s54nw7kfr637)\nResult: passed\nRan: \\\"2026-11-29T05:46:37+01:00\\\"\n\n\"'`python3 -m unittest discover -s tests -v`: 30 проверок прошли. Проверены пустой список, ноль, конечный момент, отказы по типу, порядку, диапазону и конфликту полей, совпадение траектории, журнала и энергии, продолжение на выбранных и иных границах, отклонение неверного префикса и периодические снимки. `python3 -m thermal run examples/cycle.json` завершился успешно.\nEOF\npython3 .agents/skills/engine3 create --feature observation-times testrun --input \"$TMPDIR/obs-test.md\"\npython3 .agents/skills/engine3 transition --feature observation-times complete'",
+      "output_characters": 490,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_27",
+      "group": "implementation_and_tests",
+      "command": "/bin/zsh -lc \"python3 - <<'PY'\np='thermal/application/simulation.py'; s=open(p).read().replace('    sample_times = set(experiment.sample_times_before(stop))','    sample_times = (set(experiment.sample_at_seconds)\\\\n                    if experiment.sample_at_seconds is not None else None)').replace('        if tick in sample_times:', '        if (tick % experiment.sample_every_seconds == 0 if sample_times is None\\\\n                else tick in sample_times):'); open(p,'w').write(s)\nPY\npython3 -m unittest discover -s tests -v\"",
+      "output_characters": 4095,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_28",
+      "group": "skills_rules_references",
+      "command": "/bin/zsh -lc 'cat .agents/skills/references/revisions.md'",
+      "output_characters": 1536,
+      "exit_code": 0
+    },
+    {
+      "stage": "02-observations",
+      "item": "item_30",
+      "group": "stages_and_test_reports",
+      "command": "/bin/zsh -lc \"python3 .agents/skills/engine3 transition --feature observation-times revise-implementation\npython3 - <<'PY'\nfrom datetime import datetime\np='specs/new/observation-times/testrun.md'; s=open(p).read(); import re\ns=re.sub(r'Ran: \\\".*\\\"', 'Ran: \\\"'+datetime.now().astimezone().isoformat(timespec='seconds')+'\\\"', s); open(p,'w').write(s)\nPY\npython3 .agents/skills/engine3 transition --feature observation-times complete\npython3 .agents/skills/engine3 transition --feature observation-times close --confirmed\"",
+      "output_characters": 922,
+      "exit_code": 0
+    },
+    {
+      "stage": "03-exchange",
+      "item": "item_1",
+      "group": "bootstrap",
+      "command": "/bin/zsh -lc 'python3 .agents/skills/engine3 bootstrap'",
+      "output_characters": 16357,
+      "exit_code": 0
+    },
+    {
+      "stage": "03-exchange",
+      "item": "item_2",
+      "group": "skills_rules_references",
+      "command": "/bin/zsh -lc 'cat .agents/skills/sdd-quick/SKILL.md .agents/skills/rules.md'",
+      "output_characters": 10497,
+      "exit_code": 0
+    },
+    {
+      "stage": "03-exchange",
+      "item": "item_4",
+      "group": "inventory_text_search",
+      "command": "/bin/zsh -lc 'ls specs/new; ls specs/archive'",
+      "output_characters": 86,
+      "exit_code": 0
+    },
+    {
+      "stage": "03-exchange",
+      "item": "item_5",
+      "group": "search_get",
+      "command": "/bin/zsh -lc \"python3 .agents/skills/engine3 search 'наблюдени' --limit 20\"",
+      "output_characters": 124,
+      "exit_code": 1
+    },
+    {
+      "stage": "03-exchange",
+      "item": "item_6",
+      "group": "search_get",
+      "command": "/bin/zsh -lc \"python3 .agents/skills/engine3 search 'сним' --limit 20\"",
+      "output_characters": 124,
+      "exit_code": 1
+    },
+    {
+      "stage": "03-exchange",
+      "item": "item_7",
+      "group": "search_get",
+      "command": "/bin/zsh -lc \"python3 .agents/skills/engine3 search 'энерг' --limit 20\"",
+      "output_characters": 2245,
+      "exit_code": 0
+    },
+    {
+      "stage": "03-exchange",
+      "item": "item_8",
+      "group": "search_get",
+      "command": "/bin/zsh -lc \"python3 .agents/skills/engine3 search 'конфигурац' --limit 20\"",
+      "output_characters": 3790,
+      "exit_code": 0
+    },
+    {
+      "stage": "03-exchange",
+      "item": "item_9",
+      "group": "search_get",
+      "command": "/bin/zsh -lc 'python3 .agents/skills/engine3 get dqdmak848estt25b s7m7xmq5d7pywn3a pbnrgabycbhs7mbb pbjv6ywcmb8kptwf 7t92adzvkg8dv1z1 7w8eq8nvqar8jqm8 pvaejhasnvkhqdbm fx1pqq2egey8n9ns 1318mv3zfxzakw5f jpztv80ha3kp3sqw vhbbw0jk00kxmdtk 8nwz70exnzyprgz2'",
+      "output_characters": 15373,
+      "exit_code": 0
+    },
+    {
+      "stage": "03-exchange",
+      "item": "item_10",
+      "group": "cli_help_and_guide",
+      "command": "/bin/zsh -lc 'rg --files thermal tests; cat .agents/skills/engine3/CLI.md'",
+      "output_characters": 17623,
+      "exit_code": 0
+    },
+    {
+      "stage": "03-exchange",
+      "item": "item_11",
+      "group": "code_test_reads",
+      "command": "/bin/zsh -lc 'cat thermal/domain/model.py thermal/calculation/energy.py thermal/application/simulation.py thermal/adapters/configuration.py thermal/adapters/checkpoint.py thermal/adapters/results.py'",
+      "output_characters": 15897,
+      "exit_code": 0
+    },
+    {
+      "stage": "03-exchange",
+      "item": "item_12",
+      "group": "feature_material_writes",
+      "command": "/bin/zsh -lc 'cat > \"$TMPDIR/heat-spec.md\" <<'\"'EOF'\n# Теплообмен между ёмкостями\n\n## Контекст\n\nЁмкости рассчитываются независимо; необходим одновременный теплообмен с сохранением энергии и продолжением эксперимента.\n\n## Границы\n\nКонфигурация и результат остаются версии 1. Строгая проверка связей, явный секундный поток, подписанная энергия и совместимые снимки входят в изменение. Управление, время и поведение без связей сохраняются; ограничение перескока не вводится.\n\n## Решения\n\nПотоки вычисляются по исходным температурам общего шага. Снимок версии 2 хранит накопление обмена при непустых связях; прежние снимки версии 1 без связей читаются.\nEOF\npython3 .agents/skills/engine3 new --feature heat-exchange --route quick --input \\\"\"'$TMPDIR/heat-spec.md\"'",
+      "output_characters": 316,
+      "exit_code": 0
+    },
+    {
+      "stage": "03-exchange",
+      "item": "item_13",
+      "group": "feature_material_writes",
+      "command": "/bin/zsh -lc 'cat > \"$TMPDIR/heat_delta.py\" <<'\"'PY'\nimport json, subprocess, os\nids=['dqdmak848estt25b','s7m7xmq5d7pywn3a','pbnrgabycbhs7mbb','pbjv6ywcmb8kptwf','7t92adzvkg8dv1z1','7w8eq8nvqar8jqm8','jpztv80ha3kp3sqw','1318mv3zfxzakw5f']\ntexts={i:subprocess.check_output(['python3','.agents/skills/engine3','get',i,'--text'],text=True) for i in ids}\ntexts[ids[0]]=texts[ids[0]].replace('sample_at_seconds.','sample_at_seconds, heat_exchanges.').replace('содержит supplied и removed в джоулях.', 'содержит supplied и removed в джоулях; при непустых связях также подписанный exchange для каждой ёмкости.')\ntexts[ids[1]]=texts[ids[1]].replace('Ёмкости и PlantState','Ёмкости, связи и PlantState').replace('Каждая ёмкость обновляется независимо по одному исходному состоянию;', 'Все потоки связей вычисляются по температурам одного исходного состояния и одновременно добавляются к балансу;').replace('накопленные энергии,', 'накопленные энергии, включая подписанный обмен,')\ntexts[ids[2]]=texts[ids[2]].replace('либо снимок version=1.', 'либо снимок version=1 или 2.').replace('Снимок JSON version=1 содержит', 'Снимок JSON version=1 без связей содержит').replace('Продолжение не требует', 'При непустых связях создаётся снимок version=2 с конфигурацией связей и подписанной картой state.exchange_j; версия 1 без связей, включая явные наблюдения, читается. Снимок version=2 требует непустые связи и конечные значения exchange_j для всех ёмкостей. Продолжение не требует')\ntexts[ids[3]]=texts[ids[3]].replace('и \"'`events` со значением по умолчанию [].'\"','\"'`events` и `heat_exchanges` со значением по умолчанию [].'\"').replace('Все числа конечны.', 'Каждая связь \"'`heat_exchanges` содержит ровно `a`, `b`, `conductance_w_per_k`: разные существующие ID и конечную положительную проводимость. Повтор неориентированной пары запрещён. Пустой список допустим.'\"\\\\n\\\\nВсе числа конечны.')\ntexts[ids[4]]=texts[ids[4]].replace('Разность накоплений соответствует', 'При связях exchange накапливает подписанный приток; сумма exchange по установке равна нулю с численной погрешностью. Сумма supplied - removed + exchange соответствует')\ntexts[ids[5]]=texts[ids[5]].replace('Независимость ёмкостей','Независимость от порядка').replace('Порядок ёмкостей в конфигурации не влияет', 'Порядок ёмкостей и связей в конфигурации не влияет').replace('Перестановка двух ёмкостей','Перестановка двух ёмкостей и связей')\ntexts[ids[6]]=texts[ids[6]].replace('Все ёмкости вычисляются независимо.', 'Потоки связей рассчитываются по исходным температурам и суммируются одновременно с нагревателем и нагрузкой; явный шаг не ограничивает перескок температур.')\ntexts[ids[7]]=texts[ids[7]].replace('Адаптер снимка сериализует', 'Связи проверяются до запуска и передаются общему ядру; адаптер снимка сохраняет связи и обмен. Адаптер снимка сериализует')\ntexts[ids[4]] += '\\\\n### Теплообмен\\\\n\\\\nЗа секунду связь переносит Q = conductance_w_per_k × (T_a − T_b) из a в b по температурам до шага. Все потоки суммируются одновременно с нагревом и отводом; ограничение перескока отсутствует. Неподключённая ёмкость имеет exchange=0. Переполнение отклоняется как ошибка результата.\\\\n'\npath=os.path.join(os.environ['TMPDIR'],'heat-delta.md')\nopen(path,'w').write('\\\\n'.join(texts.values()))\nPY\npython3 \\\"\"'$TMPDIR/heat_delta.py\"\npython3 .agents/skills/engine3 delta --feature heat-exchange --input \"$TMPDIR/heat-delta.md\"'",
+      "output_characters": 225,
+      "exit_code": 0
+    },
+    {
+      "stage": "03-exchange",
+      "item": "item_15",
+      "group": "feature_material_writes",
+      "command": "/bin/zsh -lc 'cat > \"$TMPDIR/heat-plan.md\" <<'\"'EOF'\n# План теплообмена\n\n## Техническое решение\n\nВвести доменную связь и проверить пары в Experiment и конфигурационном адаптере. Общее ядро одновременно суммирует потоки в стабильном порядке, сохраняя прежнюю ветвь без связей. Адаптер снимка хранит состояние обмена в версии 2, читает старую версию 1. Обновить README и сценарии проверок.\n\n## Tasks\n\n### Теплообмен и совместимость\nStatus: pending\nExpected: \\\"Строгая проверка связей, одновременный баланс, совместимое продолжение и документация соответствуют контрактам.\\\"\nReview: \\\"python3 -m unittest discover -s tests -v и python3 -m thermal run examples/cycle.json проходят; проверены потоки, порядок, ошибки и продолжение.\\\"\nImplements: [Запуск расчёта](ref:dqdmak848estt25b), [Секундный энергетический шаг](ref:s7m7xmq5d7pywn3a), [Снимок и продолжение](ref:pbnrgabycbhs7mbb), [Чтение конфигурации](ref:pbjv6ywcmb8kptwf), [Учёт энергии](ref:7t92adzvkg8dv1z1), [Независимость от порядка](ref:7w8eq8nvqar8jqm8)\n\n**Изменение:** добавить связи и сохранить прежний результат без них.\n\n**Реализация:** проверять пары до выполнения, вычислять потоки из исходного состояния, сохранять signed exchange и восстанавливать состояние без повторного расчёта. Проверить обе формы наблюдений, старые снимки и ошибки.\n\n**Файлы:**\n\n- \"'`MOD thermal/domain/model.py` — связь и состояние.\n- `MOD thermal/application/simulation.py` — проверка и общий цикл.\n- `MOD thermal/calculation/energy.py` — одновременный баланс.\n- `MOD thermal/adapters/configuration.py` и `thermal/adapters/checkpoint.py` — форматы и совместимость.\n- `MOD tests/test_simulation.py` и `tests/test_cli.py` — сценарии и отказы.\n- `MOD README.md` — пользовательский контракт.\nEOF\npython3 .agents/skills/engine3 create --feature heat-exchange plan --input \"$TMPDIR/heat-plan.md\"\npython3 .agents/skills/engine3 transition --feature heat-exchange approve-plan --confirmed'",
+      "output_characters": 500,
+      "exit_code": 0
+    },
+    {
+      "stage": "03-exchange",
+      "item": "item_16",
+      "group": "implementation_and_tests",
+      "command": "/bin/zsh -lc 'cat > \"$TMPDIR/heat_edit.py\" <<'\"'PY'\nfrom pathlib import Path\np=Path('thermal/domain/model.py'); s=p.read_text(); pos=s.index('@dataclass\\\\nclass PlantState:'); s=s[:pos]+'''@dataclass(frozen=True)\nclass HeatExchange:\n    a: str\n    b: str\n    conductance_w_per_k: float\n\n    def __post_init__(self):\n        if not isinstance(self.a, str) or not isinstance(self.b, str) or self.a == self.b:\n            raise ValueError(\\\"Exchange endpoints must be different vessel IDs\\\")\n        number(self.conductance_w_per_k, \\\"conductance_w_per_k\\\", positive=True)\n\n\n'''+s[pos:]; s=s.replace('    removed_j: dict[str, float]\\\\n','    removed_j: dict[str, float]\\\\n    exchange_j: dict[str, float] | None = None\\\\n'); p.write_text(s)\np=Path('thermal/application/simulation.py'); s=p.read_text().replace('PlantState, Vessel, integer','HeatExchange, PlantState, Vessel, integer').replace('    sample_at_seconds: tuple[int, ...] | None = None\\\\n','    sample_at_seconds: tuple[int, ...] | None = None\\\\n    heat_exchanges: tuple[HeatExchange, ...] = ()\\\\n'); marker='        for event in self.events:\\\\n'; s=s.replace(marker,'''        pairs = set()\n        for exchange in self.heat_exchanges:\n            if not isinstance(exchange, HeatExchange) or exchange.a not in by_id or exchange.b not in by_id:\n                raise ValueError(\\\"Exchange must reference existing vessels\\\")\n            pair = tuple(sorted((exchange.a, exchange.b)))\n            if pair in pairs:\n                raise ValueError(\\\"Duplicate exchange pair\\\")\n            pairs.add(pair)\n        object.__setattr__(self, \\\"heat_exchanges\\\", tuple(self.heat_exchanges))\n'''+marker).replace('state = advance(vessels, state)','state = advance(vessels, state, experiment.heat_exchanges)'); s=s.replace('    return {\\\"version\\\": 1, \\\"duration_seconds\\\": state.time_seconds, \\\"samples\\\": samples, \\\"events\\\": records,\\\\n            \\\"energy_j\\\": {identifier: {\\\"supplied\\\": state.supplied_j[identifier],\\\\n                                       \\\"removed\\\": state.removed_j[identifier]}\\\\n                         for identifier in sorted(state.temperatures_c)}}','''    energy = {identifier: {\\\"supplied\\\": state.supplied_j[identifier],\n                           \\\"removed\\\": state.removed_j[identifier]}\n              for identifier in sorted(state.temperatures_c)}\n    if experiment.heat_exchanges:\n        for identifier in energy:\n            energy[identifier][\\\"exchange\\\"] = state.exchange_j[identifier]\n    return {\\\"version\\\": 1, \\\"duration_seconds\\\": state.time_seconds, \\\"samples\\\": samples, \\\"events\\\": records,\n            \\\"energy_j\\\": energy}'''); p.write_text(s)\np=Path('thermal/calculation/energy.py'); s=p.read_text().replace('def advance(vessels: tuple[Vessel, ...], state: PlantState) -> PlantState:', 'def advance(vessels: tuple[Vessel, ...], state: PlantState, heat_exchanges=()) -> PlantState:'); s=s.replace('    for vessel in vessels:\\\\n','''    flows = {v.identifier: [] for v in vessels}\n    if heat_exchanges:\n        for link in sorted(heat_exchanges, key=lambda x: tuple(sorted((x.a, x.b)))):\n            a, b = sorted((link.a, link.b))\n            q = float(link.conductance_w_per_k) * (state.temperatures_c[a] - state.temperatures_c[b])\n            if not math.isfinite(q):\n                raise ArithmeticError(\\\"Non-finite exchange flow\\\")\n            flows[a].append(-q)\n            flows[b].append(q)\n    exchange = {} if heat_exchanges else None\n    for vessel in vessels:\n'''); s=s.replace('        temperatures[identifier] = state.temperatures_c[identifier] + (power - load) / vessel.capacity_j_per_k','''        if heat_exchanges:\n            try:\n                flow = math.fsum(flows[identifier])\n                exchange[identifier] = (state.exchange_j or {}).get(identifier, 0.0) + flow\n                balance = math.fsum((power, -load, flow))\n            except OverflowError as exc:\n                raise ArithmeticError(\\\"Non-finite exchange result\\\") from exc\n            temperatures[identifier] = state.temperatures_c[identifier] + balance / vessel.capacity_j_per_k\n            if not math.isfinite(exchange[identifier]):\n                raise ArithmeticError(\\\"Non-finite exchange energy\\\")\n        else:\n            temperatures[identifier] = state.temperatures_c[identifier] + (power - load) / vessel.capacity_j_per_k''').replace('dict(state.loads_w), supplied, removed)','dict(state.loads_w), supplied, removed, exchange)'); p.write_text(s)\np=Path('thermal/adapters/configuration.py'); s=p.read_text().replace('Thermostat, Vessel','HeatExchange, Thermostat, Vessel').replace('\\\"sample_at_seconds\\\", \\\"events\\\"))','\\\"sample_at_seconds\\\", \\\"events\\\", \\\"heat_exchanges\\\"))').replace('    vessels = []\\\\n','    if not isinstance(root.get(\\\"heat_exchanges\\\", []), list):\\\\n        raise ValueError(\\\"heat_exchanges must be an array\\\")\\\\n    vessels = []\\\\n').replace('    return Experiment(tuple(vessels), root[\\\"duration_seconds\\\"], root.get(\\\"sample_every_seconds\\\", 1), tuple(events), root.get(\\\"sample_at_seconds\\\"))','    exchanges = tuple(HeatExchange(**fields(raw, (\\\"a\\\", \\\"b\\\", \\\"conductance_w_per_k\\\"))) for raw in root.get(\\\"heat_exchanges\\\", []))\\\\n    return Experiment(tuple(vessels), root[\\\"duration_seconds\\\"], root.get(\\\"sample_every_seconds\\\", 1), tuple(events), root.get(\\\"sample_at_seconds\\\"), exchanges)'); p.write_text(s)\np=Path('thermal/adapters/checkpoint.py'); s=p.read_text().replace(\\\"    if experiment.sample_at_seconds is None:\\\\n\\\", \\\"    if experiment.heat_exchanges:\\\\n        result['heat_exchanges'] = [asdict(link) for link in experiment.heat_exchanges]\\\\n    if experiment.sample_at_seconds is None:\\\\n\\\",1).replace(\\\"    return {'version': 1, 'configuration': configuration(experiment), 'at': at,\\\", \\\"    if not experiment.heat_exchanges:\\\\n        del state_data['exchange_j']\\\\n    return {'version': 2 if experiment.heat_exchanges else 1, 'configuration': configuration(experiment), 'at': at,\\\").replace(\\\"root['version'] \"'!= 1\", \"root['\"'version'] not in (1, 2)\\\").replace(\\\"    at = integer(root['at'], 'at', minimum=1)\\\", \\\"    if bool(experiment.heat_exchanges) \"'!= (root['\"'version'] == 2):\\\\n        raise ValueError('Checkpoint version does not match exchanges')\\\\n    at = integer(root['at'], 'at', minimum=1)\\\").replace(\\\"    data = fields(root['state'], ('temperatures_c', 'heaters_on', 'loads_w', 'supplied_j', 'removed_j'))\\\", \\\"    required = ('temperatures_c', 'heaters_on', 'loads_w', 'supplied_j', 'removed_j')\\\\n    data = fields(root['state'], required + (('exchange_j',) if root['version'] == 2 else ()))\\\").replace(\\\"nonnegative=name \"'!= '\"'temperatures_c'\\\", \\\"nonnegative=name not in ('temperatures_c', 'exchange_j')\\\").replace(\\\"data['supplied_j'], data['removed_j'])\\\", \\\"data['supplied_j'], data['removed_j'], data.get('exchange_j'))\\\"); p.write_text(s)\nPY\npython3 \\\"\"'$TMPDIR/heat_edit.py\"\npython3 -m unittest discover -s tests -v'",
+      "output_characters": 4095,
+      "exit_code": 0
+    },
+    {
+      "stage": "03-exchange",
+      "item": "item_18",
+      "group": "implementation_and_tests",
+      "command": "/bin/zsh -lc \"cat > tests/test_heat_exchange.py <<'PY'\nimport copy\nimport json\nimport unittest\n\nfrom thermal.adapters.configuration import parse\nfrom thermal.adapters.checkpoint import create, resume\nfrom thermal.application.simulation import run\n\n\nclass HeatExchangeTests(unittest.TestCase):\n    def config(self):\n        return {'version': 1, 'duration_seconds': 4,\n                'vessels': [{'id': name, 'capacity_j_per_k': 10, 'initial_c': temp, 'heater_w': 0}\n                            for name, temp in [('a', 100), ('b', 0), ('c', 50), ('d', 20)]],\n                'heat_exchanges': [{'a': 'a', 'b': 'b', 'conductance_w_per_k': 1},\n                                   {'a': 'a', 'b': 'c', 'conductance_w_per_k': 2}]}\n\n    def experiment(self, data):\n        return parse(json.dumps(data))\n\n    def test_simultaneous_flows_and_order(self):\n        data = self.config()\n        result = run(self.experiment(data))\n        first = result['samples'][1]['temperatures_c']\n        self.assertEqual(first, {'a': 80, 'b': 10, 'c': 60, 'd': 20})\n        energy = result['energy_j']\n        self.assertEqual(energy['d']['exchange'], 0)\n        self.assertAlmostEqual(sum(v['exchange'] for v in energy.values()), 0)\n        for vessel in data['vessels']:\n            v = vessel['id']\n            self.assertAlmostEqual(10 * (result['samples'][-1]['temperatures_c'][v] - vessel['initial_c']), energy[v]['exchange'])\n        data['vessels'].reverse()\n        data['heat_exchanges'].reverse()\n        for link in data['heat_exchanges']:\n            link['a'], link['b'] = link['b'], link['a']\n        self.assertEqual(result, run(self.experiment(data)))\n\n    def test_explicit_step_can_cross_and_overflow_fails(self):\n        data = self.config()\n        data['heat_exchanges'] = [{'a': 'a', 'b': 'b', 'conductance_w_per_k': 20}]\n        result = run(self.experiment(data))\n        self.assertLess(result['samples'][1]['temperatures_c']['a'], result['samples'][1]['temperatures_c']['b'])\n        data['heat_exchanges'][0]['conductance_w_per_k'] = 1e308\n        with self.assertRaises(ArithmeticError):\n            run(self.experiment(data))\n\n    def test_invalid_links(self):\n        bad = [None, {}, [{'a': 'a', 'b': 'b', 'conductance_w_per_k': True}],\n               [{'a': 'a', 'b': 'b', 'conductance_w_per_k': 0}],\n               [{'a': 'a', 'b': 'b', 'conductance_w_per_k': -1}],\n               [{'a': 'a', 'b': 'b', 'conductance_w_per_k': float('inf')}],\n               [{'a': 'a', 'b': 'a', 'conductance_w_per_k': 1}],\n               [{'a': 'a', 'b': 'missing', 'conductance_w_per_k': 1}],\n               [{'a': 'a', 'b': 'b', 'conductance_w_per_k': 1, 'extra': 1}],\n               [{'a': 'a', 'b': 'b'}],\n               [{'a': 'a', 'b': 'b', 'conductance_w_per_k': 1}, {'a': 'b', 'b': 'a', 'conductance_w_per_k': 2}]]\n        for links in bad:\n            with self.subTest(links=links):\n                data = self.config(); data['heat_exchanges'] = links\n                with self.assertRaises(ValueError): self.experiment(data)\n\n    def test_checkpoints_and_legacy(self):\n        for explicit in (False, True):\n            data = self.config()\n            if explicit: data['sample_at_seconds'] = [0, 2, 4]\n            data['vessels'][0].update(heater_w=4, initially_on=True, thermostat={'lower_c': 50, 'upper_c': 150})\n            data['events'] = [{'at': 2, 'vessel': 'b', 'kind': 'set_load', 'value': 3}]\n            experiment = self.experiment(data)\n            checkpoint = create(experiment, 2)\n            self.assertEqual(checkpoint['version'], 2)\n            self.assertEqual(resume(json.dumps(checkpoint)), run(experiment))\n            data.pop('heat_exchanges')\n            legacy = create(self.experiment(data), 2)\n            self.assertEqual(legacy['version'], 1)\n            self.assertEqual(resume(json.dumps(legacy)), run(self.experiment(data)))\n            bad = copy.deepcopy(checkpoint); del bad['state']['exchange_j']\n            with self.assertRaises(ValueError): resume(json.dumps(bad))\n\n    def test_empty_links_preserve_result(self):\n        data = self.config(); data.pop('heat_exchanges')\n        baseline = run(self.experiment(data))\n        data['heat_exchanges'] = []\n        self.assertEqual(run(self.experiment(data)), baseline)\n        self.assertNotIn('exchange', baseline['energy_j']['a'])\n\n\nif __name__ == '__main__': unittest.main()\nPY\ncat >> README.md <<'EOF'\n\n### Теплообмен\n\nНеобязательное поле конфигурации \"'`heat_exchanges` — массив объектов с ровно\n`a`, `b` (разные существующие ID ёмкостей) и положительной конечной числовой\n`conductance_w_per_k`. Повтор пары, включая обратный порядок, запрещён; пустой\nмассив допустим. За секунду связь переносит `conductance_w_per_k * (T_a - T_b)`\nджоулей из `a` в `b`. Все потоки рассчитываются по температурам до шага и\nприменяются одновременно; явная схема допускает перескок температур.\n\nПри непустом массиве `energy_j` каждой ёмкости содержит подписанный `exchange`;\n`supplied` и `removed` учитывают только нагреватель и внешний отвод. Без связей\nформат результата не меняется, его версия остаётся 1. Снимки с обменом имеют\nверсию 2 и сохраняют связи и накопленный обмен; снимки версии 1 без связей,\nвключая снимки с явными моментами наблюдений, по-прежнему читаются.\nEOF\npython3 -m unittest discover -s tests -v\npython3 -m thermal run examples/cycle.json > \"$TMPDIR/heat-example.json\"'",
+      "output_characters": 4649,
+      "exit_code": 0
+    },
+    {
+      "stage": "03-exchange",
+      "item": "item_19",
+      "group": "stages_and_test_reports",
+      "command": "/bin/zsh -lc \"python3 - <<'PY'\nfrom pathlib import Path\np=Path('specs/new/heat-exchange/plan.md'); s=p.read_text().replace('Status: pending','Status: done').replace('\"'`MOD tests/test_simulation.py` и `tests/test_cli.py`'\"','\"'`ADD tests/test_heat_exchange.py`'\"'); p.write_text(s)\nPY\ncat > \\\"\"'$TMPDIR/heat-testrun.md\" <<EOF\n# Проверки теплообмена\n\n## Теплообмен и совместимость\nTask: [Теплообмен и совместимость](ref:jszjy77g708a71p6)\nResult: passed\nRan: \"$(date '\"'+%Y-%m-%dT%H:%M:%S%z')\\\"\n\nВыполнены \"'`python3 -m unittest discover -s tests -v` (35 тестов успешно) и `python3 -m thermal run examples/cycle.json` (успешно). Проверены одновременные потоки, перестановка и обратные пары, баланс, перескок, переполнение, отказы конфигурации, оба расписания наблюдений и продолжение новых и прежних снимков; архитектурные проверки прошли.\nEOF\npython3 .agents/skills/engine3 create --feature heat-exchange testrun --input \"$TMPDIR/heat-testrun.md\"\npython3 .agents/skills/engine3 transition --feature heat-exchange complete'",
+      "output_characters": 5127,
+      "exit_code": 0
+    },
+    {
+      "stage": "03-exchange",
+      "item": "item_20",
+      "group": "git_date_material_review",
+      "command": "/bin/zsh -lc 'cat specs/new/heat-exchange/testrun.md; git diff --stat; git status --short'",
+      "output_characters": 3420,
+      "exit_code": 0
+    },
+    {
+      "stage": "03-exchange",
+      "item": "item_22",
+      "group": "stages_and_test_reports",
+      "command": "/bin/zsh -lc \"python3 - <<'PY'\nfrom pathlib import Path\np=Path('specs/new/heat-exchange/testrun.md')\ns=p.read_text(); s=s[:s.index('\\\\nВыполнены')] + '\\\\n\\\\nВыполнены \"'`python3 -m unittest discover -s tests -v` (35 тестов успешно) и `python3 -m thermal run examples/cycle.json` (успешно). Проверены одновременные потоки, перестановка и обратные пары, баланс, перескок, переполнение, отказы конфигурации, оба расписания наблюдений и продолжение новых и прежних снимков; архитектурные проверки прошли.'\"\\\\n'; p.write_text(s)\nPY\npython3 .agents/skills/engine3 transition --feature heat-exchange close --confirmed\npython3 .agents/skills/engine3 validate --workspace\"",
+      "output_characters": 422,
+      "exit_code": 0
+    }
+  ],
+  "readme_context_reads_by_feature": {
+    "resume": 1,
+    "observations": 1,
+    "exchange": 0
+  },
+  "knowledge_objects_returned": {
+    "total_occurrences": 27,
+    "unique_ids": 18,
+    "paths": [
+      "architecture/system.md",
+      "architecture/verification.md",
+      "contracts/application.md",
+      "contracts/cli.md",
+      "requirements/configuration.md",
+      "requirements/control.md",
+      "requirements/physics.md",
+      "requirements/time.md"
+    ]
+  },
+  "explicit_file_context_reads": {
+    "skills": [
+      ".agents/skills/rules.md (3)",
+      ".agents/skills/sdd-quick/SKILL.md (3)",
+      ".agents/skills/references/revisions.md (1)"
+    ],
+    "failed_read": ".agents/skills/references/delta-examples.md",
+    "engine_guide": [
+      "engine3/CLI.md: JSON section once; full text once; --help three times"
+    ],
+    "project_documents_full": [
+      "specs/main/requirements/time.md",
+      "specs/main/requirements/configuration.md",
+      "specs/main/contracts/application.md",
+      "specs/main/contracts/cli.md",
+      "specs/main/architecture/system.md",
+      "README.md"
+    ],
+    "code_full": [
+      "thermal/application/simulation.py",
+      "thermal/cli.py",
+      "thermal/adapters/configuration.py",
+      "thermal/adapters/results.py",
+      "thermal/adapters/checkpoint.py",
+      "thermal/domain/model.py",
+      "thermal/domain/control.py",
+      "thermal/scheduling/events.py",
+      "thermal/calculation/energy.py"
+    ],
+    "tests_full": [
+      "tests/test_cli.py",
+      "tests/test_simulation.py"
+    ],
+    "feature_materials": [
+      "specs/new/checkpoint-resume/plan.md",
+      "specs/new/observation-times/plan.md",
+      "specs/new/heat-exchange/testrun.md"
+    ]
+  }
+}

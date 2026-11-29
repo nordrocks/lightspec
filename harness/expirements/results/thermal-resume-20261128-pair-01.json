@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "scenario": "thermal/resume",
+  "pair_root": "/private/tmp/lightspec-pair-20261128-01",
+  "protocol_sha256": "e14d35a9e3c3723a968505931e439b335d6c60c9621ce77ff89b21a06775f726",
+  "source_revision": "sha256:eb88d0113697b2089a8a25200045be7c3b3bdc067606a9c95859c9f6f25b6187",
+  "conditions": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "timeout_seconds": 900,
+    "order": [
+      "baseline",
+      "lightspec"
+    ],
+    "matching_manifest_fields": {
+      "model": true,
+      "reasoning_effort": true,
+      "timeout_seconds": true,
+      "request_sha256": true,
+      "evaluator_sha256": true,
+      "baseline_evaluator_sha256": true,
+      "harness_sources": true,
+      "agent_version": true,
+      "approval_policy": true
+    },
+    "frozen_source_changed_files": [],
+    "common_initial_files_identical": true
+  },
+  "runs": {
+    "baseline": {
+      "status": "finished",
+      "agent_seconds": 556.5915844580013,
+      "automated_ok": true,
+      "independent_behavior_checks": 24,
+      "original_tests_passed": true,
+      "agent_reported_test_count": 33,
+      "metrics": {
+        "version": 1,
+        "observed_file_batches": 9,
+        "snapshot_reads_complete": true,
+        "observed_tool_calls": 27,
+        "usage_last_reported": {
+          "input_tokens": 835809,
+          "cached_input_tokens": 799232,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 25881,
+          "reasoning_output_tokens": 4992
+        },
+        "tool_calls_by_type": {
+          "command_execution": 18,
+          "file_change": 9
+        },
+        "observed_failed_commands": 0,
+        "meaningful_edits": {
+          "status": "reviewed",
+          "total": 2,
+          "counts": {
+            "initial": 1,
+            "self_check_fix": 1
+          }
+        },
+        "annotations_sha256": "1eb104b9aeadbd6172edaa009300ad9c3bf12ffbfb1f90e675eafc8b726daed2",
+        "classification_rules": "manual-iterations-v2"
+      },
+      "content_review_status": "passed_with_notes",
+      "content_review_checks": {
+        "boundary_state": true,
+        "no_replay": true,
+        "version_contract": true,
+        "architecture": true,
+        "documentation": true,
+        "original_tests_preserved": true,
+        "numeric_compatibility_edge": true
+      },
+      "native_event_count": 63,
+      "provider_events_unchanged": true,
+      "artifact_hash_failures": [],
+      "unresolved_main_ref_targets": [],
+      "failed_command_classification": [],
+      "artifacts": {
+        "manifest.json": "/private/tmp/lightspec-pair-20261128-01/baseline/manifest.json",
+        "events.jsonl": "/private/tmp/lightspec-pair-20261128-01/baseline/events.jsonl",
+        "result.json": "/private/tmp/lightspec-pair-20261128-01/baseline/result.json",
+        "reviewed-metrics.json": "/private/tmp/lightspec-pair-20261128-01/baseline/reviewed-metrics.json",
+        "iterations.json": "/private/tmp/lightspec-pair-20261128-01/baseline/iterations.json",
+        "content-review.json": "/private/tmp/lightspec-pair-20261128-01/baseline/content-review.json",
+        "final.diff": "/private/tmp/lightspec-pair-20261128-01/baseline/final.diff"
+      }
+    },
+    "lightspec": {
+      "status": "finished",
+      "agent_seconds": 387.9798867080026,
+      "automated_ok": true,
+      "independent_behavior_checks": 24,
+      "original_tests_passed": true,
+      "agent_reported_test_count": 32,
+      "metrics": {
+        "version": 1,
+        "observed_file_batches": 18,
+        "snapshot_reads_complete": true,
+        "observed_tool_calls": 40,
+        "usage_last_reported": {
+          "input_tokens": 1206937,
+          "cached_input_tokens": 1150720,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 16985,
+          "reasoning_output_tokens": 1897
+        },
+        "tool_calls_by_type": {
+          "command_execution": 40
+        },
+        "observed_failed_commands": 1,
+        "meaningful_edits": {
+          "status": "reviewed",
+          "total": 1,
+          "counts": {
+            "initial": 1
+          }
+        },
+        "annotations_sha256": "355f8bab859156820d307b1c98ce4b9ebf67253f0dbd5cd7468e3380d2fdd733",
+        "classification_rules": "manual-iterations-v2"
+      },
+      "content_review_status": "needs_numeric_compatibility_fix",
+      "content_review_checks": {
+        "boundary_state": true,
+        "no_replay": true,
+        "version_contract": true,
+        "architecture": true,
+        "documentation": true,
+        "original_tests_preserved": true,
+        "numeric_compatibility_edge": false
+      },
+      "native_event_count": 91,
+      "provider_events_unchanged": true,
+      "artifact_hash_failures": [],
+      "unresolved_main_ref_targets": [],
+      "failed_command_classification": [
+        {
+          "event": "e000039",
+          "category": "probe_for_not_yet_created_feature",
+          "product_test_failure": false
+        }
+      ],
+      "artifacts": {
+        "manifest.json": "/private/tmp/lightspec-pair-20261128-01/lightspec/manifest.json",
+        "events.jsonl": "/private/tmp/lightspec-pair-20261128-01/lightspec/events.jsonl",
+        "result.json": "/private/tmp/lightspec-pair-20261128-01/lightspec/result.json",
+        "reviewed-metrics.json": "/private/tmp/lightspec-pair-20261128-01/lightspec/reviewed-metrics.json",
+        "iterations.json": "/private/tmp/lightspec-pair-20261128-01/lightspec/iterations.json",
+        "content-review.json": "/private/tmp/lightspec-pair-20261128-01/lightspec/content-review.json",
+        "final.diff": "/private/tmp/lightspec-pair-20261128-01/lightspec/final.diff"
+      }
+    }
+  },
+  "observed_deltas_percent": {
+    "agent_seconds": -30.29361249042055,
+    "input_tokens": 44.403446241904554,
+    "output_tokens": -34.372705845987404
+  },
+  "interpretation": {
+    "scope": "One pilot pair; not a statistical or causal estimate.",
+    "quality": "Both passed the frozen automated suite and basic focused checks. Baseline passed review with a minor maintainability note. Lightspec missed an accepted numeric edge case found in equally applied exploratory review.",
+    "meaningful_edits": "One initial feature iteration in each run. Baseline made one proactive correction; lightspec made no correction and retained one compatibility defect. Lower edit count is not evidence of higher quality.",
+    "failed_commands": "The sole nonzero lightspec command checked status before feature creation; not a failed product test.",
+    "tokens": "Raw usage is reported, with cached input as a separate subset. Token counts are not converted to money.",
+    "order_effect": "Baseline ran first. Cache, execution order and run-to-run model variance were not experimentally controlled."
+  },
+  "exploratory_case": "/private/tmp/lightspec-pair-20261128-01/exploratory-numeric-compatibility.json",
+  "next_steps": [
+    "Add the numeric edge to a subsequent evaluator revision without changing this pair.",
+    "Fix the feature in a separate continuation if requested; preserve original result.",
+    "Repeat the pair and other scenarios before general claims."
+  ],
+  "retained_review_evidence": {
+    "file": "thermal-resume-20261128-pair-01.evidence.json",
+    "sha256": "369478fad948b8b2acceeeaa014554deca7bccbd82f79fe5b53e7eb277c798cc"
+  }
+}

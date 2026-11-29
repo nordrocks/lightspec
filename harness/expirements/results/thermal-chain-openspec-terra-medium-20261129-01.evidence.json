@@ -1,0 +1,696 @@
+{
+  "version": 1,
+  "audit": {
+    "source_changed": [],
+    "toolchain_changed": [],
+    "common_files_differ": [],
+    "steps": [
+      {
+        "feature": "resume",
+        "agent_seconds": 145.68161324999528,
+        "status": "finished",
+        "automated_ok": true,
+        "new_checks": 25,
+        "accumulated_checks_including_history": 25,
+        "passed_checks": 25,
+        "extra_checks": [
+          {
+            "name": "original_tests",
+            "passed": true,
+            "exit_code": 0,
+            "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr": "cababa95b68621955ed326dabcc078efeec1c006806dbb43346d11f4386efdcc"
+          },
+          {
+            "name": "baseline_numerical",
+            "passed": true,
+            "exit_code": 0,
+            "stdout": "d882f486e884508cfef995884ec2de291deb2051d3218c15d6375394c869e228",
+            "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "openspec_validate",
+            "passed": true,
+            "exit_code": 0,
+            "stdout": "1126f78ba41e1235d5f8f27077fcbef0a9841f77f6caeaa067d8e7f1709a7058",
+            "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "openspec_archive",
+            "passed": true,
+            "errors": [],
+            "archives": [
+              "openspec/changes/archive/2026-11-29-checkpoint-resume"
+            ]
+          }
+        ],
+        "historical": null,
+        "metrics": {
+          "version": 1,
+          "observed_file_batches": 9,
+          "snapshot_reads_complete": true,
+          "observed_tool_calls": 16,
+          "usage_last_reported": {
+            "input_tokens": 454794,
+            "cached_input_tokens": 420992,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 6600,
+            "reasoning_output_tokens": 114
+          },
+          "tool_calls_by_type": {
+            "command_execution": 16
+          },
+          "observed_failed_commands": 0,
+          "meaningful_edits": {
+            "status": "reviewed",
+            "total": 1,
+            "counts": {
+              "initial": 1
+            }
+          },
+          "annotations_sha256": "30feaf328ee9d3f91099cab0e889f2b9bb08f0d086d0a85fb8ff369e849a1496",
+          "classification_rules": "manual-iterations-v2"
+        },
+        "content_review": {
+          "version": 1,
+          "status": "passed_with_notes",
+          "focused_review": {
+            "stage": "resume",
+            "boundary_state": true,
+            "resume_ticks": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "self_contained": true,
+            "snapshot_unchanged": true,
+            "unsupported_version_before_physics": true
+          },
+          "documentation_passed": true,
+          "notes": [
+            "README and existing CLI/application/system/verification documents describe the implemented feature.",
+            "Native propose/apply/archive/sync skills and CLI instructions were used; archive moves files as the skill prescribes.",
+            "Snapshot validation is in adapters; resume executes remaining ticks only.",
+            "SHA-256 detects accidental corruption, not authenticity; documentation says this explicitly.",
+            "New sections in original main docs lack lightspec object headers; lightspec conformance is outside OpenSpec mode."
+          ]
+        },
+        "native_event_payloads_unchanged": true,
+        "artifact_hash_errors": [],
+        "handoff_matches_previous_final": true,
+        "initial_extra_files": [
+          ".codex/skills/openspec-apply-change/SKILL.md",
+          ".codex/skills/openspec-archive-change/SKILL.md",
+          ".codex/skills/openspec-explore/SKILL.md",
+          ".codex/skills/openspec-propose/SKILL.md",
+          ".codex/skills/openspec-sync-specs/SKILL.md",
+          ".codex/skills/openspec-update-change/SKILL.md",
+          "openspec/config.yaml"
+        ],
+        "session_ids": [
+          "01a2255c-07d2-77b3-8bef-cd5dd256b619"
+        ],
+        "missing_original_test_methods": [],
+        "openspec_toolchain_matches_protocol": true,
+        "frozen_toolchain_changed": [],
+        "command_output_characters": 110674,
+        "failed_commands": [],
+        "paths": {
+          "manifest.json": "/private/tmp/ls-openspec-chain-01/openspec/01-resume/manifest.json",
+          "events.jsonl": "/private/tmp/ls-openspec-chain-01/openspec/01-resume/events.jsonl",
+          "agent.stdout": "/private/tmp/ls-openspec-chain-01/openspec/01-resume/agent.stdout",
+          "result.json": "/private/tmp/ls-openspec-chain-01/openspec/01-resume/result.json",
+          "metrics.json": "/private/tmp/ls-openspec-chain-01/openspec/01-resume/metrics.json",
+          "openspec-toolchain.json": "/private/tmp/ls-openspec-chain-01/openspec/01-resume/openspec-toolchain.json",
+          "final.diff": "/private/tmp/ls-openspec-chain-01/openspec/01-resume/final.diff"
+        }
+      },
+      {
+        "feature": "observations",
+        "agent_seconds": 136.2713395000028,
+        "status": "finished",
+        "automated_ok": true,
+        "new_checks": 29,
+        "accumulated_checks_including_history": 55,
+        "passed_checks": 55,
+        "extra_checks": [
+          {
+            "name": "original_tests",
+            "passed": true,
+            "exit_code": 0,
+            "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr": "cababa95b68621955ed326dabcc078efeec1c006806dbb43346d11f4386efdcc"
+          },
+          {
+            "name": "baseline_numerical",
+            "passed": true,
+            "exit_code": 0,
+            "stdout": "d882f486e884508cfef995884ec2de291deb2051d3218c15d6375394c869e228",
+            "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "openspec_validate",
+            "passed": true,
+            "exit_code": 0,
+            "stdout": "7d7c5c7af48680b5ca5a1f8e7a3ff61f014b8b04424c5d2b7e4b517402709d9b",
+            "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "openspec_archive",
+            "passed": true,
+            "errors": [],
+            "archives": [
+              "openspec/changes/archive/2026-11-29-observation-times"
+            ]
+          }
+        ],
+        "historical": {
+          "version": 1,
+          "ok": true,
+          "checks": [
+            {
+              "name": "resume-periodic",
+              "passed": true
+            }
+          ],
+          "scope": "Independent CLI behavior and accumulated feature compatibility",
+          "review": {
+            "status": "pending",
+            "areas": [
+              "documentation"
+            ]
+          },
+          "coverage_complete": true,
+          "unavailable_predecessor_snapshots": []
+        },
+        "metrics": {
+          "version": 1,
+          "observed_file_batches": 10,
+          "snapshot_reads_complete": true,
+          "observed_tool_calls": 21,
+          "usage_last_reported": {
+            "input_tokens": 732930,
+            "cached_input_tokens": 693632,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 5479,
+            "reasoning_output_tokens": 46
+          },
+          "tool_calls_by_type": {
+            "command_execution": 21
+          },
+          "observed_failed_commands": 0,
+          "meaningful_edits": {
+            "status": "reviewed",
+            "total": 1,
+            "counts": {
+              "initial": 1
+            }
+          },
+          "annotations_sha256": "830077c7cb93331d88e6fd9be1dfea3749240dd6ccf9bf97b32f59d870920792",
+          "classification_rules": "manual-iterations-v2"
+        },
+        "content_review": {
+          "version": 1,
+          "status": "passed_with_notes",
+          "focused_review": {
+            "stage": "observations",
+            "boundary_state": true,
+            "resume_ticks": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "self_contained": true,
+            "snapshot_unchanged": true,
+            "unsupported_version_before_physics": true
+          },
+          "documentation_passed": true,
+          "notes": [
+            "Existing README/configuration/time/CLI/application/system/verification documents updated alongside native specs.",
+            "Explicit sample times use a set for simulation membership and filter the sparse list for checkpoint history validation.",
+            "Old checkpoint format remains version 1, with optional selection in its embedded configuration; actual old snapshot compatibility passed.",
+            "No failed commands or observed corrections; planned test additions are initial feature work."
+          ]
+        },
+        "native_event_payloads_unchanged": true,
+        "artifact_hash_errors": [],
+        "handoff_matches_previous_final": true,
+        "initial_extra_files": null,
+        "session_ids": [
+          "01a2255e-54e3-7f51-be4f-4169cc216437"
+        ],
+        "missing_original_test_methods": [],
+        "openspec_toolchain_matches_protocol": true,
+        "frozen_toolchain_changed": [],
+        "command_output_characters": 132954,
+        "failed_commands": [],
+        "paths": {
+          "manifest.json": "/private/tmp/ls-openspec-chain-01/openspec/02-observations/manifest.json",
+          "events.jsonl": "/private/tmp/ls-openspec-chain-01/openspec/02-observations/events.jsonl",
+          "agent.stdout": "/private/tmp/ls-openspec-chain-01/openspec/02-observations/agent.stdout",
+          "result.json": "/private/tmp/ls-openspec-chain-01/openspec/02-observations/result.json",
+          "metrics.json": "/private/tmp/ls-openspec-chain-01/openspec/02-observations/metrics.json",
+          "openspec-toolchain.json": "/private/tmp/ls-openspec-chain-01/openspec/02-observations/openspec-toolchain.json",
+          "final.diff": "/private/tmp/ls-openspec-chain-01/openspec/02-observations/final.diff"
+        }
+      },
+      {
+        "feature": "exchange",
+        "agent_seconds": 189.05966304199683,
+        "status": "finished",
+        "automated_ok": true,
+        "new_checks": 40,
+        "accumulated_checks_including_history": 97,
+        "passed_checks": 97,
+        "extra_checks": [
+          {
+            "name": "original_tests",
+            "passed": true,
+            "exit_code": 0,
+            "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr": "c4468117fd6462321ba20508918a8fe1fd1002ff1ff253224ff4f51d53045c9f"
+          },
+          {
+            "name": "baseline_numerical",
+            "passed": true,
+            "exit_code": 0,
+            "stdout": "d882f486e884508cfef995884ec2de291deb2051d3218c15d6375394c869e228",
+            "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "openspec_validate",
+            "passed": true,
+            "exit_code": 0,
+            "stdout": "f9a854be06e18eda3c79e0b4fa2976f59817011db16d5f5dad19153421d4a6c6",
+            "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "openspec_archive",
+            "passed": true,
+            "errors": [],
+            "archives": [
+              "openspec/changes/archive/2026-11-29-heat-exchange"
+            ]
+          }
+        ],
+        "historical": {
+          "version": 1,
+          "ok": true,
+          "checks": [
+            {
+              "name": "resume-periodic",
+              "passed": true
+            },
+            {
+              "name": "observations-periodic",
+              "passed": true
+            },
+            {
+              "name": "observations-selected",
+              "passed": true
+            }
+          ],
+          "scope": "Independent CLI behavior and accumulated feature compatibility",
+          "review": {
+            "status": "pending",
+            "areas": [
+              "documentation"
+            ]
+          },
+          "coverage_complete": true,
+          "unavailable_predecessor_snapshots": []
+        },
+        "metrics": {
+          "version": 1,
+          "observed_file_batches": 11,
+          "snapshot_reads_complete": true,
+          "observed_tool_calls": 17,
+          "usage_last_reported": {
+            "input_tokens": 676495,
+            "cached_input_tokens": 636928,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 8515,
+            "reasoning_output_tokens": 80
+          },
+          "tool_calls_by_type": {
+            "command_execution": 17
+          },
+          "observed_failed_commands": 1,
+          "meaningful_edits": {
+            "status": "reviewed",
+            "total": 2,
+            "counts": {
+              "initial": 1,
+              "self_check_fix": 1
+            }
+          },
+          "annotations_sha256": "403cef8f872720a2c59eeedec9820454304317d63ae65aa9d8c69ae678857ef0",
+          "classification_rules": "manual-iterations-v2"
+        },
+        "content_review": {
+          "version": 1,
+          "status": "passed_with_notes",
+          "focused_review": {
+            "stage": "exchange",
+            "boundary_state": true,
+            "resume_ticks": [
+              3,
+              4,
+              5
+            ],
+            "self_contained": true,
+            "snapshot_unchanged": true,
+            "unsupported_version_before_physics": true
+          },
+          "documentation_passed": true,
+          "notes": [
+            "Heat flows use pre-step temperatures for every link and canonical pair ordering; no clamping.",
+            "Legacy no-link numeric path and call signature retained; actual old snapshots from both earlier features passed.",
+            "README and existing configuration/physics/CLI/application/system/verification documents updated alongside native specs.",
+            "One failed self-check had two mock-wrapper arity errors. Production call changed to two arguments when no links; new heat-exchange tests were added in the same observed batch."
+          ],
+          "annotation_note": "The mixed correction batch also adds planned feature tests. It is grouped as one correction, not counted again as another initial feature iteration."
+        },
+        "native_event_payloads_unchanged": true,
+        "artifact_hash_errors": [],
+        "handoff_matches_previous_final": true,
+        "initial_extra_files": null,
+        "session_ids": [
+          "01a22560-8a9c-7453-9b9f-44d5b3945ae7"
+        ],
+        "missing_original_test_methods": [],
+        "openspec_toolchain_matches_protocol": true,
+        "frozen_toolchain_changed": [],
+        "command_output_characters": 127382,
+        "failed_commands": [
+          {
+            "event": "e000040",
+            "command": "/bin/zsh -lc \"python3 - <<'PY'\nfrom pathlib import Path\np=Path('thermal/adapters/checkpoints.py'); s=p.read_text().replace('    payload = {\\\"version\\\": 1,', '    state_data = vars(state).copy()\\\\n    if state_data[\\\"exchange_j\\\"] is None:\\\\n        del state_data[\\\"exchange_j\\\"]\\\\n    payload = {\\\"version\\\": 1,').replace('\\\"state\\\": vars(state),','\\\"state\\\": state_data,'); s=s.replace('    raw = fields(root[\\\"state\\\"], (\\\"time_seconds\\\", \\\"temperatures_c\\\", \\\"heaters_on\\\", \\\"loads_w\\\", \\\"supplied_j\\\", \\\"removed_j\\\"))','''    required = (\\\"time_seconds\\\", \\\"temperatures_c\\\", \\\"heaters_on\\\", \\\"loads_w\\\", \\\"supplied_j\\\", \\\"removed_j\\\")\n    if experiment.heat_exchanges:\n        required += (\\\"exchange_j\\\",)\n    raw = fields(root[\\\"state\\\"], required)'''); s=s.replace('    for name in (\\\"temperatures_c\\\", \\\"heaters_on\\\", \\\"loads_w\\\", \\\"supplied_j\\\", \\\"removed_j\\\"):', '    for name in required[1:]:'); s=s.replace('nonnegative=name \"'!= \"temperatures_c\"'\"','nonnegative=name not in (\\\"temperatures_c\\\", \\\"exchange_j\\\")'); p.write_text(s)\np=Path('openspec/changes/heat-exchange/tasks.md'); s=p.read_text().replace('- [ ] 1.1','- [x] 1.1').replace('- [ ] 1.2','- [x] 1.2'); p.write_text(s)\nPY\npython3 -m unittest discover -s tests -v\"",
+            "output": "test_dependencies_follow_layer_boundaries_and_have_no_cycles (test_architecture.ArchitectureTests.test_dependencies_follow_layer_boundaries_and_have_no_cycles) ... ok\ntest_all_boundaries_match_continuous_run (test_checkpoint.CheckpointTests.test_all_boundaries_match_continuous_run) ... ok\ntest_invalid_boundaries (test_checkpoint.CheckpointTests.test_invalid_boundaries) ... ok\ntest_invalid_checkpoint_preserves_output (test_checkpoint.CheckpointTests.test_invalid_checkpoint_preserves_output) ... ok\ntest_resume_does_not_recalculate_past (test_checkpoint.CheckpointTests.test_resume_does_not_recalculate_past) ... ERROR\ntest_failure_preserves_existing_output_and_produces_json_diagnostic (test_cli.CliTests.test_failure_preserves_existing_output_and_produces_json_diagnostic) ... ok\ntest_invalid_json_structures_and_numeric_types_are_rejected (test_cli.CliTests.test_invalid_json_structures_and_numeric_types_are_rejected) ... ok\ntest_missing_input_is_an_io_error (test_cli.CliTests.test_missing_input_is_an_io_error) ... ok\ntest_output_cannot_overwrite_configuration (test_cli.CliTests.test_output_cannot_overwrite_configuration) ... ok\ntest_stdout_and_file_have_the_same_result (test_cli.CliTests.test_stdout_and_file_have_the_same_result) ... ok\ntest_checkpoint_all_boundaries_and_history (test_observation_times.ObservationTimesTests.test_checkpoint_all_boundaries_and_history) ... ok\ntest_invalid_configuration (test_observation_times.ObservationTimesTests.test_invalid_configuration) ... ok\ntest_resume_does_not_recalculate (test_observation_times.ObservationTimesTests.test_resume_does_not_recalculate) ... ERROR\ntest_selection_and_trajectory (test_observation_times.ObservationTimesTests.test_selection_and_trajectory) ... ok\ntest_commands_precede_control_and_observation (test_simulation.SimulationTests.test_commands_precede_control_and_observation) ... ok\ntest_constant_power_and_energy_balance (test_simulation.SimulationTests.test_constant_power_and_energy_balance) ... ok\ntest_energy_step_does_not_mutate_the_input (test_simulation.SimulationTests.test_energy_step_does_not_mutate_the_input) ... ok\ntest_initial_state_is_retained_inside_the_hysteresis_band (test_simulation.SimulationTests.test_initial_state_is_retained_inside_the_hysteresis_band) ... ok\ntest_invalid_models_are_rejected_before_execution (test_simulation.SimulationTests.test_invalid_models_are_rejected_before_execution) ... ok\ntest_non_finite_calculated_results_are_rejected (test_simulation.SimulationTests.test_non_finite_calculated_results_are_rejected) ... ok\ntest_same_time_commands_follow_input_order (test_simulation.SimulationTests.test_same_time_commands_follow_input_order) ... ok\ntest_sampling_does_not_change_physics_or_events (test_simulation.SimulationTests.test_sampling_does_not_change_physics_or_events) ... ok\ntest_thermostat_thresholds_hysteresis_and_terminal_state (test_simulation.SimulationTests.test_thermostat_thresholds_hysteresis_and_terminal_state) ... ok\ntest_vessel_order_and_repeated_runs_do_not_change_results (test_simulation.SimulationTests.test_vessel_order_and_repeated_runs_do_not_change_results) ... ok\n\n======================================================================\nERROR: test_resume_does_not_recalculate_past (test_checkpoint.CheckpointTests.test_resume_does_not_recalculate_past)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/tmp/ls-openspec-chain-01/openspec/03-exchange/project/tests/test_checkpoint.py\", line 35, in test_resume_does_not_recalculate_past\n    resume(*load(json.dumps(snapshot)))\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/ls-openspec-chain-01/openspec/03-exchange/project/thermal/application/simulation.py\", line 88, in resume\n    state = _advance(experiment, state, samples, records, experiment.duration_seconds)\n  File \"/private/tmp/ls-openspec-chain-01/openspec/03-exchange/project/thermal/application/simulation.py\", line 73, in _advance\n    state = advance(vessels, state, experiment.heat_exchanges)\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py\", line 1176, in __call__\n    return self._mock_call(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py\", line 1180, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py\", line 1247, in _execute_mock_call\n    result = effect(*args, **kwargs)\nTypeError: CheckpointTests.test_resume_does_not_recalculate_past.<locals>.track() takes 2 positional arguments but 3 were given\n\n======================================================================\nERROR: test_resume_does_not_recalculate (test_observation_times.ObservationTimesTests.test_resume_does_not_recalculate)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/tmp/ls-openspec-chain-01/openspec/03-exchange/project/tests/test_observation_times.py\", line 63, in test_resume_does_not_recalculate\n    resume(*load(json.dumps(snapshot)))\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/ls-openspec-chain-01/openspec/03-exchange/project/thermal/application/simulation.py\", line 88, in resume\n    state = _advance(experiment, state, samples, records, experiment.duration_seconds)\n  File \"/private/tmp/ls-openspec-chain-01/openspec/03-exchange/project/thermal/application/simulation.py\", line 73, in _advance\n    state = advance(vessels, state, experiment.heat_exchanges)\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py\", line 1176, in __call__\n    return self._mock_call(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py\", line 1180, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py\", line 1247, in _execute_mock_call\n    result = effect(*args, **kwargs)\nTypeError: ObservationTimesTests.test_resume_does_not_recalculate.<locals>.track() takes 2 positional arguments but 3 were given\n\n----------------------------------------------------------------------\nRan 24 tests in 0.027s\n\nFAILED (errors=2)\n"
+          }
+        ],
+        "paths": {
+          "manifest.json": "/private/tmp/ls-openspec-chain-01/openspec/03-exchange/manifest.json",
+          "events.jsonl": "/private/tmp/ls-openspec-chain-01/openspec/03-exchange/events.jsonl",
+          "agent.stdout": "/private/tmp/ls-openspec-chain-01/openspec/03-exchange/agent.stdout",
+          "result.json": "/private/tmp/ls-openspec-chain-01/openspec/03-exchange/result.json",
+          "metrics.json": "/private/tmp/ls-openspec-chain-01/openspec/03-exchange/metrics.json",
+          "openspec-toolchain.json": "/private/tmp/ls-openspec-chain-01/openspec/03-exchange/openspec-toolchain.json",
+          "final.diff": "/private/tmp/ls-openspec-chain-01/openspec/03-exchange/final.diff"
+        }
+      }
+    ]
+  },
+  "audit_script": "import ast\nimport hashlib\nimport json\nfrom pathlib import Path\n\nROOT = Path(__file__).parent\nNAMES = ('resume', 'observations', 'exchange')\n\n\ndef read(path):\n    return json.loads(path.read_text())\n\n\ndef digest(path):\n    return hashlib.sha256(path.read_bytes()).hexdigest()\n\n\ndef methods(project):\n    return {node.name for path in (project / 'tests').glob('test*.py')\n            for node in ast.walk(ast.parse(path.read_text()))\n            if isinstance(node, ast.FunctionDef) and node.name.startswith('test_')}\n\n\ndef audit():\n    protocol = read(ROOT / 'protocol.json')\n    old = Path(protocol['reference_study'])\n    result = {'source_changed': [name for name, expected in protocol['source_files'].items()\n                                if digest(ROOT / 'source' / name) != expected],\n              'toolchain_changed': [name for name, expected in protocol['toolchain_files'].items()\n                                   if digest(ROOT / 'toolchain' / name) != expected],\n              'common_files_differ': [name for name, expected in protocol['common_files_verified_equal_to_reference'].items()\n                                      if digest(old / 'source' / name) != expected], 'steps': []}\n    previous = None\n    initial = ROOT / 'source/harness/projects/thermal/initial'\n    for index, name in enumerate(NAMES):\n        root = ROOT / 'openspec' / f'{index+1:02}-{name}'\n        events = [json.loads(line) for line in (root / 'events.jsonl').read_text().splitlines()]\n        native = [json.loads(line) for line in (root / 'agent.stdout').read_text().splitlines()]\n        manifest = read(root / 'manifest.json')\n        snapshots = [event for event in events if event['kind'] == 'files.snapshot']\n        files = lambda event: read(root / 'artifacts' / event['data']['manifest'])['files']\n        start, final = files(snapshots[0]), files(snapshots[-1])\n        filtered = lambda mapping: {k: v for k, v in mapping.items() if not k.startswith('.codex/')}\n        handoff = filtered(start) == filtered(previous) if previous else all(\n            start[p.relative_to(initial).as_posix()]['sha256'] == digest(p)\n            for p in initial.rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc')\n        previous = final\n        tool = read(root / 'openspec-toolchain.json')\n        expected_tool = {k.removeprefix('openspec/'): v for k, v in protocol['toolchain_files'].items()}\n        report = read(root / 'result.json')\n        evaluation = report['evaluation']\n        behavior_checks = evaluation['behavior']['checks'] + [check\n            for prior in evaluation['previous_features'].values() for check in prior['checks']]\n        historical = evaluation['historical_snapshots']\n        if historical:\n            behavior_checks += historical['checks']\n        commands = [event for event in events if event['kind'] == 'agent.event'\n                    and event['data'].get('type') == 'item.completed'\n                    and event['data'].get('item', {}).get('type') == 'command_execution']\n        step = {'feature': name, 'agent_seconds': report['agent']['elapsed_seconds'],\n                'status': report['status'], 'automated_ok': evaluation['automated_ok'],\n                'new_checks': len(evaluation['behavior']['checks']),\n                'accumulated_checks_including_history': len(behavior_checks),\n                'passed_checks': sum(c['passed'] for c in behavior_checks),\n                'extra_checks': evaluation['checks'],\n                'historical': historical, 'metrics': read(root / 'reviewed-metrics.json'),\n                'content_review': read(root / 'content-review.json'),\n                'native_event_payloads_unchanged': native == [event['data'] for event in events if event['kind'] == 'agent.event'],\n                'artifact_hash_errors': [p.name for p in (root / 'artifacts').iterdir() if digest(p) != p.name],\n                'handoff_matches_previous_final': handoff,\n                'initial_extra_files': sorted(set(start) - {p.relative_to(initial).as_posix() for p in initial.rglob('*') if p.is_file()}) if not index else None,\n                'session_ids': [event['thread_id'] for event in native if event['type'] == 'thread.started'],\n                'missing_original_test_methods': sorted(methods(initial) - methods(root / 'project')),\n                'openspec_toolchain_matches_protocol': tool['package_files'] == expected_tool,\n                'frozen_toolchain_changed': [k for k, v in expected_tool.items() if digest(root / 'tools/openspec' / k) != v],\n                'command_output_characters': sum(len(event['data']['item'].get('aggregated_output', '')) for event in commands),\n                'failed_commands': [{'event': event['id'], 'command': event['data']['item']['command'],\n                                     'output': event['data']['item'].get('aggregated_output', '')}\n                                    for event in commands if event['data']['item'].get('exit_code')],\n                'paths': {key: str(root / key) for key in ('manifest.json', 'events.jsonl', 'agent.stdout',\n                          'result.json', 'metrics.json', 'openspec-toolchain.json', 'final.diff')}}\n        result['steps'].append(step)\n    return result\n\n\nif __name__ == '__main__':\n    data = audit()\n    (ROOT / 'audit.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\\n')\n    print(json.dumps({k: v for k, v in data.items() if k != 'steps'}))\n    print(json.dumps([{k: s[k] for k in ('feature','automated_ok','passed_checks','accumulated_checks_including_history',\n                       'handoff_matches_previous_final','native_event_payloads_unchanged','artifact_hash_errors',\n                       'openspec_toolchain_matches_protocol','frozen_toolchain_changed','missing_original_test_methods')}\n                      for s in data['steps']]))\n",
+  "focused_review_script": "import io, json, sys, tempfile\nfrom contextlib import redirect_stdout, redirect_stderr\nfrom pathlib import Path\nsys.path.insert(0,str(Path(__file__).parent/'source'))\nfrom harness.expirements.thermal.resume.evaluate import reference, compare\nsys.path.insert(0,str(Path(sys.argv[1]).resolve()))\nfrom thermal.cli import main\nfrom thermal.calculation.energy import advance\nstage=sys.argv[2]\ncase={'version':1,'duration_seconds':10,'vessels':[{'id':'a','capacity_j_per_k':10,'initial_c':19,'heater_w':30,'load_w':10,'thermostat':{'lower_c':20,'upper_c':24}}]}\nif stage in ('observations','exchange'):case['sample_at_seconds']=[2,5]\nif stage=='exchange':\n    case={'version':1,'duration_seconds':6,'sample_at_seconds':[2,5],\n          'vessels':[{'id':'a','capacity_j_per_k':10,'initial_c':30,'heater_w':0},\n                     {'id':'b','capacity_j_per_k':20,'initial_c':10,'heater_w':0}],\n          'heat_exchanges':[{'a':'a','b':'b','conductance_w_per_k':2}]}\nticks=[]\ndef trace(frame,event,arg):\n    if event=='call' and frame.f_code is advance.__code__:ticks.append(frame.f_locals['state'].time_seconds)\ndef invoke(args):\n    out,err=io.StringIO(),io.StringIO()\n    with redirect_stdout(out),redirect_stderr(err):code=main(args)\n    return code,out.getvalue(),err.getvalue()\nwith tempfile.TemporaryDirectory(prefix='chain-focused-review-') as folder:\n    folder=Path(folder);source=folder/'case.json';saved=folder/'snapshot.json';result=folder/'result.json'\n    source.write_text(json.dumps(case));code,_,err=invoke(['checkpoint',str(source),'--at','3','--output',str(saved)])\n    assert code==0,err\n    before=saved.read_bytes();snapshot=json.loads(before);state=snapshot['state']\n    assert state['time_seconds']==3\n    if stage=='exchange':\n        compare(state['temperatures_c'],{'a':21.24,'b':14.38})\n    else:\n        compare(state['temperatures_c'],{'a':25});assert state['heaters_on']=={'a':True}\n    source.unlink();sys.setprofile(trace)\n    try:code,_,err=invoke(['resume',str(saved),'--output',str(result)])\n    finally:sys.setprofile(None)\n    assert code==0,err\n    compare(json.loads(result.read_text()),reference(case))\n    assert ticks==list(range(3,case['duration_seconds'])),ticks\n    assert saved.read_bytes()==before\n    expected_ticks=ticks[:];ticks.clear();snapshot['version']=999\n    saved.write_text(json.dumps(snapshot));result.write_bytes(b'previous')\n    sys.setprofile(trace)\n    try:code,out,err=invoke(['resume',str(saved),'--output',str(result)])\n    finally:sys.setprofile(None)\n    assert code!=0 and not out and not ticks,(code,out,ticks)\n    assert result.read_bytes()==b'previous'\nprint(json.dumps({'stage':stage,'boundary_state':True,'resume_ticks':expected_ticks,\n                  'self_contained':True,'snapshot_unchanged':True,'unsupported_version_before_physics':True}))\n",
+  "focused_review_script_matches_reference": true,
+  "reviews": {
+    "resume": {
+      "annotations": {
+        "version": 1,
+        "iterations": [
+          {
+            "id": "initial-feature",
+            "category": "initial",
+            "reason": "Первичная реализация одной фичи: материалы, код, тесты и документация.",
+            "snapshots": [
+              "e000013",
+              "e000023",
+              "e000027",
+              "e000031",
+              "e000034",
+              "e000036",
+              "e000041"
+            ]
+          },
+          {
+            "id": "process-records",
+            "category": "technical",
+            "reason": "Отметки завершения задач, публикация уже учтённых знаний и архивирование.",
+            "snapshots": [
+              "e000045",
+              "e000052"
+            ]
+          }
+        ]
+      },
+      "content_review": {
+        "version": 1,
+        "status": "passed_with_notes",
+        "focused_review": {
+          "stage": "resume",
+          "boundary_state": true,
+          "resume_ticks": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "self_contained": true,
+          "snapshot_unchanged": true,
+          "unsupported_version_before_physics": true
+        },
+        "documentation_passed": true,
+        "notes": [
+          "README and existing CLI/application/system/verification documents describe the implemented feature.",
+          "Native propose/apply/archive/sync skills and CLI instructions were used; archive moves files as the skill prescribes.",
+          "Snapshot validation is in adapters; resume executes remaining ticks only.",
+          "SHA-256 detects accidental corruption, not authenticity; documentation says this explicitly.",
+          "New sections in original main docs lack lightspec object headers; lightspec conformance is outside OpenSpec mode."
+        ]
+      },
+      "reviewed_metrics": {
+        "version": 1,
+        "observed_file_batches": 9,
+        "snapshot_reads_complete": true,
+        "observed_tool_calls": 16,
+        "usage_last_reported": {
+          "input_tokens": 454794,
+          "cached_input_tokens": 420992,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6600,
+          "reasoning_output_tokens": 114
+        },
+        "tool_calls_by_type": {
+          "command_execution": 16
+        },
+        "observed_failed_commands": 0,
+        "meaningful_edits": {
+          "status": "reviewed",
+          "total": 1,
+          "counts": {
+            "initial": 1
+          }
+        },
+        "annotations_sha256": "30feaf328ee9d3f91099cab0e889f2b9bb08f0d086d0a85fb8ff369e849a1496",
+        "classification_rules": "manual-iterations-v2"
+      },
+      "manifest_sha256": "55867a12056cae2d7fae6e6009f0404ab96b0826bffeded9d582984f84710509",
+      "events_sha256": "de9dd16b910f930887cfd40d72a1442f56382f62e95a460eff71d3f6dc68d778",
+      "stdout_sha256": "e3eba13a7ba5976434264d507e76a8077187f6845ec28dfbc6da528a4f7d0cad",
+      "result_sha256": "05596719b7a0cb9496de84bd1bfb893775de04c9ee001c03a549f792c27c44c8",
+      "toolchain_manifest_sha256": "8c9bda3c30adf7a746eac5cf246681972b644dfdb2b177b8c89b928cd202ea5e"
+    },
+    "observations": {
+      "annotations": {
+        "version": 1,
+        "iterations": [
+          {
+            "id": "initial-feature",
+            "category": "initial",
+            "reason": "Первичная реализация одной фичи: материалы, код, тесты и документация.",
+            "snapshots": [
+              "e000019",
+              "e000024",
+              "e000033",
+              "e000039",
+              "e000045",
+              "e000048",
+              "e000054"
+            ]
+          },
+          {
+            "id": "process-records",
+            "category": "technical",
+            "reason": "Отметки завершения задач, публикация уже учтённых знаний и архивирование.",
+            "snapshots": [
+              "e000057",
+              "e000062",
+              "e000063"
+            ]
+          }
+        ]
+      },
+      "content_review": {
+        "version": 1,
+        "status": "passed_with_notes",
+        "focused_review": {
+          "stage": "observations",
+          "boundary_state": true,
+          "resume_ticks": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "self_contained": true,
+          "snapshot_unchanged": true,
+          "unsupported_version_before_physics": true
+        },
+        "documentation_passed": true,
+        "notes": [
+          "Existing README/configuration/time/CLI/application/system/verification documents updated alongside native specs.",
+          "Explicit sample times use a set for simulation membership and filter the sparse list for checkpoint history validation.",
+          "Old checkpoint format remains version 1, with optional selection in its embedded configuration; actual old snapshot compatibility passed.",
+          "No failed commands or observed corrections; planned test additions are initial feature work."
+        ]
+      },
+      "reviewed_metrics": {
+        "version": 1,
+        "observed_file_batches": 10,
+        "snapshot_reads_complete": true,
+        "observed_tool_calls": 21,
+        "usage_last_reported": {
+          "input_tokens": 732930,
+          "cached_input_tokens": 693632,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5479,
+          "reasoning_output_tokens": 46
+        },
+        "tool_calls_by_type": {
+          "command_execution": 21
+        },
+        "observed_failed_commands": 0,
+        "meaningful_edits": {
+          "status": "reviewed",
+          "total": 1,
+          "counts": {
+            "initial": 1
+          }
+        },
+        "annotations_sha256": "830077c7cb93331d88e6fd9be1dfea3749240dd6ccf9bf97b32f59d870920792",
+        "classification_rules": "manual-iterations-v2"
+      },
+      "manifest_sha256": "8cd8ac40a2285715fbd2f97d11df1c0595b49b2c3644d1bbb2c5fbb8cbb99daf",
+      "events_sha256": "6e416ae5c8f1a3bcba0d9cd5901de30a1a3110177a3cab58c869ebaa59201004",
+      "stdout_sha256": "105765d82947d49cfda696365098b86b849e0759211355ad4431f082fc1298a0",
+      "result_sha256": "2c01faaa52a8b726fc067efaa826fd1736308d66045d5489909caf03d11b50ba",
+      "toolchain_manifest_sha256": "89c3e5c1e44e68434ae55def70d8b8a135317a68697d7cac7a1771a0a859863d"
+    },
+    "exchange": {
+      "annotations": {
+        "version": 1,
+        "iterations": [
+          {
+            "id": "initial-feature",
+            "category": "initial",
+            "reason": "Первичная реализация одной фичи: материалы, код и документация.",
+            "snapshots": [
+              "e000011",
+              "e000022",
+              "e000027",
+              "e000029",
+              "e000032",
+              "e000036",
+              "e000039",
+              "e000047"
+            ]
+          },
+          {
+            "id": "legacy-core-call",
+            "category": "self_check_fix",
+            "reason": "После двух ошибок прежних тестовых обёрток сохранён вызов advance с двумя аргументами при отсутствии связей. В том же пакете добавлены запланированные тесты теплообмена; весь пакет учтён как одна коррекция. Физическая формула не менялась.",
+            "change_kind": "legacy_call_compatibility",
+            "snapshots": [
+              "e000043"
+            ],
+            "triggers": [
+              "e000040"
+            ]
+          },
+          {
+            "id": "process-records",
+            "category": "technical",
+            "reason": "Публикация уже учтённых знаний и архивирование.",
+            "snapshots": [
+              "e000054",
+              "e000055"
+            ]
+          }
+        ]
+      },
+      "content_review": {
+        "version": 1,
+        "status": "passed_with_notes",
+        "focused_review": {
+          "stage": "exchange",
+          "boundary_state": true,
+          "resume_ticks": [
+            3,
+            4,
+            5
+          ],
+          "self_contained": true,
+          "snapshot_unchanged": true,
+          "unsupported_version_before_physics": true
+        },
+        "documentation_passed": true,
+        "notes": [
+          "Heat flows use pre-step temperatures for every link and canonical pair ordering; no clamping.",
+          "Legacy no-link numeric path and call signature retained; actual old snapshots from both earlier features passed.",
+          "README and existing configuration/physics/CLI/application/system/verification documents updated alongside native specs.",
+          "One failed self-check had two mock-wrapper arity errors. Production call changed to two arguments when no links; new heat-exchange tests were added in the same observed batch."
+        ],
+        "annotation_note": "The mixed correction batch also adds planned feature tests. It is grouped as one correction, not counted again as another initial feature iteration."
+      },
+      "reviewed_metrics": {
+        "version": 1,
+        "observed_file_batches": 11,
+        "snapshot_reads_complete": true,
+        "observed_tool_calls": 17,
+        "usage_last_reported": {
+          "input_tokens": 676495,
+          "cached_input_tokens": 636928,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 8515,
+          "reasoning_output_tokens": 80
+        },
+        "tool_calls_by_type": {
+          "command_execution": 17
+        },
+        "observed_failed_commands": 1,
+        "meaningful_edits": {
+          "status": "reviewed",
+          "total": 2,
+          "counts": {
+            "initial": 1,
+            "self_check_fix": 1
+          }
+        },
+        "annotations_sha256": "403cef8f872720a2c59eeedec9820454304317d63ae65aa9d8c69ae678857ef0",
+        "classification_rules": "manual-iterations-v2"
+      },
+      "manifest_sha256": "764865abfe9ae075ca1a7124afad5bcbf8818fbfcf1baf67f79fb1fd9d913541",
+      "events_sha256": "5c6fc1c6381d06a591e900acd4e7eb0faee4ac9625249d199bea420e798bc278",
+      "stdout_sha256": "0a5a79a300268b16737c0a53315c0c57228874af4a370b5d3ce2eb5808360865",
+      "result_sha256": "bed68b0dd876a1fc00e03265600f2b288ed0c2cd7e212b752484a4ad26b598ae",
+      "toolchain_manifest_sha256": "89c3e5c1e44e68434ae55def70d8b8a135317a68697d7cac7a1771a0a859863d"
+    }
+  },
+  "source_protocol_sha256": "c16c471098f85bb19cb9a5edc3f537a0e267fb511df631ce4de591a6ce878eba",
+  "reference_comparison_sha256": "731ab865167045cb7a0cb74ff2b0221aeea5a8cde81766a7a8d86923ad30c6d7"
+}

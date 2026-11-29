@@ -5,7 +5,7 @@
       "nonterminals": 26,
       "productions": [
         {
-          "number": 1,
+          "number": 2,
           "lhs": "Document",
           "rhs": [
             "Blanks",
@@ -19,7 +19,7 @@
           ]
         },
         {
-          "number": 2,
+          "number": 3,
           "lhs": "DocumentPartsTail",
           "rhs": [
             "DocumentPart",
@@ -30,7 +30,7 @@
           ]
         },
         {
-          "number": 3,
+          "number": 4,
           "lhs": "DocumentPartsTail",
           "rhs": [],
           "select": [
@@ -38,7 +38,7 @@
           ]
         },
         {
-          "number": 4,
+          "number": 5,
           "lhs": "DocumentPart",
           "rhs": [
             "Heading",
@@ -50,7 +50,7 @@
           ]
         },
         {
-          "number": 5,
+          "number": 6,
           "lhs": "DocumentProperties",
           "rhs": [
             "DocumentProperty",
@@ -64,7 +64,7 @@
           ]
         },
         {
-          "number": 6,
+          "number": 7,
           "lhs": "DocumentProperties",
           "rhs": [],
           "select": [
@@ -74,7 +74,7 @@
           ]
         },
         {
-          "number": 7,
+          "number": 8,
           "lhs": "DocumentProperty",
           "rhs": [
             "Symbol",
@@ -91,7 +91,7 @@
           ]
         },
         {
-          "number": 8,
+          "number": 9,
           "lhs": "DocumentBody",
           "rhs": [
             "BLANK_LINE",
@@ -102,7 +102,7 @@
           ]
         },
         {
-          "number": 9,
+          "number": 10,
           "lhs": "DocumentBody",
           "rhs": [],
           "select": [
@@ -111,7 +111,7 @@
           ]
         },
         {
-          "number": 10,
+          "number": 11,
           "lhs": "BodyItems",
           "rhs": [
             "BODY_TEXT",
@@ -122,7 +122,7 @@
           ]
         },
         {
-          "number": 11,
+          "number": 12,
           "lhs": "BodyItems",
           "rhs": [
             "CODE_BLOCK",
@@ -133,7 +133,7 @@
           ]
         },
         {
-          "number": 12,
+          "number": 13,
           "lhs": "BodyItems",
           "rhs": [
             "BLANK_LINE",
@@ -144,7 +144,7 @@
           ]
         },
         {
-          "number": 13,
+          "number": 14,
           "lhs": "BodyItems",
           "rhs": [],
           "select": [
@@ -153,7 +153,7 @@
           ]
         },
         {
-          "number": 28,
+          "number": 29,
           "lhs": "Blanks",
           "rhs": [
             "BLANK_LINE",
@@ -164,7 +164,7 @@
           ]
         },
         {
-          "number": 29,
+          "number": 30,
           "lhs": "Blanks",
           "rhs": [],
           "select": [
@@ -172,7 +172,7 @@
           ]
         },
         {
-          "number": 30,
+          "number": 31,
           "lhs": "Heading",
           "rhs": [
             "HEADING_MARK",
@@ -185,7 +185,7 @@
           ]
         },
         {
-          "number": 31,
+          "number": 32,
           "lhs": "OptionalAnnotation",
           "rhs": [
             "ANNOTATION_OPEN",
@@ -197,7 +197,7 @@
           ]
         },
         {
-          "number": 32,
+          "number": 33,
           "lhs": "OptionalAnnotation",
           "rhs": [],
           "select": [
@@ -205,7 +205,7 @@
           ]
         },
         {
-          "number": 33,
+          "number": 34,
           "lhs": "AnnotationItems",
           "rhs": [
             "AnnotationItem",
@@ -219,7 +219,7 @@
           ]
         },
         {
-          "number": 34,
+          "number": 35,
           "lhs": "AnnotationItemsTail",
           "rhs": [
             ",",
@@ -231,7 +231,7 @@
           ]
         },
         {
-          "number": 35,
+          "number": 36,
           "lhs": "AnnotationItemsTail",
           "rhs": [],
           "select": [
@@ -239,7 +239,7 @@
           ]
         },
         {
-          "number": 36,
+          "number": 37,
           "lhs": "AnnotationItem",
           "rhs": [
             "Symbol",
@@ -253,7 +253,7 @@
           ]
         },
         {
-          "number": 37,
+          "number": 38,
           "lhs": "AnnotationAssignment",
           "rhs": [
             "=",
@@ -264,7 +264,7 @@
           ]
         },
         {
-          "number": 38,
+          "number": 39,
           "lhs": "AnnotationAssignment",
           "rhs": [],
           "select": [
@@ -273,7 +273,7 @@
           ]
         },
         {
-          "number": 39,
+          "number": 40,
           "lhs": "AnnotationValue",
           "rhs": [
             "STRING"
@@ -283,7 +283,7 @@
           ]
         },
         {
-          "number": 40,
+          "number": 41,
           "lhs": "AnnotationValue",
           "rhs": [
             "CountValue"
@@ -293,7 +293,7 @@
           ]
         },
         {
-          "number": 41,
+          "number": 42,
           "lhs": "AnnotationValue",
           "rhs": [
             "SymbolValue"
@@ -306,7 +306,7 @@
           ]
         },
         {
-          "number": 42,
+          "number": 43,
           "lhs": "CountValue",
           "rhs": [
             "UINT",
@@ -317,7 +317,7 @@
           ]
         },
         {
-          "number": 43,
+          "number": 44,
           "lhs": "CountTail",
           "rhs": [
             "..",
@@ -328,7 +328,7 @@
           ]
         },
         {
-          "number": 44,
+          "number": 45,
           "lhs": "CountTail",
           "rhs": [],
           "select": [
@@ -337,27 +337,27 @@
           ]
         },
         {
-          "number": 45,
-          "lhs": "CountMaximum",
-          "rhs": [
-            "UINT"
-          ],
-          "select": [
-            "UINT"
-          ]
-        },
-        {
           "number": 46,
           "lhs": "CountMaximum",
           "rhs": [
-            "*"
+            "UINT"
           ],
           "select": [
-            "*"
+            "UINT"
           ]
         },
         {
           "number": 47,
+          "lhs": "CountMaximum",
+          "rhs": [
+            "*"
+          ],
+          "select": [
+            "*"
+          ]
+        },
+        {
+          "number": 48,
           "lhs": "SymbolValue",
           "rhs": [
             "Symbol",
@@ -371,7 +371,7 @@
           ]
         },
         {
-          "number": 48,
+          "number": 49,
           "lhs": "ConditionTail",
           "rhs": [
             ":",
@@ -383,7 +383,7 @@
           ]
         },
         {
-          "number": 49,
+          "number": 50,
           "lhs": "ConditionTail",
           "rhs": [],
           "select": [
@@ -392,7 +392,7 @@
           ]
         },
         {
-          "number": 50,
+          "number": 51,
           "lhs": "ConditionAlternatives",
           "rhs": [
             "|",
@@ -404,7 +404,7 @@
           ]
         },
         {
-          "number": 51,
+          "number": 52,
           "lhs": "ConditionAlternatives",
           "rhs": [],
           "select": [
@@ -413,7 +413,7 @@
           ]
         },
         {
-          "number": 52,
+          "number": 53,
           "lhs": "Value",
           "rhs": [
             "Atom",
@@ -429,7 +429,7 @@
           ]
         },
         {
-          "number": 53,
+          "number": 54,
           "lhs": "ValueTail",
           "rhs": [
             ",",
@@ -441,7 +441,7 @@
           ]
         },
         {
-          "number": 54,
+          "number": 55,
           "lhs": "ValueTail",
           "rhs": [],
           "select": [
@@ -450,7 +450,7 @@
           ]
         },
         {
-          "number": 55,
+          "number": 56,
           "lhs": "Atom",
           "rhs": [
             "STRING"
@@ -460,7 +460,7 @@
           ]
         },
         {
-          "number": 56,
+          "number": 57,
           "lhs": "Atom",
           "rhs": [
             "Symbol"
@@ -473,7 +473,7 @@
           ]
         },
         {
-          "number": 57,
+          "number": 58,
           "lhs": "Atom",
           "rhs": [
             "Reference"
@@ -483,7 +483,7 @@
           ]
         },
         {
-          "number": 58,
+          "number": 59,
           "lhs": "Reference",
           "rhs": [
             "[",
@@ -500,29 +500,29 @@
           ]
         },
         {
-          "number": 72,
-          "lhs": "Symbol",
-          "rhs": [
-            "SYMBOL"
-          ],
-          "select": [
-            "SYMBOL"
-          ]
-        },
-        {
           "number": 73,
           "lhs": "Symbol",
           "rhs": [
-            "KW_REF"
+            "SYMBOL"
           ],
           "select": [
-            "KW_REF"
+            "SYMBOL"
           ]
         },
         {
           "number": 74,
           "lhs": "Symbol",
           "rhs": [
+            "KW_REF"
+          ],
+          "select": [
+            "KW_REF"
+          ]
+        },
+        {
+          "number": 75,
+          "lhs": "Symbol",
+          "rhs": [
             "KW_LIST"
           ],
           "select": [
@@ -530,7 +530,7 @@
           ]
         },
         {
-          "number": 75,
+          "number": 76,
           "lhs": "Symbol",
           "rhs": [
             "KW_ENUM"
@@ -789,140 +789,140 @@
       },
       "table": {
         "AnnotationAssignment": {
-          ",": 38,
-          "=": 37,
-          "}": 38
+          ",": 39,
+          "=": 38,
+          "}": 39
         },
         "AnnotationItem": {
-          "KW_ENUM": 36,
-          "KW_LIST": 36,
-          "KW_REF": 36,
-          "SYMBOL": 36
+          "KW_ENUM": 37,
+          "KW_LIST": 37,
+          "KW_REF": 37,
+          "SYMBOL": 37
         },
         "AnnotationItems": {
-          "KW_ENUM": 33,
-          "KW_LIST": 33,
-          "KW_REF": 33,
-          "SYMBOL": 33
+          "KW_ENUM": 34,
+          "KW_LIST": 34,
+          "KW_REF": 34,
+          "SYMBOL": 34
         },
         "AnnotationItemsTail": {
-          ",": 34,
-          "}": 35
+          ",": 35,
+          "}": 36
         },
         "AnnotationValue": {
-          "KW_ENUM": 41,
-          "KW_LIST": 41,
-          "KW_REF": 41,
-          "STRING": 39,
-          "SYMBOL": 41,
-          "UINT": 40
+          "KW_ENUM": 42,
+          "KW_LIST": 42,
+          "KW_REF": 42,
+          "STRING": 40,
+          "SYMBOL": 42,
+          "UINT": 41
         },
         "Atom": {
-          "KW_ENUM": 56,
-          "KW_LIST": 56,
-          "KW_REF": 56,
-          "STRING": 55,
-          "SYMBOL": 56,
-          "[": 57
-        },
-        "Blanks": {
-          "BLANK_LINE": 28,
-          "HEADING_MARK": 29
-        },
-        "BodyItems": {
-          "BLANK_LINE": 12,
-          "BODY_TEXT": 10,
-          "CODE_BLOCK": 11,
-          "EOF": 13,
-          "HEADING_MARK": 13
-        },
-        "ConditionAlternatives": {
-          ",": 51,
-          "|": 50,
-          "}": 51
-        },
-        "ConditionTail": {
-          ",": 49,
-          ":": 48,
-          "}": 49
-        },
-        "CountMaximum": {
-          "*": 46,
-          "UINT": 45
-        },
-        "CountTail": {
-          ",": 44,
-          "..": 43,
-          "}": 44
-        },
-        "CountValue": {
-          "UINT": 42
-        },
-        "Document": {
-          "BLANK_LINE": 1,
-          "HEADING_MARK": 1
-        },
-        "DocumentBody": {
-          "BLANK_LINE": 8,
-          "EOF": 9,
-          "HEADING_MARK": 9
-        },
-        "DocumentPart": {
-          "HEADING_MARK": 4
-        },
-        "DocumentPartsTail": {
-          "EOF": 3,
-          "HEADING_MARK": 2
-        },
-        "DocumentProperties": {
-          "BLANK_LINE": 6,
-          "EOF": 6,
-          "HEADING_MARK": 6,
-          "KW_ENUM": 5,
-          "KW_LIST": 5,
-          "KW_REF": 5,
-          "SYMBOL": 5
-        },
-        "DocumentProperty": {
-          "KW_ENUM": 7,
-          "KW_LIST": 7,
-          "KW_REF": 7,
-          "SYMBOL": 7
-        },
-        "Heading": {
-          "HEADING_MARK": 30
-        },
-        "OptionalAnnotation": {
-          "ANNOTATION_OPEN": 31,
-          "EOL": 32
-        },
-        "Reference": {
+          "KW_ENUM": 57,
+          "KW_LIST": 57,
+          "KW_REF": 57,
+          "STRING": 56,
+          "SYMBOL": 57,
           "[": 58
         },
+        "Blanks": {
+          "BLANK_LINE": 29,
+          "HEADING_MARK": 30
+        },
+        "BodyItems": {
+          "BLANK_LINE": 13,
+          "BODY_TEXT": 11,
+          "CODE_BLOCK": 12,
+          "EOF": 14,
+          "HEADING_MARK": 14
+        },
+        "ConditionAlternatives": {
+          ",": 52,
+          "|": 51,
+          "}": 52
+        },
+        "ConditionTail": {
+          ",": 50,
+          ":": 49,
+          "}": 50
+        },
+        "CountMaximum": {
+          "*": 47,
+          "UINT": 46
+        },
+        "CountTail": {
+          ",": 45,
+          "..": 44,
+          "}": 45
+        },
+        "CountValue": {
+          "UINT": 43
+        },
+        "Document": {
+          "BLANK_LINE": 2,
+          "HEADING_MARK": 2
+        },
+        "DocumentBody": {
+          "BLANK_LINE": 9,
+          "EOF": 10,
+          "HEADING_MARK": 10
+        },
+        "DocumentPart": {
+          "HEADING_MARK": 5
+        },
+        "DocumentPartsTail": {
+          "EOF": 4,
+          "HEADING_MARK": 3
+        },
+        "DocumentProperties": {
+          "BLANK_LINE": 7,
+          "EOF": 7,
+          "HEADING_MARK": 7,
+          "KW_ENUM": 6,
+          "KW_LIST": 6,
+          "KW_REF": 6,
+          "SYMBOL": 6
+        },
+        "DocumentProperty": {
+          "KW_ENUM": 8,
+          "KW_LIST": 8,
+          "KW_REF": 8,
+          "SYMBOL": 8
+        },
+        "Heading": {
+          "HEADING_MARK": 31
+        },
+        "OptionalAnnotation": {
+          "ANNOTATION_OPEN": 32,
+          "EOL": 33
+        },
+        "Reference": {
+          "[": 59
+        },
         "Symbol": {
-          "KW_ENUM": 75,
-          "KW_LIST": 74,
-          "KW_REF": 73,
-          "SYMBOL": 72
+          "KW_ENUM": 76,
+          "KW_LIST": 75,
+          "KW_REF": 74,
+          "SYMBOL": 73
         },
         "SymbolValue": {
-          "KW_ENUM": 47,
-          "KW_LIST": 47,
-          "KW_REF": 47,
-          "SYMBOL": 47
+          "KW_ENUM": 48,
+          "KW_LIST": 48,
+          "KW_REF": 48,
+          "SYMBOL": 48
         },
         "Value": {
-          "KW_ENUM": 52,
-          "KW_LIST": 52,
-          "KW_REF": 52,
-          "STRING": 52,
-          "SYMBOL": 52,
-          "[": 52
+          "KW_ENUM": 53,
+          "KW_LIST": 53,
+          "KW_REF": 53,
+          "STRING": 53,
+          "SYMBOL": 53,
+          "[": 53
         },
         "ValueTail": {
-          ",": 53,
-          "ANNOTATION_OPEN": 54,
-          "EOL": 54
+          ",": 54,
+          "ANNOTATION_OPEN": 55,
+          "EOL": 55
         }
       },
       "conflicts": [],
@@ -934,7 +934,7 @@
       "nonterminals": 33,
       "productions": [
         {
-          "number": 14,
+          "number": 15,
           "lhs": "Schema",
           "rhs": [
             "Blanks",
@@ -952,7 +952,7 @@
           ]
         },
         {
-          "number": 15,
+          "number": 16,
           "lhs": "FormatHeader",
           "rhs": [
             "{",
@@ -964,7 +964,7 @@
           ]
         },
         {
-          "number": 16,
+          "number": 17,
           "lhs": "EnumDeclarations",
           "rhs": [
             "EnumDeclaration",
@@ -979,7 +979,7 @@
           ]
         },
         {
-          "number": 17,
+          "number": 18,
           "lhs": "EnumDeclarations",
           "rhs": [],
           "select": [
@@ -987,7 +987,7 @@
           ]
         },
         {
-          "number": 18,
+          "number": 19,
           "lhs": "EnumDeclaration",
           "rhs": [
             "Symbol",
@@ -1006,7 +1006,7 @@
           ]
         },
         {
-          "number": 19,
+          "number": 20,
           "lhs": "EnumMembers",
           "rhs": [
             "Symbol",
@@ -1020,7 +1020,7 @@
           ]
         },
         {
-          "number": 20,
+          "number": 21,
           "lhs": "EnumMembersTail",
           "rhs": [
             ",",
@@ -1032,7 +1032,7 @@
           ]
         },
         {
-          "number": 21,
+          "number": 22,
           "lhs": "EnumMembersTail",
           "rhs": [],
           "select": [
@@ -1040,7 +1040,7 @@
           ]
         },
         {
-          "number": 22,
+          "number": 23,
           "lhs": "SchemaRecordsTail",
           "rhs": [
             "SchemaRecord",
@@ -1051,7 +1051,7 @@
           ]
         },
         {
-          "number": 23,
+          "number": 24,
           "lhs": "SchemaRecordsTail",
           "rhs": [],
           "select": [
@@ -1059,7 +1059,7 @@
           ]
         },
         {
-          "number": 24,
+          "number": 25,
           "lhs": "SchemaRecord",
           "rhs": [
             "Heading",
@@ -1071,7 +1071,7 @@
           ]
         },
         {
-          "number": 25,
+          "number": 26,
           "lhs": "SchemaProperties",
           "rhs": [
             "SchemaProperty",
@@ -1085,7 +1085,7 @@
           ]
         },
         {
-          "number": 26,
+          "number": 27,
           "lhs": "SchemaProperties",
           "rhs": [],
           "select": [
@@ -1095,7 +1095,7 @@
           ]
         },
         {
-          "number": 27,
+          "number": 28,
           "lhs": "SchemaProperty",
           "rhs": [
             "Symbol",
@@ -1112,7 +1112,7 @@
           ]
         },
         {
-          "number": 28,
+          "number": 29,
           "lhs": "Blanks",
           "rhs": [
             "BLANK_LINE",
@@ -1123,7 +1123,7 @@
           ]
         },
         {
-          "number": 29,
+          "number": 30,
           "lhs": "Blanks",
           "rhs": [],
           "select": [
@@ -1137,7 +1137,7 @@
           ]
         },
         {
-          "number": 30,
+          "number": 31,
           "lhs": "Heading",
           "rhs": [
             "HEADING_MARK",
@@ -1150,7 +1150,7 @@
           ]
         },
         {
-          "number": 31,
+          "number": 32,
           "lhs": "OptionalAnnotation",
           "rhs": [
             "ANNOTATION_OPEN",
@@ -1162,7 +1162,7 @@
           ]
         },
         {
-          "number": 32,
+          "number": 33,
           "lhs": "OptionalAnnotation",
           "rhs": [],
           "select": [
@@ -1170,7 +1170,7 @@
           ]
         },
         {
-          "number": 33,
+          "number": 34,
           "lhs": "AnnotationItems",
           "rhs": [
             "AnnotationItem",
@@ -1184,7 +1184,7 @@
           ]
         },
         {
-          "number": 34,
+          "number": 35,
           "lhs": "AnnotationItemsTail",
           "rhs": [
             ",",
@@ -1196,7 +1196,7 @@
           ]
         },
         {
-          "number": 35,
+          "number": 36,
           "lhs": "AnnotationItemsTail",
           "rhs": [],
           "select": [
@@ -1204,7 +1204,7 @@
           ]
         },
         {
-          "number": 36,
+          "number": 37,
           "lhs": "AnnotationItem",
           "rhs": [
             "Symbol",
@@ -1218,7 +1218,7 @@
           ]
         },
         {
-          "number": 37,
+          "number": 38,
           "lhs": "AnnotationAssignment",
           "rhs": [
             "=",
@@ -1229,7 +1229,7 @@
           ]
         },
         {
-          "number": 38,
+          "number": 39,
           "lhs": "AnnotationAssignment",
           "rhs": [],
           "select": [
@@ -1238,7 +1238,7 @@
           ]
         },
         {
-          "number": 39,
+          "number": 40,
           "lhs": "AnnotationValue",
           "rhs": [
             "STRING"
@@ -1248,7 +1248,7 @@
           ]
         },
         {
-          "number": 40,
+          "number": 41,
           "lhs": "AnnotationValue",
           "rhs": [
             "CountValue"
@@ -1258,7 +1258,7 @@
           ]
         },
         {
-          "number": 41,
+          "number": 42,
           "lhs": "AnnotationValue",
           "rhs": [
             "SymbolValue"
@@ -1271,7 +1271,7 @@
           ]
         },
         {
-          "number": 42,
+          "number": 43,
           "lhs": "CountValue",
           "rhs": [
             "UINT",
@@ -1282,7 +1282,7 @@
           ]
         },
         {
-          "number": 43,
+          "number": 44,
           "lhs": "CountTail",
           "rhs": [
             "..",
@@ -1293,7 +1293,7 @@
           ]
         },
         {
-          "number": 44,
+          "number": 45,
           "lhs": "CountTail",
           "rhs": [],
           "select": [
@@ -1302,27 +1302,27 @@
           ]
         },
         {
-          "number": 45,
-          "lhs": "CountMaximum",
-          "rhs": [
-            "UINT"
-          ],
-          "select": [
-            "UINT"
-          ]
-        },
-        {
           "number": 46,
           "lhs": "CountMaximum",
           "rhs": [
-            "*"
+            "UINT"
           ],
           "select": [
-            "*"
+            "UINT"
           ]
         },
         {
           "number": 47,
+          "lhs": "CountMaximum",
+          "rhs": [
+            "*"
+          ],
+          "select": [
+            "*"
+          ]
+        },
+        {
+          "number": 48,
           "lhs": "SymbolValue",
           "rhs": [
             "Symbol",
@@ -1336,7 +1336,7 @@
           ]
         },
         {
-          "number": 48,
+          "number": 49,
           "lhs": "ConditionTail",
           "rhs": [
             ":",
@@ -1348,7 +1348,7 @@
           ]
         },
         {
-          "number": 49,
+          "number": 50,
           "lhs": "ConditionTail",
           "rhs": [],
           "select": [
@@ -1357,7 +1357,7 @@
           ]
         },
         {
-          "number": 50,
+          "number": 51,
           "lhs": "ConditionAlternatives",
           "rhs": [
             "|",
@@ -1369,7 +1369,7 @@
           ]
         },
         {
-          "number": 51,
+          "number": 52,
           "lhs": "ConditionAlternatives",
           "rhs": [],
           "select": [
@@ -1378,7 +1378,7 @@
           ]
         },
         {
-          "number": 59,
+          "number": 60,
           "lhs": "TypeExpression",
           "rhs": [
             "KW_REF",
@@ -1389,7 +1389,7 @@
           ]
         },
         {
-          "number": 60,
+          "number": 61,
           "lhs": "TypeExpression",
           "rhs": [
             "KW_LIST",
@@ -1403,7 +1403,7 @@
           ]
         },
         {
-          "number": 61,
+          "number": 62,
           "lhs": "TypeExpression",
           "rhs": [
             "NamedType"
@@ -1414,7 +1414,7 @@
           ]
         },
         {
-          "number": 62,
+          "number": 63,
           "lhs": "RefArguments",
           "rhs": [
             "(",
@@ -1426,7 +1426,7 @@
           ]
         },
         {
-          "number": 63,
+          "number": 64,
           "lhs": "Targets",
           "rhs": [
             "QualifiedName",
@@ -1440,7 +1440,7 @@
           ]
         },
         {
-          "number": 64,
+          "number": 65,
           "lhs": "TargetsTail",
           "rhs": [
             ",",
@@ -1452,7 +1452,7 @@
           ]
         },
         {
-          "number": 65,
+          "number": 66,
           "lhs": "TargetsTail",
           "rhs": [],
           "select": [
@@ -1460,7 +1460,7 @@
           ]
         },
         {
-          "number": 66,
+          "number": 67,
           "lhs": "QualifiedName",
           "rhs": [
             "Symbol",
@@ -1474,7 +1474,7 @@
           ]
         },
         {
-          "number": 67,
+          "number": 68,
           "lhs": "NamedType",
           "rhs": [
             "NonConstructorSymbol",
@@ -1486,7 +1486,7 @@
           ]
         },
         {
-          "number": 68,
+          "number": 69,
           "lhs": "QualifiedTail",
           "rhs": [
             ".",
@@ -1497,7 +1497,7 @@
           ]
         },
         {
-          "number": 69,
+          "number": 70,
           "lhs": "QualifiedTail",
           "rhs": [],
           "select": [
@@ -1508,39 +1508,39 @@
           ]
         },
         {
-          "number": 70,
-          "lhs": "NonConstructorSymbol",
-          "rhs": [
-            "SYMBOL"
-          ],
-          "select": [
-            "SYMBOL"
-          ]
-        },
-        {
           "number": 71,
           "lhs": "NonConstructorSymbol",
           "rhs": [
-            "KW_ENUM"
+            "SYMBOL"
           ],
           "select": [
-            "KW_ENUM"
+            "SYMBOL"
           ]
         },
         {
           "number": 72,
-          "lhs": "Symbol",
+          "lhs": "NonConstructorSymbol",
           "rhs": [
-            "SYMBOL"
+            "KW_ENUM"
           ],
           "select": [
-            "SYMBOL"
+            "KW_ENUM"
           ]
         },
         {
           "number": 73,
           "lhs": "Symbol",
           "rhs": [
+            "SYMBOL"
+          ],
+          "select": [
+            "SYMBOL"
+          ]
+        },
+        {
+          "number": 74,
+          "lhs": "Symbol",
+          "rhs": [
             "KW_REF"
           ],
           "select": [
@@ -1548,7 +1548,7 @@
           ]
         },
         {
-          "number": 74,
+          "number": 75,
           "lhs": "Symbol",
           "rhs": [
             "KW_LIST"
@@ -1558,7 +1558,7 @@
           ]
         },
         {
-          "number": 75,
+          "number": 76,
           "lhs": "Symbol",
           "rhs": [
             "KW_ENUM"
@@ -1883,176 +1883,1062 @@
       },
       "table": {
         "AnnotationAssignment": {
-          ",": 38,
-          "=": 37,
-          "}": 38
+          ",": 39,
+          "=": 38,
+          "}": 39
         },
         "AnnotationItem": {
-          "KW_ENUM": 36,
-          "KW_LIST": 36,
-          "KW_REF": 36,
-          "SYMBOL": 36
+          "KW_ENUM": 37,
+          "KW_LIST": 37,
+          "KW_REF": 37,
+          "SYMBOL": 37
         },
         "AnnotationItems": {
-          "KW_ENUM": 33,
-          "KW_LIST": 33,
-          "KW_REF": 33,
-          "SYMBOL": 33
+          "KW_ENUM": 34,
+          "KW_LIST": 34,
+          "KW_REF": 34,
+          "SYMBOL": 34
         },
         "AnnotationItemsTail": {
-          ",": 34,
-          "}": 35
+          ",": 35,
+          "}": 36
         },
         "AnnotationValue": {
-          "KW_ENUM": 41,
-          "KW_LIST": 41,
-          "KW_REF": 41,
-          "STRING": 39,
-          "SYMBOL": 41,
-          "UINT": 40
+          "KW_ENUM": 42,
+          "KW_LIST": 42,
+          "KW_REF": 42,
+          "STRING": 40,
+          "SYMBOL": 42,
+          "UINT": 41
         },
         "Blanks": {
-          "BLANK_LINE": 28,
-          "EOF": 29,
-          "HEADING_MARK": 29,
-          "KW_ENUM": 29,
-          "KW_LIST": 29,
-          "KW_REF": 29,
-          "SYMBOL": 29,
-          "{": 29
+          "BLANK_LINE": 29,
+          "EOF": 30,
+          "HEADING_MARK": 30,
+          "KW_ENUM": 30,
+          "KW_LIST": 30,
+          "KW_REF": 30,
+          "SYMBOL": 30,
+          "{": 30
         },
         "ConditionAlternatives": {
-          ",": 51,
-          "|": 50,
-          "}": 51
+          ",": 52,
+          "|": 51,
+          "}": 52
         },
         "ConditionTail": {
-          ",": 49,
-          ":": 48,
-          "}": 49
+          ",": 50,
+          ":": 49,
+          "}": 50
         },
         "CountMaximum": {
-          "*": 46,
-          "UINT": 45
+          "*": 47,
+          "UINT": 46
         },
         "CountTail": {
-          ",": 44,
-          "..": 43,
-          "}": 44
+          ",": 45,
+          "..": 44,
+          "}": 45
         },
         "CountValue": {
-          "UINT": 42
+          "UINT": 43
         },
         "EnumDeclaration": {
-          "KW_ENUM": 18,
-          "KW_LIST": 18,
-          "KW_REF": 18,
-          "SYMBOL": 18
-        },
-        "EnumDeclarations": {
-          "HEADING_MARK": 17,
-          "KW_ENUM": 16,
-          "KW_LIST": 16,
-          "KW_REF": 16,
-          "SYMBOL": 16
-        },
-        "EnumMembers": {
           "KW_ENUM": 19,
           "KW_LIST": 19,
           "KW_REF": 19,
           "SYMBOL": 19
         },
+        "EnumDeclarations": {
+          "HEADING_MARK": 18,
+          "KW_ENUM": 17,
+          "KW_LIST": 17,
+          "KW_REF": 17,
+          "SYMBOL": 17
+        },
+        "EnumMembers": {
+          "KW_ENUM": 20,
+          "KW_LIST": 20,
+          "KW_REF": 20,
+          "SYMBOL": 20
+        },
         "EnumMembersTail": {
-          ")": 21,
-          ",": 20
+          ")": 22,
+          ",": 21
         },
         "FormatHeader": {
-          "{": 15
+          "{": 16
         },
         "Heading": {
-          "HEADING_MARK": 30
+          "HEADING_MARK": 31
         },
         "NamedType": {
-          "KW_ENUM": 67,
-          "SYMBOL": 67
+          "KW_ENUM": 68,
+          "SYMBOL": 68
         },
         "NonConstructorSymbol": {
-          "KW_ENUM": 71,
-          "SYMBOL": 70
+          "KW_ENUM": 72,
+          "SYMBOL": 71
         },
         "OptionalAnnotation": {
-          "ANNOTATION_OPEN": 31,
-          "EOL": 32
+          "ANNOTATION_OPEN": 32,
+          "EOL": 33
         },
         "QualifiedName": {
-          "KW_ENUM": 66,
-          "KW_LIST": 66,
-          "KW_REF": 66,
-          "SYMBOL": 66
+          "KW_ENUM": 67,
+          "KW_LIST": 67,
+          "KW_REF": 67,
+          "SYMBOL": 67
         },
         "QualifiedTail": {
-          ")": 69,
-          ",": 69,
-          ".": 68,
-          "ANNOTATION_OPEN": 69,
-          "EOL": 69
+          ")": 70,
+          ",": 70,
+          ".": 69,
+          "ANNOTATION_OPEN": 70,
+          "EOL": 70
         },
         "RefArguments": {
-          "(": 62
+          "(": 63
         },
         "Schema": {
-          "BLANK_LINE": 14,
-          "{": 14
+          "BLANK_LINE": 15,
+          "{": 15
         },
         "SchemaProperties": {
-          "BLANK_LINE": 26,
-          "EOF": 26,
-          "HEADING_MARK": 26,
-          "KW_ENUM": 25,
-          "KW_LIST": 25,
-          "KW_REF": 25,
-          "SYMBOL": 25
+          "BLANK_LINE": 27,
+          "EOF": 27,
+          "HEADING_MARK": 27,
+          "KW_ENUM": 26,
+          "KW_LIST": 26,
+          "KW_REF": 26,
+          "SYMBOL": 26
         },
         "SchemaProperty": {
-          "KW_ENUM": 27,
-          "KW_LIST": 27,
-          "KW_REF": 27,
-          "SYMBOL": 27
+          "KW_ENUM": 28,
+          "KW_LIST": 28,
+          "KW_REF": 28,
+          "SYMBOL": 28
         },
         "SchemaRecord": {
-          "HEADING_MARK": 24
+          "HEADING_MARK": 25
         },
         "SchemaRecordsTail": {
-          "EOF": 23,
-          "HEADING_MARK": 22
+          "EOF": 24,
+          "HEADING_MARK": 23
         },
         "Symbol": {
-          "KW_ENUM": 75,
-          "KW_LIST": 74,
-          "KW_REF": 73,
-          "SYMBOL": 72
+          "KW_ENUM": 76,
+          "KW_LIST": 75,
+          "KW_REF": 74,
+          "SYMBOL": 73
         },
         "SymbolValue": {
-          "KW_ENUM": 47,
-          "KW_LIST": 47,
-          "KW_REF": 47,
-          "SYMBOL": 47
+          "KW_ENUM": 48,
+          "KW_LIST": 48,
+          "KW_REF": 48,
+          "SYMBOL": 48
         },
         "Targets": {
-          "KW_ENUM": 63,
-          "KW_LIST": 63,
-          "KW_REF": 63,
-          "SYMBOL": 63
+          "KW_ENUM": 64,
+          "KW_LIST": 64,
+          "KW_REF": 64,
+          "SYMBOL": 64
         },
         "TargetsTail": {
-          ")": 65,
-          ",": 64
+          ")": 66,
+          ",": 65
         },
         "TypeExpression": {
-          "KW_ENUM": 61,
-          "KW_LIST": 60,
-          "KW_REF": 59,
-          "SYMBOL": 61
+          "KW_ENUM": 62,
+          "KW_LIST": 61,
+          "KW_REF": 60,
+          "SYMBOL": 62
+        }
+      },
+      "conflicts": [],
+      "left_recursive": [],
+      "nonproductive": []
+    },
+    "Extension": {
+      "ll1": true,
+      "nonterminals": 25,
+      "productions": [
+        {
+          "number": 1,
+          "lhs": "Extension",
+          "rhs": [
+            "Blanks",
+            "SchemaProperty",
+            "SchemaProperties",
+            "Blanks",
+            "EOF"
+          ],
+          "select": [
+            "BLANK_LINE",
+            "KW_ENUM",
+            "KW_LIST",
+            "KW_REF",
+            "SYMBOL"
+          ]
+        },
+        {
+          "number": 26,
+          "lhs": "SchemaProperties",
+          "rhs": [
+            "SchemaProperty",
+            "SchemaProperties"
+          ],
+          "select": [
+            "KW_ENUM",
+            "KW_LIST",
+            "KW_REF",
+            "SYMBOL"
+          ]
+        },
+        {
+          "number": 27,
+          "lhs": "SchemaProperties",
+          "rhs": [],
+          "select": [
+            "BLANK_LINE",
+            "EOF"
+          ]
+        },
+        {
+          "number": 28,
+          "lhs": "SchemaProperty",
+          "rhs": [
+            "Symbol",
+            ":",
+            "TypeExpression",
+            "OptionalAnnotation",
+            "EOL"
+          ],
+          "select": [
+            "KW_ENUM",
+            "KW_LIST",
+            "KW_REF",
+            "SYMBOL"
+          ]
+        },
+        {
+          "number": 29,
+          "lhs": "Blanks",
+          "rhs": [
+            "BLANK_LINE",
+            "Blanks"
+          ],
+          "select": [
+            "BLANK_LINE"
+          ]
+        },
+        {
+          "number": 30,
+          "lhs": "Blanks",
+          "rhs": [],
+          "select": [
+            "EOF",
+            "KW_ENUM",
+            "KW_LIST",
+            "KW_REF",
+            "SYMBOL"
+          ]
+        },
+        {
+          "number": 32,
+          "lhs": "OptionalAnnotation",
+          "rhs": [
+            "ANNOTATION_OPEN",
+            "AnnotationItems",
+            "}"
+          ],
+          "select": [
+            "ANNOTATION_OPEN"
+          ]
+        },
+        {
+          "number": 33,
+          "lhs": "OptionalAnnotation",
+          "rhs": [],
+          "select": [
+            "EOL"
+          ]
+        },
+        {
+          "number": 34,
+          "lhs": "AnnotationItems",
+          "rhs": [
+            "AnnotationItem",
+            "AnnotationItemsTail"
+          ],
+          "select": [
+            "KW_ENUM",
+            "KW_LIST",
+            "KW_REF",
+            "SYMBOL"
+          ]
+        },
+        {
+          "number": 35,
+          "lhs": "AnnotationItemsTail",
+          "rhs": [
+            ",",
+            "AnnotationItem",
+            "AnnotationItemsTail"
+          ],
+          "select": [
+            ","
+          ]
+        },
+        {
+          "number": 36,
+          "lhs": "AnnotationItemsTail",
+          "rhs": [],
+          "select": [
+            "}"
+          ]
+        },
+        {
+          "number": 37,
+          "lhs": "AnnotationItem",
+          "rhs": [
+            "Symbol",
+            "AnnotationAssignment"
+          ],
+          "select": [
+            "KW_ENUM",
+            "KW_LIST",
+            "KW_REF",
+            "SYMBOL"
+          ]
+        },
+        {
+          "number": 38,
+          "lhs": "AnnotationAssignment",
+          "rhs": [
+            "=",
+            "AnnotationValue"
+          ],
+          "select": [
+            "="
+          ]
+        },
+        {
+          "number": 39,
+          "lhs": "AnnotationAssignment",
+          "rhs": [],
+          "select": [
+            ",",
+            "}"
+          ]
+        },
+        {
+          "number": 40,
+          "lhs": "AnnotationValue",
+          "rhs": [
+            "STRING"
+          ],
+          "select": [
+            "STRING"
+          ]
+        },
+        {
+          "number": 41,
+          "lhs": "AnnotationValue",
+          "rhs": [
+            "CountValue"
+          ],
+          "select": [
+            "UINT"
+          ]
+        },
+        {
+          "number": 42,
+          "lhs": "AnnotationValue",
+          "rhs": [
+            "SymbolValue"
+          ],
+          "select": [
+            "KW_ENUM",
+            "KW_LIST",
+            "KW_REF",
+            "SYMBOL"
+          ]
+        },
+        {
+          "number": 43,
+          "lhs": "CountValue",
+          "rhs": [
+            "UINT",
+            "CountTail"
+          ],
+          "select": [
+            "UINT"
+          ]
+        },
+        {
+          "number": 44,
+          "lhs": "CountTail",
+          "rhs": [
+            "..",
+            "CountMaximum"
+          ],
+          "select": [
+            ".."
+          ]
+        },
+        {
+          "number": 45,
+          "lhs": "CountTail",
+          "rhs": [],
+          "select": [
+            ",",
+            "}"
+          ]
+        },
+        {
+          "number": 46,
+          "lhs": "CountMaximum",
+          "rhs": [
+            "UINT"
+          ],
+          "select": [
+            "UINT"
+          ]
+        },
+        {
+          "number": 47,
+          "lhs": "CountMaximum",
+          "rhs": [
+            "*"
+          ],
+          "select": [
+            "*"
+          ]
+        },
+        {
+          "number": 48,
+          "lhs": "SymbolValue",
+          "rhs": [
+            "Symbol",
+            "ConditionTail"
+          ],
+          "select": [
+            "KW_ENUM",
+            "KW_LIST",
+            "KW_REF",
+            "SYMBOL"
+          ]
+        },
+        {
+          "number": 49,
+          "lhs": "ConditionTail",
+          "rhs": [
+            ":",
+            "Symbol",
+            "ConditionAlternatives"
+          ],
+          "select": [
+            ":"
+          ]
+        },
+        {
+          "number": 50,
+          "lhs": "ConditionTail",
+          "rhs": [],
+          "select": [
+            ",",
+            "}"
+          ]
+        },
+        {
+          "number": 51,
+          "lhs": "ConditionAlternatives",
+          "rhs": [
+            "|",
+            "Symbol",
+            "ConditionAlternatives"
+          ],
+          "select": [
+            "|"
+          ]
+        },
+        {
+          "number": 52,
+          "lhs": "ConditionAlternatives",
+          "rhs": [],
+          "select": [
+            ",",
+            "}"
+          ]
+        },
+        {
+          "number": 60,
+          "lhs": "TypeExpression",
+          "rhs": [
+            "KW_REF",
+            "RefArguments"
+          ],
+          "select": [
+            "KW_REF"
+          ]
+        },
+        {
+          "number": 61,
+          "lhs": "TypeExpression",
+          "rhs": [
+            "KW_LIST",
+            "(",
+            "KW_REF",
+            "RefArguments",
+            ")"
+          ],
+          "select": [
+            "KW_LIST"
+          ]
+        },
+        {
+          "number": 62,
+          "lhs": "TypeExpression",
+          "rhs": [
+            "NamedType"
+          ],
+          "select": [
+            "KW_ENUM",
+            "SYMBOL"
+          ]
+        },
+        {
+          "number": 63,
+          "lhs": "RefArguments",
+          "rhs": [
+            "(",
+            "Targets",
+            ")"
+          ],
+          "select": [
+            "("
+          ]
+        },
+        {
+          "number": 64,
+          "lhs": "Targets",
+          "rhs": [
+            "QualifiedName",
+            "TargetsTail"
+          ],
+          "select": [
+            "KW_ENUM",
+            "KW_LIST",
+            "KW_REF",
+            "SYMBOL"
+          ]
+        },
+        {
+          "number": 65,
+          "lhs": "TargetsTail",
+          "rhs": [
+            ",",
+            "QualifiedName",
+            "TargetsTail"
+          ],
+          "select": [
+            ","
+          ]
+        },
+        {
+          "number": 66,
+          "lhs": "TargetsTail",
+          "rhs": [],
+          "select": [
+            ")"
+          ]
+        },
+        {
+          "number": 67,
+          "lhs": "QualifiedName",
+          "rhs": [
+            "Symbol",
+            "QualifiedTail"
+          ],
+          "select": [
+            "KW_ENUM",
+            "KW_LIST",
+            "KW_REF",
+            "SYMBOL"
+          ]
+        },
+        {
+          "number": 68,
+          "lhs": "NamedType",
+          "rhs": [
+            "NonConstructorSymbol",
+            "QualifiedTail"
+          ],
+          "select": [
+            "KW_ENUM",
+            "SYMBOL"
+          ]
+        },
+        {
+          "number": 69,
+          "lhs": "QualifiedTail",
+          "rhs": [
+            ".",
+            "Symbol"
+          ],
+          "select": [
+            "."
+          ]
+        },
+        {
+          "number": 70,
+          "lhs": "QualifiedTail",
+          "rhs": [],
+          "select": [
+            ")",
+            ",",
+            "ANNOTATION_OPEN",
+            "EOL"
+          ]
+        },
+        {
+          "number": 71,
+          "lhs": "NonConstructorSymbol",
+          "rhs": [
+            "SYMBOL"
+          ],
+          "select": [
+            "SYMBOL"
+          ]
+        },
+        {
+          "number": 72,
+          "lhs": "NonConstructorSymbol",
+          "rhs": [
+            "KW_ENUM"
+          ],
+          "select": [
+            "KW_ENUM"
+          ]
+        },
+        {
+          "number": 73,
+          "lhs": "Symbol",
+          "rhs": [
+            "SYMBOL"
+          ],
+          "select": [
+            "SYMBOL"
+          ]
+        },
+        {
+          "number": 74,
+          "lhs": "Symbol",
+          "rhs": [
+            "KW_REF"
+          ],
+          "select": [
+            "KW_REF"
+          ]
+        },
+        {
+          "number": 75,
+          "lhs": "Symbol",
+          "rhs": [
+            "KW_LIST"
+          ],
+          "select": [
+            "KW_LIST"
+          ]
+        },
+        {
+          "number": 76,
+          "lhs": "Symbol",
+          "rhs": [
+            "KW_ENUM"
+          ],
+          "select": [
+            "KW_ENUM"
+          ]
+        }
+      ],
+      "first": {
+        "AnnotationAssignment": [
+          "=",
+          "ε"
+        ],
+        "AnnotationItem": [
+          "KW_ENUM",
+          "KW_LIST",
+          "KW_REF",
+          "SYMBOL"
+        ],
+        "AnnotationItems": [
+          "KW_ENUM",
+          "KW_LIST",
+          "KW_REF",
+          "SYMBOL"
+        ],
+        "AnnotationItemsTail": [
+          ",",
+          "ε"
+        ],
+        "AnnotationValue": [
+          "KW_ENUM",
+          "KW_LIST",
+          "KW_REF",
+          "STRING",
+          "SYMBOL",
+          "UINT"
+        ],
+        "Blanks": [
+          "BLANK_LINE",
+          "ε"
+        ],
+        "ConditionAlternatives": [
+          "|",
+          "ε"
+        ],
+        "ConditionTail": [
+          ":",
+          "ε"
+        ],
+        "CountMaximum": [
+          "*",
+          "UINT"
+        ],
+        "CountTail": [
+          "..",
+          "ε"
+        ],
+        "CountValue": [
+          "UINT"
+        ],
+        "Extension": [
+          "BLANK_LINE",
+          "KW_ENUM",
+          "KW_LIST",
+          "KW_REF",
+          "SYMBOL"
+        ],
+        "NamedType": [
+          "KW_ENUM",
+          "SYMBOL"
+        ],
+        "NonConstructorSymbol": [
+          "KW_ENUM",
+          "SYMBOL"
+        ],
+        "OptionalAnnotation": [
+          "ANNOTATION_OPEN",
+          "ε"
+        ],
+        "QualifiedName": [
+          "KW_ENUM",
+          "KW_LIST",
+          "KW_REF",
+          "SYMBOL"
+        ],
+        "QualifiedTail": [
+          ".",
+          "ε"
+        ],
+        "RefArguments": [
+          "("
+        ],
+        "SchemaProperties": [
+          "KW_ENUM",
+          "KW_LIST",
+          "KW_REF",
+          "SYMBOL",
+          "ε"
+        ],
+        "SchemaProperty": [
+          "KW_ENUM",
+          "KW_LIST",
+          "KW_REF",
+          "SYMBOL"
+        ],
+        "Symbol": [
+          "KW_ENUM",
+          "KW_LIST",
+          "KW_REF",
+          "SYMBOL"
+        ],
+        "SymbolValue": [
+          "KW_ENUM",
+          "KW_LIST",
+          "KW_REF",
+          "SYMBOL"
+        ],
+        "Targets": [
+          "KW_ENUM",
+          "KW_LIST",
+          "KW_REF",
+          "SYMBOL"
+        ],
+        "TargetsTail": [
+          ",",
+          "ε"
+        ],
+        "TypeExpression": [
+          "KW_ENUM",
+          "KW_LIST",
+          "KW_REF",
+          "SYMBOL"
+        ]
+      },
+      "follow": {
+        "AnnotationAssignment": [
+          ",",
+          "}"
+        ],
+        "AnnotationItem": [
+          ",",
+          "}"
+        ],
+        "AnnotationItems": [
+          "}"
+        ],
+        "AnnotationItemsTail": [
+          "}"
+        ],
+        "AnnotationValue": [
+          ",",
+          "}"
+        ],
+        "Blanks": [
+          "EOF",
+          "KW_ENUM",
+          "KW_LIST",
+          "KW_REF",
+          "SYMBOL"
+        ],
+        "ConditionAlternatives": [
+          ",",
+          "}"
+        ],
+        "ConditionTail": [
+          ",",
+          "}"
+        ],
+        "CountMaximum": [
+          ",",
+          "}"
+        ],
+        "CountTail": [
+          ",",
+          "}"
+        ],
+        "CountValue": [
+          ",",
+          "}"
+        ],
+        "Extension": [
+          "$"
+        ],
+        "NamedType": [
+          "ANNOTATION_OPEN",
+          "EOL"
+        ],
+        "NonConstructorSymbol": [
+          ".",
+          "ANNOTATION_OPEN",
+          "EOL"
+        ],
+        "OptionalAnnotation": [
+          "EOL"
+        ],
+        "QualifiedName": [
+          ")",
+          ","
+        ],
+        "QualifiedTail": [
+          ")",
+          ",",
+          "ANNOTATION_OPEN",
+          "EOL"
+        ],
+        "RefArguments": [
+          ")",
+          "ANNOTATION_OPEN",
+          "EOL"
+        ],
+        "SchemaProperties": [
+          "BLANK_LINE",
+          "EOF"
+        ],
+        "SchemaProperty": [
+          "BLANK_LINE",
+          "EOF",
+          "KW_ENUM",
+          "KW_LIST",
+          "KW_REF",
+          "SYMBOL"
+        ],
+        "Symbol": [
+          ")",
+          ",",
+          ".",
+          ":",
+          "=",
+          "ANNOTATION_OPEN",
+          "EOL",
+          "|",
+          "}"
+        ],
+        "SymbolValue": [
+          ",",
+          "}"
+        ],
+        "Targets": [
+          ")"
+        ],
+        "TargetsTail": [
+          ")"
+        ],
+        "TypeExpression": [
+          "ANNOTATION_OPEN",
+          "EOL"
+        ]
+      },
+      "table": {
+        "AnnotationAssignment": {
+          ",": 39,
+          "=": 38,
+          "}": 39
+        },
+        "AnnotationItem": {
+          "KW_ENUM": 37,
+          "KW_LIST": 37,
+          "KW_REF": 37,
+          "SYMBOL": 37
+        },
+        "AnnotationItems": {
+          "KW_ENUM": 34,
+          "KW_LIST": 34,
+          "KW_REF": 34,
+          "SYMBOL": 34
+        },
+        "AnnotationItemsTail": {
+          ",": 35,
+          "}": 36
+        },
+        "AnnotationValue": {
+          "KW_ENUM": 42,
+          "KW_LIST": 42,
+          "KW_REF": 42,
+          "STRING": 40,
+          "SYMBOL": 42,
+          "UINT": 41
+        },
+        "Blanks": {
+          "BLANK_LINE": 29,
+          "EOF": 30,
+          "KW_ENUM": 30,
+          "KW_LIST": 30,
+          "KW_REF": 30,
+          "SYMBOL": 30
+        },
+        "ConditionAlternatives": {
+          ",": 52,
+          "|": 51,
+          "}": 52
+        },
+        "ConditionTail": {
+          ",": 50,
+          ":": 49,
+          "}": 50
+        },
+        "CountMaximum": {
+          "*": 47,
+          "UINT": 46
+        },
+        "CountTail": {
+          ",": 45,
+          "..": 44,
+          "}": 45
+        },
+        "CountValue": {
+          "UINT": 43
+        },
+        "Extension": {
+          "BLANK_LINE": 1,
+          "KW_ENUM": 1,
+          "KW_LIST": 1,
+          "KW_REF": 1,
+          "SYMBOL": 1
+        },
+        "NamedType": {
+          "KW_ENUM": 68,
+          "SYMBOL": 68
+        },
+        "NonConstructorSymbol": {
+          "KW_ENUM": 72,
+          "SYMBOL": 71
+        },
+        "OptionalAnnotation": {
+          "ANNOTATION_OPEN": 32,
+          "EOL": 33
+        },
+        "QualifiedName": {
+          "KW_ENUM": 67,
+          "KW_LIST": 67,
+          "KW_REF": 67,
+          "SYMBOL": 67
+        },
+        "QualifiedTail": {
+          ")": 70,
+          ",": 70,
+          ".": 69,
+          "ANNOTATION_OPEN": 70,
+          "EOL": 70
+        },
+        "RefArguments": {
+          "(": 63
+        },
+        "SchemaProperties": {
+          "BLANK_LINE": 27,
+          "EOF": 27,
+          "KW_ENUM": 26,
+          "KW_LIST": 26,
+          "KW_REF": 26,
+          "SYMBOL": 26
+        },
+        "SchemaProperty": {
+          "KW_ENUM": 28,
+          "KW_LIST": 28,
+          "KW_REF": 28,
+          "SYMBOL": 28
+        },
+        "Symbol": {
+          "KW_ENUM": 76,
+          "KW_LIST": 75,
+          "KW_REF": 74,
+          "SYMBOL": 73
+        },
+        "SymbolValue": {
+          "KW_ENUM": 48,
+          "KW_LIST": 48,
+          "KW_REF": 48,
+          "SYMBOL": 48
+        },
+        "Targets": {
+          "KW_ENUM": 64,
+          "KW_LIST": 64,
+          "KW_REF": 64,
+          "SYMBOL": 64
+        },
+        "TargetsTail": {
+          ")": 66,
+          ",": 65
+        },
+        "TypeExpression": {
+          "KW_ENUM": 62,
+          "KW_LIST": 61,
+          "KW_REF": 60,
+          "SYMBOL": 62
         }
       },
       "conflicts": [],

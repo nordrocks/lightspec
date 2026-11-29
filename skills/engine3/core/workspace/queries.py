@@ -50,11 +50,13 @@ class WorkspaceQueries:
         parts: AbstractSet[str] | None = None,
         limit: int = 20,
         offset: int = 0,
+        metadata_only: bool = False,
     ) -> SearchPage:
         """Искать: точный заголовок → все слова заголовка → собственное тело.
 
         Поиск регистронезависимый. Пустой query перечисляет объекты;
-        parts фильтрует метки схемы. Независимые дети не добавляют текст
+        metadata_only ищет по заголовку, ID, пути, формату и метке части,
+        не включая собственное тело. parts фильтрует метки схемы. Независимые дети не добавляют текст
         к родителю. next_offset продолжает тот же запрос с теми же фильтрами.
         """
         self._positive(limit, "limit")
@@ -74,7 +76,7 @@ class WorkspaceQueries:
                 continue
 
             title = node.title.casefold()
-            body = own_body(node.part)
+            body = "" if metadata_only else own_body(node.part)
             folded_body = body.casefold()
 
             if not needle:
@@ -83,7 +85,9 @@ class WorkspaceQueries:
                 rank, snippet = 0, node.title
             elif words and words <= set(re.findall(r"\w+", title)):
                 rank, snippet = 1, node.title
-            elif needle in folded_body or (words and words <= set(re.findall(r"\w+", folded_body))):
+            elif metadata_only and self._metadata_matches(node, needle, words):
+                rank, snippet = 2, node.title
+            elif not metadata_only and (needle in folded_body or (words and words <= set(re.findall(r"\w+", folded_body)))):
                 # Позиции после casefold могут отличаться от исходных (например ß).
                 # Фрагмент предназначен для чтения, не для вычисления Span.
                 position = folded_body.find(needle)
@@ -99,6 +103,12 @@ class WorkspaceQueries:
         end = offset + limit
 
         return SearchPage(tuple(hit[4] for hit in hits[offset:end]), end if end < len(hits) else None)
+
+    @staticmethod
+    def _metadata_matches(node: ObjectNode, needle: str, words: set[str]) -> bool:
+        metadata = " ".join((node.title, node.identifier, node.document.path,
+                             node.format, node.schema.label)).casefold()
+        return needle in metadata or bool(words and words <= set(re.findall(r"\w+", metadata)))
 
     def relations(
         self,

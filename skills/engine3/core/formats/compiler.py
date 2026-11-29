@@ -13,12 +13,13 @@ from ..models.formats import (
     ValueType, When,
 )
 from ..models.syntax import (
-    AnnotationItemSyntax, ConditionSyntax, CountSyntax, FormatSyntax, ListTypeSyntax,
+    AnnotationItemSyntax, ConditionSyntax, CountSyntax, ExtensionSyntax, FormatSyntax, ListTypeSyntax,
     NamedTypeSyntax, PartSyntax, PropertyDeclarationSyntax, RefTypeSyntax, SymbolSyntax,
     TypeExpressionSyntax,
 )
 from .annotations import Annotations
 from .controls import MATERIALS, with_implicit_source
+from .extensions import extend_formats
 
 
 _BUILTINS = {"text", "enum", "ref", "list"}
@@ -35,14 +36,18 @@ class SchemaCompiler:
     Для каждого вызова создаётся отдельное состояние _Compilation.
     """
 
-    def compile(self, definitions: Iterable[FormatSyntax]) -> CompileResult:
+    def compile(self, definitions: Iterable[FormatSyntax], *,
+                extensions: Iterable[tuple[str, ExtensionSyntax]] = ()) -> CompileResult:
         """Скомпилировать весь набор либо вернуть catalog=None с диагностикой.
 
         Например, compile([plan_ast, spec_ast]) разрешит ref(spec) в plan
         независимо от порядка этих AST. Частично проверенные схемы наружу
         не возвращаются, даже если ошибка обнаружена только в одном формате.
         """
-        return _Compilation(list(definitions)).run()
+        merged = extend_formats(definitions, extensions)
+        if merged.tree is None:
+            return CompileResult(None, merged.diagnostics)
+        return _Compilation(merged.tree).run()
 
 
 class _Compilation:
@@ -250,7 +255,7 @@ class _Compilation:
             self.error("definition_body", "A declaration part cannot contain Markdown body", declaration.span)
 
         items = self.annotations.read(declaration.annotation,
-            {"label", "identifiable", "count", "body", "when"}, {"label", "count", "body"}, declaration.span)
+            {"label", "identifiable", "extendable", "count", "body", "when"}, {"label", "count", "body"}, declaration.span)
         label = self.symbol_parameter(items.get("label"), declaration.span)
         body = self.symbol_parameter(items.get("body"), declaration.span)
 
@@ -264,6 +269,9 @@ class _Compilation:
 
         if identifiable and items["identifiable"].value is not None:
             self.error("annotation_value", "identifiable is a flag without a value", items["identifiable"].span)
+
+        if "extendable" in items and items["extendable"].value is not None:
+            self.error("annotation_value", "extendable is a flag without a value", items["extendable"].span)
 
         if root and not identifiable:
             self.error("header_identity", "The Header must be identifiable", declaration.span)
@@ -302,7 +310,7 @@ class _Compilation:
 
         return PartSchema(label, None if title == "<text>" else title, declaration.level,
                           identifiable, count, cast(BodyRule, body), tuple(properties), tuple(children), when,
-                          declaration.span, declaration.title.span)
+                          declaration.span, declaration.title.span, "extendable" in items)
 
     def check_siblings(self, children: Iterable[PartSchema]) -> None:
         """Исключить неоднозначность: одинаковые названия, два <text>, повтор метки.

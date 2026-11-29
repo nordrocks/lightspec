@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
 import sys
 from typing import Sequence, TextIO
 from uuid import uuid4
@@ -15,8 +14,10 @@ from ..operations.models.errors import OperationDiagnosticsError
 from .assembly import assemble_workspace
 from .commands import authoring, formats, process, queries, recovery
 from .commands.shared import CliArguments, CliCommandContext, CliCommandGroup, CliHandler
+from .configuration import read_configuration
+from .bootstrap import load_bootstrap
 from .filesystem import FileStorage
-from .inputs import CliInputError, exported_main, load_catalog, load_profile
+from .inputs import CliInputError, exported_main
 from .output import diagnostic
 
 
@@ -35,8 +36,7 @@ def arguments() -> CliArguments:
 
     Глобальные параметры идут до имени команды:
         --root — рабочий проект.
-        --formats — каталог Registry.
-        --profile — профиль правил.
+        --config — конфигурация с единственным пресетом проекта.
 
     Группы регистрируют свои аргументы и handler/resource/preflight,
     но не загружают файлы и не выполняют операции на этом этапе.
@@ -44,8 +44,7 @@ def arguments() -> CliArguments:
     parser = CliArguments(prog="lightspec", description="engine3: schemas, documents, queries and journaled SDD operations",
                        formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--root", default=".", help="Workspace root; no Git commands are run")
-    parser.add_argument("--formats", default=str(Path(__file__).resolve().parents[2] / "formats"))
-    parser.add_argument("--profile", help="Override the engine's default profile with a Markdown or JSON file")
+    parser.add_argument("--config", help="Project configuration; defaults to <root>/lightspec.json")
 
     commands = parser.add_subparsers(dest="command", required=True, metavar="COMMAND")
     groups = []
@@ -68,22 +67,23 @@ def command_context(args: argparse.Namespace) -> CliCommandContext:
         catalog — скомпилированный validator для schema/validate.
         workspace — storage, validator, выбранный T и WorkspaceOperations.
 
-    Каталог и профиль загружаются для всех команд. Без --profile движок
-    выбирает стандартный файл; параметр задаёт только другой профиль.
+    Каталог, расширения и профиль загружаются из одного пресета для всех команд.
     Экспорт T читается в память, Git здесь не вызывается.
 
     Сохранённый вход фичи читается вместе со снимком проекта.
     Ошибки чтения обрабатываются в main.
     """
-    validator = load_catalog(args.formats)
-    profile = load_profile(args.profile, validator)
+    configuration = read_configuration(args.root, args.config)
+    package = load_bootstrap(configuration)
+    validator, profile = package.validator, package.profile
+    settings = configuration.describe()
     storage = None if args.resource == "catalog" else FileStorage(args.root)
 
     if args.resource == "storage":
-        return CliCommandContext(storage=storage)
+        return CliCommandContext(storage=storage, configuration=settings, bootstrap=package)
 
     if args.resource == "catalog":
-        return CliCommandContext(validator=validator)
+        return CliCommandContext(validator=validator, configuration=settings, bootstrap=package)
 
     target_root = getattr(args, "target_main_root", None)
     target = exported_main(target_root) if target_root is not None else None
@@ -93,7 +93,7 @@ def command_context(args: argparse.Namespace) -> CliCommandContext:
     operations, authoring_service = assemble_workspace(
         validator, storage, profile=profile, target_main=target, target_feature=feature)
 
-    return CliCommandContext(storage, validator, operations, authoring_service)
+    return CliCommandContext(storage, validator, operations, authoring_service, settings, package)
 
 
 def dispatch(args: argparse.Namespace, stdin: TextIO) -> dict[str, object] | str:

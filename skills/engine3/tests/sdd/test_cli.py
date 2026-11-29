@@ -15,10 +15,11 @@ import unittest
 
 from skills.engine3.adapters.assembly import assemble_workspace
 from skills.engine3.adapters.cli import main
-from skills.engine3.adapters.inputs import load_catalog
+from skills.engine3.adapters.inputs import load_profile
 from skills.engine3 import Lexer, Parser, Source
 from skills.engine3.operations import FileChange, FileImage, FileTransaction
 from skills.filetx.tests.test_storage import Crash, InterruptedStorage
+from skills.engine3.tests.sdd.support import PRESET, PROFILE, KNOWLEDGE, sdd_validator
 
 
 PROJECT = Path(__file__).resolve().parents[4]
@@ -38,7 +39,7 @@ class CLITests(unittest.TestCase):
         for group in ("Formats:", "Authoring:", "Process:", "Queries:", "Recovery:"):
             self.assertIn(group, help_text)
 
-        for command in ("schema", "validate", "new", "create", "delta", "id", "status", "transition",
+        for command in ("bootstrap", "schema", "config", "validate", "new", "create", "delta", "id", "status", "transition",
                         "search", "get", "graph", "recover"):
             with self.subTest(command=command):
                 self.assertIn(command, help_text)
@@ -61,11 +62,15 @@ class CLITests(unittest.TestCase):
         self.root.mkdir()
         self.target_export.mkdir()
         self.counter = 0
+        self.configuration = Path(self.temp.name) / "lightspec.json"
+        self.preset = Path(self.temp.name) / "preset"
+        shutil.copytree(PRESET, self.preset)
+        self.configuration.write_text(json.dumps({"version": 1, "preset": str(self.preset)}))
 
     def run_cli(self, *args, payload=None, ok=True):
         output = io.StringIO()
         text = payload if isinstance(payload, str) else json.dumps(payload)
-        code = main(["--root", str(self.root), *args], stdin=io.StringIO(text), stdout=output)
+        code = main(["--root", str(self.root), "--config", str(self.configuration), *args], stdin=io.StringIO(text), stdout=output)
         value = json.loads(output.getvalue())
         self.assertEqual(code, 0 if ok else 1, output.getvalue())
         self.assertEqual(value["ok"], ok, value)
@@ -121,7 +126,8 @@ class CLITests(unittest.TestCase):
     def test_get_text_roundtrips_through_delta_and_body_edit_preserves_sections(self):
         _, _, _, element = self.revision()
         output = io.StringIO()
-        code = main(["--root", str(self.root), "get", element, "--text", "--feature", "revision"], stdout=output)
+        code = main(["--root", str(self.root), "--config", str(self.configuration),
+                     "get", element, "--text", "--feature", "revision"], stdout=output)
         self.assertEqual(code, 0, output.getvalue())
         markdown = output.getvalue()
         args = ("delta", "--feature", "revision", "--input", "-")
@@ -292,7 +298,7 @@ The session opens after a valid code.
 
                 plan_path = self.root / "specs/new/login/plan.md"
                 plan_path.write_text(plan_path.read_text().replace(
-                    "Status: pending", f"Status: pending\nImplements: [login](ref:{element})"))
+                    'Review: "Проверить вручную."', f'Review: "Проверить вручную."\nImplements: [login](ref:{element})'))
                 self.transition("approve-plan", True)
                 self.report(task)
                 plan_path.write_text(plan_path.read_text().replace("Status: done", "Status: pending"))
@@ -380,6 +386,31 @@ The session opens after a valid code.
         self.assertEqual({first["items"][0]["id"], second["items"][0]["id"]}, {header, element})
         self.assertIsNone(second["next_offset"])
 
+    def test_metadata_search_and_get_discover_files_and_links_without_repeating_text(self):
+        self.new()
+        header, element = self.add_contract()["data"]["ids"]
+        task = self.plan(element)["data"]["ids"][1]
+        before = self.files()
+        search = self.run_cli("search", "_contracts/api.md", "--metadata-only", "--feature", "login")["data"]
+        self.assertEqual({item["id"] for item in search["items"]}, {header, element})
+        self.assertTrue(all(set(item) == {"id", "title", "format", "part", "path"}
+                            for item in search["items"]))
+        self.assertEqual(self.run_cli("search", "Открывает", "--metadata-only", "--feature", "login")["data"]["items"], [])
+        self.assertTrue(self.run_cli("search", "Открывает", "--feature", "login")["data"]["items"])
+        normal = self.run_cli("get", header, element, "--feature", "login")["data"]
+        metadata = self.run_cli("get", header, element, "--metadata-only", "--feature", "login")["data"]
+        self.assertEqual(metadata["relations"], normal["relations"])
+        self.assertEqual(metadata["references"], normal["references"])
+        self.assertTrue(any(edge["from"] == task and edge["to"] == element for edge in metadata["relations"]))
+        self.assertEqual(metadata["objects"][0]["children"], [element])
+        for light, full in zip(metadata["objects"], normal["objects"]):
+            self.assertNotIn("markdown", light)
+            self.assertEqual({key: value for key, value in light.items() if key != "title"},
+                             {key: value for key, value in full.items() if key != "markdown"})
+        self.run_cli("get", element, "--metadata-only", "--text", "--feature", "login", ok=False)
+        self.run_cli("get", element, "missing", "--metadata-only", "--feature", "login", ok=False)
+        self.assertEqual(self.files(), before)
+
     def test_transition_compact_details_and_preview_keep_the_same_operation_semantics(self):
         self.new()
         self.add_contract()
@@ -420,17 +451,17 @@ The session opens after a valid code.
 
 
     def test_invalid_profile_is_reported_before_any_managed_write(self):
-        profile = Path(self.temp.name) / "bad-profile.json"
+        profile = self.preset / "profile.md"
         profile.write_text('{"version":1,"guards":[{"before":["complete"],"coverage":{"plan.Task.Status":"1"}}]}')
         before = self.files()
-        result = self.run_cli("--profile", str(profile), "new", "--feature", "bad", "--input", "-",
+        result = self.run_cli("new", "--feature", "bad", "--input", "-",
                               *self.write_args(), payload=SPEC, ok=False)
         self.assertEqual(result["diagnostics"][0]["code"], "profile.schema")
         self.assertEqual(self.files(), before)
 
     def test_every_command_loads_the_selected_profile_before_execution(self):
         feature = self.new()["data"]["id"]
-        profile = Path(self.temp.name) / "broken-profile.json"
+        profile = self.preset / "profile.md"
         profile.write_text('{"version":')
         before = self.files()
         commands = [
@@ -444,7 +475,7 @@ The session opens after a valid code.
         ]
         for command in commands:
             with self.subTest(command=command):
-                result = self.run_cli("--profile", str(profile), *command, payload=SPEC, ok=False)
+                result = self.run_cli(*command, payload=SPEC, ok=False)
                 self.assertEqual(result["diagnostics"][0]["code"], "profile.json")
                 self.assertEqual(self.files(), before)
 
@@ -504,11 +535,17 @@ The session opens after a valid code.
         shutil.copytree(PROJECT / "skills/engine3", installed / "engine3", ignore=shutil.ignore_patterns("__pycache__", "tests"))
         shutil.copytree(PROJECT / "skills/filetx", installed / "filetx", ignore=shutil.ignore_patterns("__pycache__", "tests"))
         shutil.copytree(FORMATS, installed / "formats")
-        shutil.copytree(PROJECT / "skills/profiles", installed / "profiles")
+        shutil.copytree(PRESET, self.root / "lightspec")
+        (self.root / "lightspec.json").write_text(json.dumps({"version": 1, "preset": "lightspec"}))
         process = subprocess.run([sys.executable, str(installed / "engine3"), "schema", "plan"], cwd=self.root,
             capture_output=True, text=True, timeout=10)
         self.assertEqual(process.returncode, 0, process.stderr)
         self.assertIn("plan", json.loads(process.stdout)["data"])
+        catalog = subprocess.run([sys.executable, str(installed / "engine3"), "schema"], cwd=self.root,
+            capture_output=True, text=True, timeout=10)
+        self.assertEqual(catalog.returncode, 0, catalog.stderr)
+        self.assertEqual(set(json.loads(catalog.stdout)["data"]),
+                         {"spec", "plan", "testrun", "requirements", "contract", "domain-docs", "project-doc", "adr"})
         ids = subprocess.run([sys.executable, str(installed / "engine3"), "--root", str(self.root), "id"],
                              cwd=self.root, capture_output=True, text=True, timeout=10)
         self.assertEqual(ids.returncode, 0, ids.stderr)
@@ -532,8 +569,10 @@ The session opens after a valid code.
         with self.assertRaises(Crash):
             storage.commit(transaction)
 
-        self.run_cli("--formats", str(self.root / "missing-formats"), "recover", "--complete", ok=False)
-        self.run_cli("--profile", str(self.root / "missing-profile"), "recover", "--complete", ok=False)
+        profile = self.preset / "profile.md"
+        profile.rename(self.preset / "saved-profile.md")
+        self.run_cli("recover", "--complete", ok=False)
+        (self.preset / "saved-profile.md").rename(profile)
         result = self.run_cli("recover", "--complete")
         self.assertEqual(result["status"], "committed")
         self.assertEqual((self.root / "data/file").read_bytes(), b"new")
@@ -853,7 +892,7 @@ Other API.
         self.assertEqual(rejected["diagnostics"][0]["code"], "profile.coverage")
         self.assertEqual(self.files(), before)
         plan = self.root / "specs/new/remove/plan.md"
-        plan.write_text(plan.read_text().replace("Status: done", f"Status: done\nImplements: [login](ref:{element})"))
+        plan.write_text(plan.read_text().replace('Review: "Verify absence."', f'Review: "Verify absence."\nImplements: [login](ref:{element})'))
         self.run_cli("transition", "--feature", "remove", "approve-plan", "--confirmed", *self.write_args())
         self.run_cli("create", "--feature", "remove", "testrun", "--input", "-", *self.write_args(), payload={
             "label": "Header", "title": "Removal checked", "children": [{"label": "Check", "title": "Verify removal",
@@ -865,7 +904,7 @@ Other API.
         self.assertIn("Status: CLOSED", (self.root / "specs/archive/remove/spec.md").read_text())
         self.run_cli("graph")
         from skills.engine3.adapters import FileStorage
-        loaded = assemble_workspace(load_catalog(FORMATS), FileStorage(self.root))[0].load()
+        loaded = assemble_workspace(sdd_validator(), FileStorage(self.root), profile=load_profile(PROFILE, sdd_validator()))[0].load()
         self.assertTrue(loaded.ok, loaded.diagnostics)
         self.assertIn(element, loaded.workspace.ids.occupied_ids)
         self.assertNotIn(element, loaded.workspace.views["main"].objects)
@@ -955,12 +994,13 @@ Other API.
 
     def test_invalid_source_registry_is_rejected_before_feature_creation(self):
         directory = Path(self.temp.name) / "bad-source"
-        shutil.copytree(FORMATS, directory)
+        shutil.copytree(self.preset / "formats", directory)
         contract = directory / "contracts.md"
         header = '# <text> {label=Header, identifiable, count=1, body=required}\n'
         contract.write_text(contract.read_text().replace(header, header + 'Source: ref(spec) {count=0..1}\n'))
         before = self.files()
-        result = self.run_cli("--formats", str(directory), "new", "--feature", "bad", "--input", "-", *self.write_args(), payload=SPEC, ok=False)
+        shutil.copytree(directory, self.preset / "formats", dirs_exist_ok=True)
+        result = self.run_cli("new", "--feature", "bad", "--input", "-", *self.write_args(), payload=SPEC, ok=False)
         self.assertIn('schema.source', {item['code'] for item in result['diagnostics']})
         self.assertEqual(self.files(), before)
 
@@ -1091,7 +1131,7 @@ Other API.
         self.new()
         _, element = self.add_contract()["data"]["ids"]
         storage = InterruptedStorage(self.root, 1, journal_dir=".lightspec")
-        _, authoring = assemble_workspace(load_catalog(FORMATS), storage, target_main={}, target_feature="login")
+        _, authoring = assemble_workspace(sdd_validator(), storage, profile=load_profile(PROFILE, sdd_validator()), target_main={}, target_feature="login")
         with self.assertRaises(Crash):
             authoring.delta("interrupted-delta", "login", Source("edit.md", "Updated behavior."), body_id=element)
 
@@ -1118,7 +1158,10 @@ Other API.
         self.run_cli("transition", "--feature", "login", "revise-spec", "--reopen-main-root", str(target), *self.write_args(), ok=False)
 
     def test_validate_workspace_has_exclusive_arguments_and_loads_the_profile(self):
-        self.run_cli("--profile", str(self.root / "missing-profile"), "validate", "--workspace", ok=False)
+        profile = self.preset / "profile.md"
+        profile.rename(self.preset / "saved-profile.md")
+        self.run_cli("validate", "--workspace", ok=False)
+        (self.preset / "saved-profile.md").rename(profile)
         result = self.run_cli("validate", "--workspace")
         self.assertEqual(result["status"], "ready")
         self.assertEqual(result["data"], {"workspace": True, "documents": 0, "objects": 0})

@@ -29,7 +29,7 @@ class FormatLoader:
             parsed = self.parser.parse_document(source)
 
             if parsed.tree is None or parsed.diagnostics:
-                return ParseResult(None, self._syntax_errors(parsed.diagnostics))
+                return ParseResult(None, schema_diagnostics(parsed.diagnostics))
 
             document = parsed.tree
         else:
@@ -60,9 +60,11 @@ class FormatLoader:
         # иначе номера строк стали бы относиться к началу кодового блока.
         declaration = self.parser.parse_schema(block.content_span)
 
-        return ParseResult(declaration.tree, self._syntax_errors(declaration.diagnostics))
+        return ParseResult(declaration.tree, schema_diagnostics(declaration.diagnostics))
 
-    @staticmethod
-    def _syntax_errors(diagnostics: list[Diagnostic]) -> list[Diagnostic]:
-        return [Diagnostic("schema." + item.code, item.message, item.span, item.related)
-                for item in diagnostics]
+
+
+def schema_diagnostics(diagnostics: list[Diagnostic]) -> list[Diagnostic]:
+    """Обозначить внешний или вложенный синтаксис как ошибку описания схемы."""
+    return [Diagnostic("schema." + item.code, item.message, item.span, item.related)
+            for item in diagnostics]

@@ -7,7 +7,7 @@ from typing import cast, NoReturn
 from ..models.common import Diagnostic, Source, source_span, Span
 from ..models.syntax import (
     AnnotationItemSyntax, AnnotationSyntax, AnnotationValueSyntax, AtomSyntax, CodeBlockSyntax,
-    ConditionSyntax, CountSyntax, DocumentSyntax, EnumDeclarationSyntax, FormatSyntax,
+    ConditionSyntax, CountSyntax, DocumentSyntax, EnumDeclarationSyntax, ExtensionSyntax, FormatSyntax,
     ListTypeSyntax, NamedTypeSyntax, ParseResult, PartSyntax, PropertyDeclarationSyntax,
     PropertySyntax, QualifiedNameSyntax, ReferenceSyntax, RefTypeSyntax, StringSyntax,
     SymbolSyntax, TextSyntax, TypeExpressionSyntax, ValueSyntax,
@@ -23,7 +23,7 @@ class _ParseError(Exception):
 
 
 class Parser:
-    """Рекурсивный спуск по двум точкам входа LL(1) поверх переданного Lexer.
+    """Рекурсивный спуск по трём точкам входа LL(1) поверх переданного Lexer.
 
     Пример: Parser(Lexer()).parse_document(Source("x.md", "# Заголовок"))
     возвращает ParseResult[DocumentSyntax]. parse_schema разбирает другую
@@ -85,6 +85,25 @@ class Parser:
             parts = cast(list[PartSyntax[PropertyDeclarationSyntax]], reader.parts(schema=True))
 
             return ParseResult(FormatSyntax(header, extent.source, enums, parts, extent))
+        except _ParseError as error:
+            return ParseResult(None, [error.diagnostic])
+
+
+    def parse_extension(self, source: Source | Span) -> ParseResult[ExtensionSyntax]:
+        """Разобрать непустой непрерывный список объявлений в исходных координатах."""
+        extent = source_span(source)
+        scanned = self.lexer.scan(extent, LexMode.SCHEMA)
+        if not scanned.ok:
+            return ParseResult(None, scanned.diagnostics)
+        reader = _Reader(scanned.tokens, extent)
+        try:
+            reader.blanks()
+            properties = [cast(PropertyDeclarationSyntax, reader.property(schema=True))]
+            while reader.kind == K.SYMBOL:
+                properties.append(cast(PropertyDeclarationSyntax, reader.property(schema=True)))
+            reader.blanks()
+            reader.take(K.EOF)
+            return ParseResult(ExtensionSyntax(properties, extent.source, extent))
         except _ParseError as error:
             return ParseResult(None, [error.diagnostic])
 

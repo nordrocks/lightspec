@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from skills.engine3 import DocumentFactory, DocumentValidator, Serializer, Source
 from skills.engine3.core.identifiers import issue_id, valid_id
-from skills.engine3.core.models.formats import EnumType, PartInput
+from skills.engine3.core.models.formats import EnumType, PartInput, ReferenceListType, ReferenceTarget
 from skills.engine3.core.models.syntax import (
     CodeBlockSyntax, ReferenceSyntax, StringSyntax, SymbolSyntax, ValueSyntax,
 )
