@@ -12,17 +12,22 @@ Placement: "specs/main/_contracts/<interface>.md"
 element-kind: enum(operation, event, protocol, model)
 
 # <text> {label=Header, identifiable, count=1, body=required}
+<!-- Назначение интерфейса и общие гарантии. -->
 
 ## <text> {label=Element, identifiable, count=1..*, body=required}
+<!-- Самостоятельный элемент интерфейса: назначение, вход, результат, ошибки и гарантии по выбранному Type. -->
 Type: element-kind {count=1}
+<!-- Выбирается вид элемента; от него зависят применимые свойства и разделы. -->
 Input: list(ref(contract.Element)) {count=0..1, when=Type:operation}
 Output: list(ref(contract.Element)) {count=0..1, when=Type:operation}
 Errors: list(ref(contract.Element)) {count=0..1, when=Type:operation}
 Content: list(ref(contract.Element)) {count=0..1, when=Type:event}
 
 ### Поля {label=Fields, count=1, body=required, when=Type:model}
+<!-- Структура передаваемых данных, смысл полей и ограничения. -->
 
 ### Шаги {label=Steps, count=1, body=required, when=Type:protocol}
+<!-- Порядок взаимодействия и наблюдаемые результаты шагов. -->
 
 ### Гарантии {label=Guarantees, count=0..1, body=required, when=Type:operation|event}
 

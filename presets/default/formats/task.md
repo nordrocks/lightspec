@@ -4,6 +4,7 @@
 
 ```lightspec
 Implements: list(ref(requirements.Requirement, contract.Element)) {count=0..1}
+<!-- Изменённые требования и элементы контрактов, реализуемые задачей. Покрытие проверяется при согласовании и завершении. -->
 ```
 
 ## Содержание

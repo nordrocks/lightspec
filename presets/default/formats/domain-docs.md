@@ -9,17 +9,24 @@ Placement: "specs/main/<domain>/<topic>.md"
 ```lightspec
 {type=domain-docs}
 # <text> {label=Header, identifiable, count=1, body=required}
+<!-- Назначение и границы подсистемы. -->
 
 ## <text> {label=Block, identifiable, count=1..*, body=none}
+<!-- Самостоятельная часть подсистемы; описывается реализацией, решениями и ограничениями. -->
 Contracts: list(ref(contract.Element)) {count=0..1}
+<!-- Ссылки на элементы интерфейса, через которые проявляется сценарий. -->
 
 ### Реализация {label=Implementation, count=1, body=required}
+<!-- Устройство, компоненты, алгоритмы и зависимости реализации. -->
 
 #### <text> {label=ImplementationSection, count=0..*, body=required}
+<!-- Подробности конкретного механизма, необходимые для понимания и изменения кода. -->
 
 ### Проектные решения {label=DesignDecisions, count=0..1, body=required}
+<!-- Локальные решения реализации с обоснованием; архитектурные решения оформляются ADR. -->
 
 ### Ограничения {label=Constraints, count=0..1, body=required}
+<!-- Существенные ограничения реализации и причины их сохранения. -->
 ```
 
 ## Содержание

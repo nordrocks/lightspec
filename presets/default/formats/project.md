@@ -9,8 +9,10 @@ Placement: "specs/main/_project/<topic>.md"
 ```lightspec
 {type=project-doc}
 # <text> {label=Header, identifiable, count=1, body=required}
+<!-- Общие сведения проекта, необходимые для работы и проверки. -->
 
 ## <text> {label=Block, identifiable, count=0..*, body=required}
+<!-- Самостоятельные сведения проекта: назначение, соглашения или способы работы без пересказа требований и контрактов. -->
 ```
 
 ## Содержание

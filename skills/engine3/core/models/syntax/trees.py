@@ -132,6 +132,7 @@ class PropertyDeclarationSyntax:
     annotation: AnnotationSyntax | None = None
     # Диапазон исходного текста; None у узла без исходной записи.
     span: Span | None = None
+    description: str = ""
 
 
 @dataclass
@@ -222,3 +223,4 @@ class ExtensionSyntax:
     properties: list[PropertyDeclarationSyntax] = field(default_factory=list)
     source: Source | None = None
     span: Span | None = None
+    description: str = ""

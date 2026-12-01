@@ -97,13 +97,17 @@ class Parser:
             return ParseResult(None, scanned.diagnostics)
         reader = _Reader(scanned.tokens, extent)
         try:
-            reader.blanks()
-            properties = [cast(PropertyDeclarationSyntax, reader.property(schema=True))]
-            while reader.kind == K.SYMBOL:
-                properties.append(cast(PropertyDeclarationSyntax, reader.property(schema=True)))
-            reader.blanks()
+            prefix_comments = []
+            while reader.kind in (K.BLANK_LINE, K.COMMENT):
+                token = reader.take(reader.kind)
+                if token.kind == K.COMMENT:
+                    prefix_comments.append(TextSyntax(token.raw, token.span))
+            properties, comments = reader.schema_items()
+            if not properties:
+                reader.fail("An extension requires a property declaration")
             reader.take(K.EOF)
-            return ParseResult(ExtensionSyntax(properties, extent.source, extent))
+            return ParseResult(ExtensionSyntax(properties, extent.source, extent,
+                                               "".join(item.text for item in [*prefix_comments, *comments])))
         except _ParseError as error:
             return ParseResult(None, [error.diagnostic])
 
@@ -379,12 +383,14 @@ class _Reader:
         self.take(K.EOL)
         part: PartSyntax[PropertySyntax | PropertyDeclarationSyntax] = PartSyntax(int(str(mark.value)), TextSyntax(str(title.value), title.span), annotation)
 
-        while self.kind == K.SYMBOL:
-            part.properties.append(self.property(schema))
-
         if schema:
-            self.blanks()
-        elif self.kind == K.BLANK_LINE:
+            properties, comments = self.schema_items()
+            part.properties.extend(properties)
+            part.body.extend(comments)
+        else:
+            while self.kind == K.SYMBOL:
+                part.properties.append(self.property(schema))
+        if not schema and self.kind == K.BLANK_LINE:
             self.take(K.BLANK_LINE)  # Разделитель структуры, не строка собственного тела.
             pieces: list[str] = []
             text_start = None
@@ -420,6 +426,31 @@ class _Reader:
         part.span = self.span(mark.span.start)
 
         return part
+
+    def schema_items(self) -> tuple[list[PropertyDeclarationSyntax], list[TextSyntax]]:
+        """Комментарии сразу после свойства описывают его; остальные — часть."""
+        properties: list[PropertyDeclarationSyntax] = []
+        comments: list[TextSyntax] = []
+        adjacent = False
+        gap = False
+        while self.kind in (K.SYMBOL, K.BLANK_LINE, K.COMMENT):
+            if self.kind == K.SYMBOL:
+                if gap:
+                    break
+                properties.append(cast(PropertyDeclarationSyntax, self.property(schema=True)))
+                adjacent = True
+            elif self.kind == K.BLANK_LINE:
+                self.take(K.BLANK_LINE)
+                adjacent = False
+                gap = True
+            else:
+                token = self.take(K.COMMENT)
+                gap = False
+                if adjacent and properties:
+                    properties[-1].description += token.raw
+                else:
+                    comments.append(TextSyntax(token.raw, token.span))
+        return properties, comments
 
     def parts(self, schema: bool) -> list[PartSyntax[PropertySyntax | PropertyDeclarationSyntax]]:
         """Собрать заголовки стеком: родитель — ближайший меньший уровень.

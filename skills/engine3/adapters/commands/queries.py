@@ -1,8 +1,7 @@
-"""Поиск, пакетное чтение объектов и технический экспорт графа выбранного view.
+"""Поиск документов, полные редактируемые проекции и экспорт графа.
 
-search возвращает лёгкую страницу совпадений. get читает только переданные
-ID и их непосредственные связи; содержание соседей автоматически не загружается.
-Без --feature читается main, с ним — результат применения delta фичи.
+get принимает пути и при выборе фичи готовит .edit с локальными подсказками.
+Пообъектные проекции сохранены для внутренних Python-клиентов, но не CLI.
 """
 
 from __future__ import annotations
@@ -11,30 +10,24 @@ import argparse
 from typing import TextIO
 
 from ...core.models.workspace import ObjectNode
-from ...core.workspace import WorkspaceQueries
+from ...core.editing import DocumentEditor
+from ...core.workspace import WorkspaceQueries, QueryError
+from ...core.formats.controls import MATERIALS
 from ..inputs import CliInputError
+from ..output import operation
 from ..output import content, diagnostic, node, relation
 from .shared import CliCommandContext, CliCommandGroup, feature_argument
-
-
-def get_arguments(args: argparse.Namespace) -> None:
-    """Markdown-вывод требует одного уникального ID."""
-    if args.text and len(set(args.ids)) != 1:
-        raise CliInputError("get --text requires exactly one unique ID")
-    if args.text and args.metadata_only:
-        raise CliInputError("get --text cannot be combined with --metadata-only")
 
 
 def register(group: CliCommandGroup) -> None:
     """Два рабочих запроса и отдельный экспорт графа для внешних инструментов."""
     descriptions = {
-        "search": "Find objects with brief metadata and matching snippets",
-        "get": "Read one or more objects with children and incoming/outgoing references",
+        "search": "Find documents with brief matching metadata and unique paths",
+        "get": "Read complete documents with guidance and prepare .edit files for a feature",
         "graph": "Export the selected graph as JSON",
     }
     for name, description in descriptions.items():
-        command = group.add_parser(name, help=description, handler=query,
-                                   preflight=get_arguments if name == "get" else None)
+        command = group.add_parser(name, help=description, handler=query)
         feature_argument(command)
         command.add_argument("--target-main-root", help="Export containing target specs/main before this feature")
         command.add_argument("--view", choices=("main", "feature"))
@@ -47,11 +40,9 @@ def register(group: CliCommandGroup) -> None:
             command.add_argument("--limit", type=int, default=20)
             command.add_argument("--offset", type=int, default=0)
         elif name == "get":
-            command.add_argument("--metadata-only", action="store_true",
-                                 help="Return metadata, children and references without Markdown")
-            command.add_argument("ids", nargs="+", metavar="ID")
-            command.add_argument("--include-removed", action="store_true")
-            command.add_argument("--text", action="store_true", help="Return one object's own Markdown for editing")
+            command.add_argument("paths", nargs="+", metavar="PATH")
+            command.add_argument("--json", action="store_true", help="Return paths, editing locations and Markdown")
+            command.add_argument("--operation-id")
 
 
 def read_objects(queries: WorkspaceQueries, identifiers: list[str], *, include_removed: bool,
@@ -93,33 +84,65 @@ def read_objects(queries: WorkspaceQueries, identifiers: list[str], *, include_r
 
 
 def query(args: argparse.Namespace, stdin: TextIO, context: CliCommandContext) -> dict[str, object] | str:
-    """Загрузить один снимок, выполнить запрос и вернуть JSON либо get --text."""
+    """Получить документ, страницу поиска или диагностический граф."""
     operations = context.operations
     assert operations is not None
     if args.view == "feature" and not args.feature:
         raise CliInputError("--view feature requires --feature")
     feature = args.feature if args.view != "main" else None
-    loaded = operations.load(feature)
-    if loaded.workspace is None or loaded.diagnostics:
-        return {"ok": False, "data": {}, "diagnostics": [diagnostic(item) for item in loaded.diagnostics]}
+    if args.command == 'get' and feature:
+        obtained = operations.editing.get(args.operation_id, feature, args.paths)
+        result = operation(obtained)
+        if not result['ok'] or args.json or obtained.status == 'replayed':
+            return result
+        records = obtained.data.get('documents')
+        assert isinstance(records, list)
+        return '\n\n'.join(str(item['markdown']) for item in records if isinstance(item, dict))
+    if args.command == 'search' and feature:
+        reader = operations.files.open()
+        workspace = operations.editing.workspace(reader, operations.editing.root(feature))
+    else:
+        loaded = operations.load(feature)
+        if loaded.workspace is None or loaded.diagnostics:
+            return {"ok": False, "data": {}, "diagnostics": [diagnostic(item) for item in loaded.diagnostics]}
+        workspace = loaded.workspace
     view = "main"
     if feature:
         spec_path = operations.layout.active + "/" + feature + "/" + operations.layout.spec
-        view = next(item.identifier for item in loaded.workspace.views["main"].objects.values()
-                    if item.document.path == spec_path and item.is_document)
-    queries = WorkspaceQueries(loaded.workspace, view)
+        feature_id = next((item.identifier for item in workspace.views["main"].objects.values()
+                    if item.document.path == spec_path and item.is_document), None)
+        if feature_id is not None and feature_id in workspace.views:
+            view = feature_id
+    queries = WorkspaceQueries(workspace, view)
     if args.command == "get":
-        if args.text:
-            return queries.get(args.ids[0], include_removed=args.include_removed).text
-        data = read_objects(queries, args.ids, include_removed=args.include_removed,
-                            metadata_only=args.metadata_only)
+        documents = {doc.path: doc for doc in queries.view.documents}
+        missing = [path for path in args.paths if path not in documents]
+        if missing:
+            raise CliInputError('Unknown document paths: ' + ', '.join(missing))
+        editor = DocumentEditor(operations.validator)
+        records = [{'path': path, 'markdown': editor.guided(documents[path].tree)} for path in dict.fromkeys(args.paths)]
+        if not args.json:
+            return '\n\n'.join(item['markdown'] for item in records)
+        data: dict[str, object] = {'documents': records}
     elif args.command == "search":
-        page = queries.search(args.query, formats=set(args.format) if args.format else None,
-            parts=set(args.part) if args.part else None, limit=args.limit, offset=args.offset,
+        if args.limit <= 0:
+            raise QueryError('limit', 'limit must be positive')
+        if args.offset < 0:
+            raise QueryError('offset', 'offset must be nonnegative')
+        formats = set(args.format) if args.format else {d.format for d in queries.view.documents if d.format not in MATERIALS}
+        page = queries.search(args.query, formats=formats,
+            parts=set(args.part) if args.part else None, limit=max(1, len(queries.view.live)), offset=0,
             metadata_only=args.metadata_only)
-        data = {"items": [{**node(item.object), **({"snippet": item.snippet}
-                          if not args.metadata_only and item.snippet != item.object.title else {})}
-                          for item in page.items], "next_offset": page.next_offset}
+        found: dict[str, dict[str, object]] = {}
+        for item in page.items:
+            path = item.object.document.path
+            if path not in found:
+                found[path] = {**node(item.object), 'document_title': item.object.document.tree.parts[0].title.text,
+                    'matched_objects': 0, **({'snippet': item.snippet}
+                    if not args.metadata_only and item.snippet != item.object.title else {})}
+            found[path]['matched_objects'] = int(str(found[path]['matched_objects'])) + 1
+        end = args.offset + args.limit
+        data = {'items': list(found.values())[args.offset:end], 'next_offset': end if end < len(found) else None}
     else:
         data = {"nodes": [{**node(item), "parent": item.parent_id, "source": item.source}
                           for item in queries.view.live.values()],

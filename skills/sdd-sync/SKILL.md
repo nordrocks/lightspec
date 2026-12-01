@@ -32,7 +32,7 @@ description: "Финальное ревью и закрытие готовой �
    lightspec transition --feature login-mfa close --confirmed
    ```
 
-   Движок применяет `delta` к исходным знаниям, записывает `specs/main/` и переносит материалы в `specs/archive/login-mfa/`. Ответ содержит `CLOSED` и путь архива.
+   Движок собирает актуальные `.edit`, применяет компактную `delta` к исходным знаниям, записывает `specs/main/` и переносит материалы в `specs/archive/login-mfa/`. Ответ содержит `CLOSED` и путь архива.
 3. При незавершённой записи выполняется восстановление, затем определяется фактическое состояние:
 
    ```sh
@@ -53,12 +53,13 @@ description: "Финальное ревью и закрытие готовой �
 2. Текущая `delta` согласуется с этой версией знаний. Например, для пересекающегося объекта:
 
    ```sh
-   lightspec get 0000000000000003 --target-main-root "$knowledge_root" --text > /tmp/object.md
-   # В файле согласуются изменения целевой ветки и намерение фичи.
-   lightspec delta --feature login-mfa --target-main-root "$knowledge_root" --input /tmp/object.md
+   lightspec get _contracts/api.md --target-main-root "$knowledge_root"
+   lightspec get _contracts/api.md --feature login-mfa --target-main-root "$knowledge_root"
+   # В .edit согласуются изменения целевой ветки и намерение фичи.
+   lightspec delta --feature login-mfa --target-main-root "$knowledge_root"
    ```
 
-   Сохраняются независимые изменения целевой ветки. Уже выполненные записи снимаются через `DROP`; ID сохраняются, `Previous` заполняет движок.
+   Сохраняются независимые изменения целевой ветки. Уже выполненные изменения не дублируются; ID сохраняются, служебные поля заполняет движок.
 3. После затронутых проверок фича доводится до `IMPLEMENTED`. Актуальный `knowledge_root` передаётся в каждый проверяющий переход, даже если `delta` не менялась и сохранённой копии целевых знаний нет. Для повторно открытой фичи в `PLAN_APPROVED` выполняется:
 
    ```sh

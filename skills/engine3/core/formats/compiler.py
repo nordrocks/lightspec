@@ -15,7 +15,7 @@ from ..models.formats import (
 from ..models.syntax import (
     AnnotationItemSyntax, ConditionSyntax, CountSyntax, ExtensionSyntax, FormatSyntax, ListTypeSyntax,
     NamedTypeSyntax, PartSyntax, PropertyDeclarationSyntax, RefTypeSyntax, SymbolSyntax,
-    TypeExpressionSyntax,
+    TypeExpressionSyntax, TextSyntax,
 )
 from .annotations import Annotations
 from .controls import MATERIALS, with_implicit_source
@@ -251,8 +251,10 @@ class _Compilation:
         if title != "<text>" and re.search(r"<[^<>]*>", title):
             self.error("title_template", "Only the whole-title <text> template is supported", declaration.title.span)
 
-        if declaration.body:
-            self.error("definition_body", "A declaration part cannot contain Markdown body", declaration.span)
+        description = "".join(item.text for item in declaration.body if isinstance(item, TextSyntax))
+        if (any(not isinstance(item, TextSyntax) for item in declaration.body)
+                or not re.fullmatch(r'(?:\s*<!--(?:(?!-->).)*-->\s*)*', description, re.DOTALL)):
+            self.error('definition_body', 'Registry descriptions must be HTML comments', declaration.span)
 
         items = self.annotations.read(declaration.annotation,
             {"label", "identifiable", "extendable", "count", "body", "when"}, {"label", "count", "body"}, declaration.span)
@@ -293,7 +295,8 @@ class _Compilation:
             value_type = self.value_type(owner, prop.type_expr)
 
             if prop_count is not None and value_type is not None:
-                properties.append(PropertySchema(prop.name.text, value_type, prop_count, prop_when, prop.span))
+                properties.append(PropertySchema(prop.name.text, value_type, prop_count, prop_when,
+                                                 prop.span, prop.description))
 
         children = []
 
@@ -310,7 +313,7 @@ class _Compilation:
 
         return PartSchema(label, None if title == "<text>" else title, declaration.level,
                           identifiable, count, cast(BodyRule, body), tuple(properties), tuple(children), when,
-                          declaration.span, declaration.title.span, "extendable" in items)
+                          declaration.span, declaration.title.span, "extendable" in items, description)
 
     def check_siblings(self, children: Iterable[PartSchema]) -> None:
         """Исключить неоднозначность: одинаковые названия, два <text>, повтор метки.

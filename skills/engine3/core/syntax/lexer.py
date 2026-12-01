@@ -35,6 +35,7 @@ class TokenKind(str, Enum):
     ANNOTATION_OPEN = "ANNOTATION_OPEN"
     BODY_TEXT = "BODY_TEXT"
     CODE_BLOCK = "CODE_BLOCK"
+    COMMENT = "COMMENT"
     HWS = "HWS"
     BLANK_LINE = "BLANK_LINE"
     EOL = "EOL"
@@ -174,6 +175,17 @@ class _Scanner:
                 line = self.text[position:end]
                 fence = _FENCE.fullmatch(line)
                 heading = _HEADING.match(line)
+
+                if self.mode == LexMode.SCHEMA and line.lstrip().startswith("<!--"):
+                    closing = self.text.find("-->", position, self.extent.end)
+                    if closing < 0:
+                        self.fail("lex.comment", "Unclosed Registry comment", position)
+                    comment_end, after_comment = self.line(closing + 3)
+                    if self.text[closing + 3:comment_end].strip():
+                        self.fail("lex.comment", "A Registry comment occupies complete lines", position)
+                    self.emit(TokenKind.COMMENT, position, after_comment)
+                    position = after_comment
+                    continue
 
                 # Код поглощается целиком: # и Name: внутри не создают структуру.
                 if fence:

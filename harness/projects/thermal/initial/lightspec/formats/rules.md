@@ -7,9 +7,12 @@ Placement: "specs/main/requirements/<topic>.md"
 ```lightspec
 {type=rules}
 # <text> {label=Header, identifiable, count=1, body=required}
+<!-- Область проверяемых правил теплового проекта. -->
 ## <text> {label=Rule, identifiable, count=1..*, body=required}
+<!-- Одно наблюдаемое правило и ограничения поведения. -->
 Interfaces: list(ref(interfaces.Operation)) {count=0..1}
 ### <text> {label=Scenario, count=1..*, body=required}
+<!-- Конкретная проверяемая ситуация и ожидаемый результат. -->
 ```
 
 ## Содержание

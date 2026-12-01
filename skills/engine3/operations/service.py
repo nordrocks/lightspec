@@ -7,6 +7,7 @@ from typing import Mapping
 
 from ..core.composition import FeatureWorkspaceComposer
 from ..core.formats import DocumentValidator
+from ..core.models.common import Source
 from ..core.models.common.builtins import Route, Stage
 from ..core.models.process import Event, StageEvidence, TransitionRequest
 from ..core.models.workspace import DocumentInput, WorkspaceResult, WorkspaceView
@@ -16,6 +17,8 @@ from ..core.process.machine import state_fields
 from ..core.workspace import WorkspaceBuilder
 from ..core.workspace.content import part_id
 from .files import DocumentRender, render_document, WorkspaceFiles, WorkspaceSnapshotReader
+from .editing import DocumentEditingOperations, EDIT_STATE, MATERIAL_EDITS
+from ..core.editing import EditError
 from .models.errors import OperationDiagnosticsError, OperationError
 from .models.results import operation_failure, OperationResult, PreparedOperation
 from .paths import component_name, relative_path
@@ -39,6 +42,7 @@ class WorkspaceOperations:
         self.storage, self.layout = files.storage, files.layout
         self.process, self.composer = process, composer
         self.render = render
+        self.editing = DocumentEditingOperations(validator, files, composer, process.configuration)
 
     def _intent(self, feature: str, request: TransitionRequest) -> str:
         component_name(feature)
@@ -60,6 +64,12 @@ class WorkspaceOperations:
             reader = (self.files.open_current() if request.event in {
                 Event.REVISE_SPEC, Event.REVISE_PLAN, Event.REVISE_IMPLEMENTATION, Event.EXPAND,
             } else self.files.open())
+            original_reader = reader
+            assigned: object = []
+            if request.event in {Event.APPROVE_SPEC, Event.APPROVE_PLAN, Event.COMPLETE, Event.CLOSE}:
+                prepared_edits = self.editing.prepare(reader, feature)
+                reader = prepared_edits.reader
+                assigned = prepared_edits.data.get('assigned', [])
             snapshot = reader.snapshot
             spec_path = active + "/" + self.layout.spec
             archived_spec = archived + "/" + self.layout.spec
@@ -108,6 +118,9 @@ class WorkspaceOperations:
 
             # Sidecar-файлы и не нужные переходу материалы переносятся как есть.
             for path, image in reader.subtree(source_root).items():
+                if transition.action == "close" and (path.endswith('.edit') or path.endswith('/' + EDIT_STATE)):
+                    desired.pop(source_root + '/' + path, None)
+                    continue
                 desired[destination + "/" + path] = image
 
                 if destination != source_root:
@@ -119,11 +132,29 @@ class WorkspaceOperations:
                     tree = transition.spec.tree if relative == self.layout.spec else document.tree
                     desired[destination + "/" + relative] = self.render(reader, physical, tree, transition.view)
 
-            transaction = self._transaction(identifier, intent, reader, desired)
+            spec_edit = destination + '/' + self.layout.delta + '/' + MATERIAL_EDITS + '/spec.edit'
+            if transition.action != 'close' and spec_edit in desired:
+                # Возврат стадии сохраняет также ещё не собранное содержание черновика.
+                try:
+                    draft = self.editing.editor.parse(Source(spec_edit, desired[spec_edit].content.decode()))
+                    for role in ('stage', 'route'):
+                        name = self.process.configuration.names[role]
+                        control = next(p for p in transition.spec.tree.parts[0].properties if p.name.text == name)
+                        for index, prop in enumerate(draft.parts[0].properties):
+                            if prop.name.text == name:
+                                draft.parts[0].properties[index] = control
+                    desired[spec_edit] = FileImage(self.editing.editor.guided(draft).encode(), desired[spec_edit].mode)
+                except EditError:
+                    pass  # Незаконченная правка не препятствует возврату на проектирование.
+            transaction = self._transaction(identifier, intent, original_reader, desired)
 
             data = {"feature": feature, "id": transition.feature, "path": destination,
                     **state_fields(transition.route, transition.after)}
+            if assigned:
+                data['assigned'] = assigned
             return OperationResult(identifier, "prepared", PreparedOperation(transaction, transition, data), data=dict(data))
+        except EditError as error:
+            return OperationResult(identifier, "failed", diagnostics=error.diagnostics)
         except (OperationError, StorageError, OperationDiagnosticsError) as error:
             return operation_failure(identifier, error)
 

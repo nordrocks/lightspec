@@ -9,7 +9,7 @@ from ..models.common import Diagnostic
 from ..models.common.builtins import DELTA_SERVICE_PROPERTIES
 from ..models.syntax import (
     ExtensionSyntax, FormatSyntax, NamedTypeSyntax, ParseResult, PartSyntax,
-    PropertyDeclarationSyntax, SymbolSyntax,
+    PropertyDeclarationSyntax, SymbolSyntax, TextSyntax,
 )
 
 
@@ -50,6 +50,8 @@ def extend_formats(definitions: Iterable[FormatSyntax],
                 f"Extension {key} requires one extendable target; candidates: {names or 'none'}", extension.span))
             continue
         definition, target = targets[0]
+        if extension.description:
+            target.body.append(TextSyntax(extension.description))
         identity = format_name(definition), id(target)
         if identity in used:
             diagnostics.append(Diagnostic("schema.extension_duplicate", f"Multiple extensions for {key}", extension.span))

@@ -12,11 +12,16 @@ Placement: "specs/new/<slug>/testrun.md"
 checkResult: enum(passed, failed)
 
 # <text> {label=Header, identifiable, count=1, body=none}
+<!-- Фактические результаты проверок задач согласованного плана. -->
 
 ## <text> {label=Check, count=0..*, body=required}
+<!-- Одна актуальная запись проверок задачи: выполненные команды или ручные шаги, наблюдения и итог. Непроведённые проверки не отмечаются как passed. -->
 Task: ref(plan.Task) {count=1}
+<!-- Ссылка на фактический ID проверенной задачи. -->
 Result: checkResult {count=1}
+<!-- Фактический результат проведённых проверок. -->
 Ran: text {count=1}
+<!-- Время реального запуска проверки с часовым поясом. -->
 ```
 
 ## Содержание

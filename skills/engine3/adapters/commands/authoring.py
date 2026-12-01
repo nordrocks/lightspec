@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
 from typing import TextIO
 
 from ...core.models.common.builtins import Route
@@ -26,17 +27,20 @@ def register(group: CliCommandGroup) -> None:
     new = group.add_parser("new", help="Create a DRAFT feature and issue its stable ID", handler=create_feature)
     new.add_argument("--route", choices=tuple(route.value for route in Route), default=Route.FULL.value)
 
-    create = group.add_parser("create", help="Create plan or testrun from Markdown or JSON", handler=create_material)
-    create.add_argument("kind", choices=("plan", "testrun"))
+    create = group.add_parser("create", help="Create a document skeleton with guidance from its effective format", handler=create_material)
+    create.add_argument("kind", help="Document format from bootstrap")
+    create.add_argument("--path", help="New document path relative to specs/main")
+    create.add_argument("--title", help="Document title")
+    new.add_argument("--title", help="Feature title")
 
-    delta = group.add_parser("delta", help="Add, revise or DROP draft records by ID", handler=create_delta)
+    delta = group.add_parser("delta", help="Compile all feature .edit documents into compact changes", handler=create_delta)
     markdown_options = delta.add_mutually_exclusive_group()
     markdown_options.add_argument("--path", help="Markdown destination relative to specs/main when adding or moving a document")
     markdown_options.add_argument("--body", metavar="ID", help="Replace only this object's own body with the input text")
 
     for command in (new, create, delta):
         feature_argument(command, required=True)
-        command.add_argument("--input", required=True, help="Markdown or JSON file, or - for stdin")
+        command.add_argument("--input", help="Optional existing content; delta without input compiles all .edit files")
         command.add_argument("--operation-id", help="Reuse this ID for an exact retry")
         target_argument(command)
 
@@ -60,7 +64,10 @@ def create_feature(
     Результат: data.ids и data.path.
     Статус replayed сообщает о сохранённом committed для этого operation-id.
     """
-    assert context.authoring is not None  # Зависимость обязательна для этой группы команд.
+    assert context.authoring is not None
+    if args.input is None:
+        assert context.operations is not None
+        return operation(context.operations.editing.new(args.operation_id, args.feature, args.route, args.title))
     return operation(context.authoring.create_feature(
         args.operation_id, args.feature, read_material(args, stdin, context, "spec"), route=args.route))
 
@@ -79,7 +86,12 @@ def create_material(
     Существующий файл не перезаписывается этой командой.
     Результат: data.ids/path; согласования и стадию команда не меняет.
     """
-    assert context.authoring is not None  # Зависимость обязательна для этой группы команд.
+    assert context.authoring is not None
+    if args.input is None:
+        assert context.operations is not None
+        return operation(context.operations.editing.create(args.operation_id, args.feature, args.kind, args.path, args.title))
+    if args.kind not in ("plan", "testrun"):
+        raise CliInputError("Use create without --input for knowledge document skeletons")
     return operation(context.authoring.create_material(
         args.operation_id, args.feature, args.kind, read_material(args, stdin, context, args.kind)))
 
@@ -117,6 +129,22 @@ def create_delta(
     квитанцию без создания файлов delta и не отменяет старые записи.
     """
     assert context.authoring is not None  # Зависимость обязательна для этой группы команд.
+    folder_input = False
+    if args.input is not None and args.input != '-':
+        candidate = Path(args.input)
+        if not candidate.is_absolute() and not candidate.exists():
+            candidate = Path(args.root) / candidate
+        if candidate.suffix == '.edit' or candidate.is_dir():
+            assert context.operations is not None
+            folder = Path(args.root) / context.operations.layout.active / args.feature / context.operations.layout.delta
+            if not candidate.resolve().is_relative_to(folder.resolve()):
+                raise CliInputError('Edited documents must be inside this feature delta directory')
+            folder_input = True
+    if args.input is None or folder_input:
+        if args.path is not None or args.body is not None:
+            raise CliInputError("Document delta uses paths from .edit filenames")
+        assert context.operations is not None
+        return operation(context.operations.editing.compile(args.operation_id, args.feature))
     source, markdown = read_authoring(args.input, stdin)
     if not markdown and args.path is not None:
         raise CliInputError("--path is for Markdown input; specify path per record in JSON")

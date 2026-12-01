@@ -126,6 +126,7 @@ class PropertySchema:
     when: When | None = None
     # Диапазон исходного текста; None у узла без исходной записи.
     span: Span | None = None
+    description: str = ""
 
 
 @dataclass(frozen=True)
@@ -163,6 +164,7 @@ class PartSchema:
     title_span: Span | None = None
     # Разрешено ли пресету добавлять свойства этой части.
     extendable: bool = False
+    description: str = ""
 
     def walk(self) -> Iterator[PartSchema]:
         """Обойти объявления в глубину, сначала сам узел, затем его детей."""

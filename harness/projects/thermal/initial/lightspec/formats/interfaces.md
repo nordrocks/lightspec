@@ -7,7 +7,9 @@ Placement: "specs/main/contracts/<interface>.md"
 ```lightspec
 {type=interfaces}
 # <text> {label=Header, identifiable, count=1, body=required}
+<!-- Назначение интерфейса и общие гарантии. -->
 ## <text> {label=Operation, identifiable, count=1..*, body=required}
+<!-- Вход, результат, отказы и гарантии операции. -->
 Input: text {count=1}
 Output: text {count=1}
 Errors: text {count=1}

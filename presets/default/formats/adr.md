@@ -9,13 +9,18 @@ Placement: "specs/main/_project/adr/<slug>.md"
 ```lightspec
 {type=adr}
 # <text> {label=Header, identifiable, count=1, body=none}
+<!-- Одно архитектурное решение. После применения к main ADR сохраняется; пересмотр оформляется новым ADR через Replaces. -->
 Replaces: list(ref(adr)) {count=0..1}
+<!-- Ссылки на все ADR, которые заменяет новое решение; прежние ADR сохраняются. -->
 
 ## Контекст {label=Context, count=1, body=required}
+<!-- Проблема, ограничения и рассмотренные альтернативы. -->
 
 ## Решение {label=Decision, count=1, body=required}
+<!-- Выбранный подход, область действия и обоснование. -->
 
 ## Последствия {label=Consequences, count=1, body=required}
+<!-- Выгоды, издержки, ограничения и обязательства. -->
 ```
 
 ## Содержание

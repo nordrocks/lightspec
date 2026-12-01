@@ -10,16 +10,22 @@ Placement: "specs/new/<slug>/spec.md"
 {type=spec}
 
 # <text> {label=Header, identifiable, count=1, body=none}
+<!-- Заголовок называет цель фичи. Маршрут и стадия управляются переходами движка. -->
 Route: engine.route {count=1}
 Status: engine.stage {count=1}
+<!-- Состояние задачи обновляется по фактически выполненной работе. -->
 
 ## Контекст {label=Context, count=1, body=required}
+<!-- Проблема, исходное поведение и причина изменения. -->
 
 ## Границы {label=Scope, count=1, body=required}
+<!-- Что входит в изменение и какие возможности явно исключены. -->
 
 ## Решения {label=Decisions, count=0..1, body=required}
+<!-- Принятые решения и причины пересмотра границ. -->
 
 ## Открытые вопросы {label=OpenQuestions, count=0..1, body=required}
+<!-- Нерешённые вопросы. Перед согласованием раздел удаляется после переноса ответов в нужные места. -->
 ```
 
 ## Содержание

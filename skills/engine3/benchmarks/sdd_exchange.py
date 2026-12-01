@@ -39,8 +39,8 @@ def measure():
     args = parser.parse_args()
 
 
-    spec=heredoc(blocks('skills/sdd-spec/SKILL.md','sh')[0])
-    contract=heredoc(next(b for b in blocks('skills/delta-examples.md','sh') if 'cat > /tmp/auth-api.md' in b))
+    spec='# Второй фактор при входе\n\n## Контекст\n\nСессия требует подтверждения.\n\n## Границы\n\nВторой фактор при открытии сессии.\n'
+    contract='# API авторизации {type=contract}\n\nИнтерфейс открытия сессии.\n\n## login\nType: operation\n\nОткрывает пользовательскую сессию.\n'
     plan_template=new_document('presets/default/formats/task.md','0000000000000003')
     report_template=blocks('skills/sdd-apply/SKILL.md','markdown')[0]
 
@@ -86,14 +86,22 @@ def measure():
             run('bootstrap','--json',phase='spec')
             run('new','--feature','login-mfa','--route',route,'--input','-',body=spec,phase='spec')
             run('search','второй','--format','requirements','--limit','5',phase='spec')
-            objects=run('get',requirement,element,'--feature','login-mfa',phase='spec')['data']['objects']
-            requirement_text=next(item['markdown'] for item in objects if item['id']==requirement)
-            run('delta','--feature','login-mfa','--input','-',body=requirement_text.replace('система ДОЛЖНА открыть сессию','система ДОЛЖНА создать сессию только после успешной проверки кода'),phase='spec')
-            run('delta','--feature','login-mfa','--body',element,'--input','-',body='Проверяет пароль и код второго фактора. При отказе сессия не создаётся.\n',phase='spec')
+            documents=run('get','auth/login-requirements.md','_contracts/auth-api.md','--feature','login-mfa','--json',phase='spec')['data']['documents']
+            for document in documents:
+                edit=root/document['edit']
+                text=edit.read_text()
+                if document['path'].endswith('requirements.md'):
+                    text=text.replace('система ДОЛЖНА открыть сессию','система ДОЛЖНА создать сессию только после успешной проверки кода')
+                else:
+                    text=text.replace('Открывает пользовательскую сессию.', 'Открывает пользовательскую сессию после подтверждения второго фактора.')
+                edit.write_text(text)
+            run('delta','--feature','login-mfa',phase='spec')
             if route == Route.FULL.value:
                 run('transition','--feature','login-mfa','approve-spec','--confirmed',phase='spec')
-            block_text=run('get',block,'--feature','login-mfa',phase='plan')['data']['objects'][0]['markdown']
-            run('delta','--feature','login-mfa','--input','-',body=block_text.replace('Сессия создаётся после проверки двух факторов.','Сессия создаётся после успешной проверки пароля и кода второго фактора.'),phase='plan')
+            document=run('get','auth/login.md','--feature','login-mfa','--json',phase='plan')['data']['documents'][0]
+            edit=root/document['edit']
+            edit.write_text(edit.read_text().replace('Сессия создаётся после проверки двух факторов.','Сессия создаётся после успешной проверки пароля и кода второго фактора.'))
+            run('delta','--feature','login-mfa',phase='plan')
             task=make_plan('login-mfa',requirement,element,phase='plan')
             run('transition','--feature','login-mfa','approve-plan','--confirmed',phase='plan')
             report('login-mfa',task,phase='apply')

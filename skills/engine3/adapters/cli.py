@@ -99,7 +99,7 @@ def command_context(args: argparse.Namespace) -> CliCommandContext:
 def dispatch(args: argparse.Namespace, stdin: TextIO) -> dict[str, object] | str:
     """Проверить preflight, загрузить контекст и вызвать обработчик команды.
 
-    Возвращает JSON-совместимый результат либо Markdown get --text;
+    Возвращает JSON-совместимый результат либо полный Markdown get;
     не печатает ответ и не перехватывает диагностику библиотек.
     """
     if args.preflight is not None:
@@ -125,7 +125,7 @@ def main(
         stdin — вход для --input -; по умолчанию sys.stdin.
         stdout — поток ответа; по умолчанию sys.stdout.
 
-    Печатает один JSON-ответ, кроме успешного get --text.
+    Печатает один JSON-ответ, кроме успешного get без --json и текстового bootstrap.
     Ошибки аргументов, файлов, схем и запросов становятся ok=False/diagnostics.
     Ответ завершается переводом строки.
 

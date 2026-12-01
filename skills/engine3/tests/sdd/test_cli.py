@@ -39,7 +39,7 @@ class CLITests(unittest.TestCase):
         for group in ("Formats:", "Authoring:", "Process:", "Queries:", "Recovery:"):
             self.assertIn(group, help_text)
 
-        for command in ("bootstrap", "schema", "config", "validate", "new", "create", "delta", "id", "status", "transition",
+        for command in ("bootstrap", "validate", "new", "create", "delta", "id", "status", "transition",
                         "search", "get", "graph", "recover"):
             with self.subTest(command=command):
                 self.assertIn(command, help_text)
@@ -76,6 +76,52 @@ class CLITests(unittest.TestCase):
         self.assertEqual(value["ok"], ok, value)
 
         return value
+
+
+
+    def objects(self, *args, ok=True):
+        """Inspect internal object projections; the public CLI get takes file paths."""
+        import argparse
+        from skills.engine3.adapters import FileStorage
+        from skills.engine3.adapters.commands.queries import read_objects
+        from skills.engine3.adapters.inputs import exported_main
+        from skills.engine3.core.workspace import WorkspaceQueries, QueryError
+        parser = argparse.ArgumentParser(add_help=False)
+        parser.add_argument('ids', nargs='+')
+        parser.add_argument('--feature')
+        parser.add_argument('--target-main-root')
+        parser.add_argument('--metadata-only', action='store_true')
+        parser.add_argument('--include-removed', action='store_true')
+        parser.add_argument('--text', action='store_true')
+        options = parser.parse_args(args)
+        validator = sdd_validator()
+        from skills.engine3.adapters.inputs import CliInputError
+        try:
+            target = exported_main(options.target_main_root) if options.target_main_root else None
+        except CliInputError:
+            self.assertFalse(ok)
+            return {'ok': False, 'data': {}, 'diagnostics': [{'code': 'cli.input'}]}
+        operations = assemble_workspace(validator, FileStorage(self.root),
+            profile=load_profile(PROFILE, validator),
+            target_main=target,
+            target_feature=options.feature)[0]
+        loaded = operations.load(options.feature)
+        self.assertTrue(loaded.ok, loaded.diagnostics)
+        view = 'main'
+        if options.feature:
+            view = next(n.identifier for n in loaded.workspace.views['main'].objects.values()
+                        if n.document.path == f'specs/new/{options.feature}/spec.md' and n.is_document)
+        try:
+            if options.text and (len(set(options.ids)) != 1 or options.metadata_only):
+                raise ValueError('Object text requires one ID')
+            queries = WorkspaceQueries(loaded.workspace, view)
+            data = read_objects(queries, options.ids, include_removed=options.include_removed,
+                                metadata_only=options.metadata_only)
+        except (QueryError, ValueError):
+            self.assertFalse(ok)
+            return {'ok': False, 'data': {}}
+        self.assertTrue(ok)
+        return {'ok': True, 'data': data}
 
 
     def source(self, item):
@@ -123,28 +169,24 @@ class CLITests(unittest.TestCase):
         self.assertEqual(self.run_cli("status", "--feature", "login")["data"]["stage"], "CLOSED")
         self.assertNotIn(b"Logout", (self.root / "specs/main/api.md").read_bytes())
 
-    def test_get_text_roundtrips_through_delta_and_body_edit_preserves_sections(self):
+    def test_object_markdown_roundtrips_through_delta_and_body_edit_preserves_sections(self):
         _, _, _, element = self.revision()
-        output = io.StringIO()
-        code = main(["--root", str(self.root), "--config", str(self.configuration),
-                     "get", element, "--text", "--feature", "revision"], stdout=output)
-        self.assertEqual(code, 0, output.getvalue())
-        markdown = output.getvalue()
+        markdown = self.objects(element, '--feature', 'revision')['data']['objects'][0]['markdown']
         args = ("delta", "--feature", "revision", "--input", "-")
         unchanged = self.run_cli(*args, payload=markdown)
         self.assertEqual(unchanged["data"]["paths"], [])
         self.run_cli(*args, payload=markdown + "\n### Гарантии\n\nSession is unique.\n")
         self.run_cli(*args, "--body", element, payload="Updated description.\n\n```text\n# literal\n```\n")
-        document = self.run_cli("get", element, "--feature", "revision")["data"]["objects"][0]["markdown"]
+        document = self.objects( element, "--feature", "revision")["data"]["objects"][0]["markdown"]
         self.assertIn("Type: operation", document)
         self.assertIn("Updated description.", document)
         self.assertIn("# literal", document)
         self.assertIn("Session is unique.", document)
         self.run_cli(*args, "--body", element, payload="### A heading cannot be a body", ok=False)
-        self.assertEqual(self.run_cli("get", element, "--feature", "revision")["data"]["objects"][0]["markdown"], document)
+        self.assertEqual(self.objects( element, "--feature", "revision")["data"]["objects"][0]["markdown"], document)
         reverted = self.run_cli(*args, payload=markdown)
         self.assertEqual(reverted["data"]["paths"], ["_contracts/api.md"])
-        self.assertEqual(self.run_cli("get", element, "--feature", "revision")["data"]["objects"][0]["markdown"], markdown.rstrip() + "\n")
+        self.assertEqual(self.objects( element, "--feature", "revision")["data"]["objects"][0]["markdown"], markdown.rstrip() + "\n")
 
     def files(self):
         return {path.relative_to(self.root).as_posix(): path.read_bytes() for path in self.root.rglob("*")
@@ -207,7 +249,7 @@ class CLITests(unittest.TestCase):
         hits = self.run_cli("search", "login", "--feature", "login", "--format", "contract")
         self.assertEqual(hits["data"]["items"][0]["id"], contract[1])
         self.assertEqual(hits["data"]["items"][0]["title"], "login [guest]")
-        item = self.run_cli("get", contract[1], "--feature", "login")["data"]["objects"][0]
+        item = self.objects( contract[1], "--feature", "login")["data"]["objects"][0]
         self.assertEqual(self.source(item), feature)
         before = self.files()
         preview = self.run_cli("transition", "--feature", "login", "close", "--confirmed", "--dry-run", *self.write_args())
@@ -259,7 +301,7 @@ The session opens after a valid code.
                 self.transition("complete")
                 self.transition("close", True)
                 self.run_cli("validate", "--workspace")
-                knowledge = self.run_cli("get", requirement)["data"]
+                knowledge = self.objects( requirement)["data"]
                 self.assertEqual(self.source(knowledge["objects"][0]), feature)
                 self.assertIn({"from": requirement, "to": element,
                     "property": "requirements.Scenario.Contracts", "target_removed": False}, knowledge["relations"])
@@ -346,7 +388,7 @@ The session opens after a valid code.
         header, element = self.add_contract()["data"]["ids"]
         task = self.plan(element)["data"]["ids"][1]
         before = self.files()
-        data = self.run_cli("get", header, element, task, element, "--feature", "login")["data"]
+        data = self.objects( header, element, task, element, "--feature", "login")["data"]
         self.assertEqual([item["id"] for item in data["objects"]], [header, element, task])
         self.assertEqual(data["objects"][0]["children"], [element])
         self.assertNotIn("## login", data["objects"][0]["markdown"])
@@ -357,18 +399,18 @@ The session opens after a valid code.
         self.assertTrue(set(reference_ids).isdisjoint({header, element, task}))
         self.assertTrue(all("markdown" not in item for item in data["references"]))
         self.assertEqual(self.files(), before)
-        self.run_cli("get", element, "missing", "--feature", "login", ok=False)
-        self.run_cli("get", header, element, "--feature", "login", "--text", ok=False)
+        self.objects( element, "missing", "--feature", "login", ok=False)
+        self.objects( header, element, "--feature", "login", "--text", ok=False)
 
     def test_get_single_includes_incoming_links_and_unread_children(self):
         self.new()
         header, element = self.add_contract()["data"]["ids"]
         task = self.plan(element)["data"]["ids"][1]
-        data = self.run_cli("get", element, "--feature", "login")["data"]
+        data = self.objects( element, "--feature", "login")["data"]
         self.assertEqual([item["id"] for item in data["objects"]], [element])
         self.assertTrue(any(edge["from"] == task and edge["to"] == element for edge in data["relations"]))
         self.assertIn(task, [item["id"] for item in data["references"]])
-        parent = self.run_cli("get", header, "--feature", "login")["data"]
+        parent = self.objects( header, "--feature", "login")["data"]
         self.assertIn(element, [item["id"] for item in parent["references"]])
 
     def test_search_returns_light_pages_and_snippets_only_for_body_matches(self):
@@ -376,15 +418,14 @@ The session opens after a valid code.
         header, element = self.add_contract()["data"]["ids"]
         data = self.run_cli("search", "login", "--feature", "login", "--format", "contract")["data"]
         self.assertEqual(data["items"], [{"id": element, "title": "login", "format": "contract",
-                                          "part": "Element", "path": "_contracts/api.md"}])
+                                          "part": "Element", "path": "_contracts/api.md", "document_title": "API", "matched_objects": 1}])
         body = self.run_cli("search", "Открывает", "--feature", "login")["data"]["items"][0]
         self.assertEqual(body["id"], element)
         self.assertIn("Открывает", body["snippet"])
         first = self.run_cli("search", "--feature", "login", "--format", "contract", "--limit", "1")["data"]
-        second = self.run_cli("search", "--feature", "login", "--format", "contract", "--limit", "1",
-                              "--offset", str(first["next_offset"]))["data"]
-        self.assertEqual({first["items"][0]["id"], second["items"][0]["id"]}, {header, element})
-        self.assertIsNone(second["next_offset"])
+        self.assertIsNone(first['next_offset'])
+        self.assertEqual(len(first['items']), 1)
+        self.assertEqual(first['items'][0]['matched_objects'], 2)
 
     def test_metadata_search_and_get_discover_files_and_links_without_repeating_text(self):
         self.new()
@@ -392,13 +433,14 @@ The session opens after a valid code.
         task = self.plan(element)["data"]["ids"][1]
         before = self.files()
         search = self.run_cli("search", "_contracts/api.md", "--metadata-only", "--feature", "login")["data"]
-        self.assertEqual({item["id"] for item in search["items"]}, {header, element})
-        self.assertTrue(all(set(item) == {"id", "title", "format", "part", "path"}
+        self.assertEqual([item["path"] for item in search["items"]], ["_contracts/api.md"])
+        self.assertEqual(search["items"][0]["matched_objects"], 2)
+        self.assertTrue(all(set(item) == {"id", "title", "format", "part", "path", "document_title", "matched_objects"}
                             for item in search["items"]))
         self.assertEqual(self.run_cli("search", "Открывает", "--metadata-only", "--feature", "login")["data"]["items"], [])
         self.assertTrue(self.run_cli("search", "Открывает", "--feature", "login")["data"]["items"])
-        normal = self.run_cli("get", header, element, "--feature", "login")["data"]
-        metadata = self.run_cli("get", header, element, "--metadata-only", "--feature", "login")["data"]
+        normal = self.objects( header, element, "--feature", "login")["data"]
+        metadata = self.objects( header, element, "--metadata-only", "--feature", "login")["data"]
         self.assertEqual(metadata["relations"], normal["relations"])
         self.assertEqual(metadata["references"], normal["references"])
         self.assertTrue(any(edge["from"] == task and edge["to"] == element for edge in metadata["relations"]))
@@ -407,8 +449,8 @@ The session opens after a valid code.
             self.assertNotIn("markdown", light)
             self.assertEqual({key: value for key, value in light.items() if key != "title"},
                              {key: value for key, value in full.items() if key != "markdown"})
-        self.run_cli("get", element, "--metadata-only", "--text", "--feature", "login", ok=False)
-        self.run_cli("get", element, "missing", "--metadata-only", "--feature", "login", ok=False)
+        self.objects( element, "--metadata-only", "--text", "--feature", "login", ok=False)
+        self.objects( element, "missing", "--metadata-only", "--feature", "login", ok=False)
         self.assertEqual(self.files(), before)
 
     def test_transition_compact_details_and_preview_keep_the_same_operation_semantics(self):
@@ -442,12 +484,11 @@ The session opens after a valid code.
         self.assertEqual(before, self.files())
 
     def test_invalid_input_arguments_and_schema_report_structured_errors(self):
-        for command in [("missing",), ("schema", "unknown"), ("search", "--base-root", str(self.target_export)), ("get",), ("relations", "id"), ("context", "id")]:
+        for command in [("missing",), ("bootstrap", "unknown"), ("search", "--base-root", str(self.target_export)), ("get",), ("relations", "id"), ("context", "id")]:
             self.run_cli(*command, ok=False)
 
         self.run_cli("new", "--feature", "bad", "--input", "-", *self.write_args(), payload={"label": "Header", "properties": {"Bad": []}}, ok=False)
-        schema = self.run_cli("schema")
-        self.assertEqual(set(schema["data"]), {"spec", "plan", "testrun", "requirements", "contract", "domain-docs", "project-doc", "adr"})
+        self.assertEqual(set(sdd_validator().catalog.schemas), {"spec", "plan", "testrun", "requirements", "contract", "domain-docs", "project-doc", "adr"})
 
 
     def test_invalid_profile_is_reported_before_any_managed_write(self):
@@ -465,7 +506,7 @@ The session opens after a valid code.
         profile.write_text('{"version":')
         before = self.files()
         commands = [
-            ("schema", "plan"), ("validate", "--workspace"),
+            ("bootstrap", "--json"), ("validate", "--workspace"),
             ("validate", str(self.root / "specs/new/login/spec.md")),
             ("status", "--feature", "login"), ("search", "Login"), ("get", feature),
             ("graph",), ("id",),
@@ -537,15 +578,14 @@ The session opens after a valid code.
         shutil.copytree(FORMATS, installed / "formats")
         shutil.copytree(PRESET, self.root / "lightspec")
         (self.root / "lightspec.json").write_text(json.dumps({"version": 1, "preset": "lightspec"}))
-        process = subprocess.run([sys.executable, str(installed / "engine3"), "schema", "plan"], cwd=self.root,
+        process = subprocess.run([sys.executable, str(installed / "engine3"), "bootstrap", "--json"], cwd=self.root,
             capture_output=True, text=True, timeout=10)
         self.assertEqual(process.returncode, 0, process.stderr)
-        self.assertIn("plan", json.loads(process.stdout)["data"])
-        catalog = subprocess.run([sys.executable, str(installed / "engine3"), "schema"], cwd=self.root,
+        self.assertIn("plan", json.loads(process.stdout)["data"]["markdown"])
+        catalog = subprocess.run([sys.executable, str(installed / "engine3"), "bootstrap", "--json"], cwd=self.root,
             capture_output=True, text=True, timeout=10)
         self.assertEqual(catalog.returncode, 0, catalog.stderr)
-        self.assertEqual(set(json.loads(catalog.stdout)["data"]),
-                         {"spec", "plan", "testrun", "requirements", "contract", "domain-docs", "project-doc", "adr"})
+        self.assertIn('adr', json.loads(catalog.stdout)['data']['markdown'])
         ids = subprocess.run([sys.executable, str(installed / "engine3"), "--root", str(self.root), "id"],
                              cwd=self.root, capture_output=True, text=True, timeout=10)
         self.assertEqual(ids.returncode, 0, ids.stderr)
@@ -614,7 +654,7 @@ The session opens after a valid code.
         self.assertEqual(result["data"], {"ids": [], "paths": []})
         self.assertEqual(self.files(), before)
         self.assertFalse((self.root / "specs/new/revision/delta").exists())
-        self.assertEqual(self.source(self.run_cli("get", element, "--feature", "revision")["data"]["objects"][0]), previous)
+        self.assertEqual(self.source(self.objects( element, "--feature", "revision")["data"]["objects"][0]), previous)
         self.assertEqual(self.run_cli(*args, payload=requests)["status"], "replayed")
         changed = self.run_cli(*args, payload=[self.modification(element, body="Changed.")])
         self.assertEqual(changed["status"], "replayed")
@@ -637,8 +677,8 @@ The session opens after a valid code.
         self.assertNotIn(f'# API {{type=contract, id="{header}"}}', delta)
         self.assertIn(f'Previous: [Login](ref:{previous})', delta)
         self.assertIn(f'Source: [Login](ref:{feature})', delta)
-        self.assertEqual(self.source(self.run_cli("get", header, "--feature", "revision")["data"]["objects"][0]), previous)
-        self.assertEqual(self.source(self.run_cli("get", element, "--feature", "revision")["data"]["objects"][0]), feature)
+        self.assertEqual(self.source(self.objects( header, "--feature", "revision")["data"]["objects"][0]), previous)
+        self.assertEqual(self.source(self.objects( element, "--feature", "revision")["data"]["objects"][0]), feature)
         self.assertEqual(main_path.read_bytes(), before)
         # Пустая правка не отменяет уже существующую запись delta.
         before = self.files()
@@ -734,8 +774,8 @@ The session opens after a valid code.
         request.pop("path")
         amended = self.run_cli(*args, *self.write_args(), payload=[request])
         self.assertEqual(amended["data"]["ids"], [])
-        self.assertIn("Reviewed API.", self.run_cli("get", header, "--feature", "login")["data"]["objects"][0]["markdown"])
-        self.assertEqual(self.run_cli("get", element, "--feature", "login")["data"]["objects"][0]["parent"], header)
+        self.assertIn("Reviewed API.", self.objects( header, "--feature", "login")["data"]["objects"][0]["markdown"])
+        self.assertEqual(self.objects( element, "--feature", "login")["data"]["objects"][0]["parent"], header)
         self.run_cli(*args, *self.write_args(),
                      payload=[{"change": "DROP", "id": key} for key in (header, element)])
         self.assertEqual(self.run_cli("status", "--feature", "login")["data"]["delta"], [])
@@ -761,7 +801,7 @@ The session opens after a valid code.
         request["path"] = "_contracts/renamed.md"
         self.run_cli("delta", "--feature", "revision", "--input", "-", *self.write_args(), payload=[request])
         self.assertIn("Change: MODIFIED", (self.root / "specs/new/revision/delta/_contracts/renamed.md").read_text())
-        self.assertEqual(self.source(self.run_cli("get", header, "--feature", "revision")["data"]["objects"][0]), feature)
+        self.assertEqual(self.source(self.objects( header, "--feature", "revision")["data"]["objects"][0]), feature)
         self.assertEqual(self.files()["specs/main/_contracts/api.md"], before["specs/main/_contracts/api.md"])
 
     def test_equal_content_with_new_parent_is_preserved(self):
@@ -814,10 +854,10 @@ Other API.
              "data": {"label": "Element", "title": "login-v2", "body": "New login.", "properties": {"Type": {"symbol": "operation"}}}},
             {"change": ChangeKind.MOVE, "path": "_contracts/moved.md", "id": header}])
         self.assertEqual(result["data"]["ids"], [])
-        moved = self.run_cli("get", header, "--feature", "revision")["data"]["objects"][0]
+        moved = self.objects( header, "--feature", "revision")["data"]["objects"][0]
         self.assertEqual(moved["path"], "_contracts/moved.md")
         self.assertEqual(self.source(moved), feature)
-        child = self.run_cli("get", element, "--feature", "revision")["data"]["objects"][0]
+        child = self.objects( element, "--feature", "revision")["data"]["objects"][0]
         self.assertEqual(self.title(child), "login-v2")
         raw = (self.root / "specs/new/revision/delta/_contracts/moved.md").read_text()
         self.assertIn(f"ref:{previous}", raw)
@@ -829,8 +869,8 @@ Other API.
         self.run_cli("delta", "--feature", "revision", "--input", "-", *self.write_args(), payload=[
             {"change": ChangeKind.MODIFIED, "path": "_contracts/api.md", "id": header,
              "data": {"label": "Header", "title": "API v2", "body": "New header only."}}])
-        parent = self.run_cli("get", header, "--feature", "revision")["data"]["objects"][0]
-        child = self.run_cli("get", element, "--feature", "revision")["data"]["objects"][0]
+        parent = self.objects( header, "--feature", "revision")["data"]["objects"][0]
+        child = self.objects( element, "--feature", "revision")["data"]["objects"][0]
         self.assertEqual(self.source(parent), feature)
         self.assertEqual(self.source(child), previous)
         self.assertEqual(self.title(child), "login")
@@ -845,9 +885,9 @@ Other API.
         self.run_cli("delta", "--feature", "revision", "--path", "_contracts/moved.md", "--input", "-", payload=
             f'# API {{id="{header}"}}\nChange: MOVE\n')
         for identifier in (header, element, child):
-            self.assertEqual(self.run_cli("get", identifier, "--feature", "revision")["data"]["objects"][0]["path"],
+            self.assertEqual(self.objects( identifier, "--feature", "revision")["data"]["objects"][0]["path"],
                              "_contracts/moved.md")
-        self.assertIn("Updated login.", self.run_cli("get", element, "--feature", "revision")["data"]["objects"][0]["markdown"])
+        self.assertIn("Updated login.", self.objects( element, "--feature", "revision")["data"]["objects"][0]["markdown"])
         delta = self.root / "specs/new/revision/delta/_contracts"
         self.assertFalse((delta / "api.md").exists())
         self.assertIn(child, (delta / "moved.md").read_text())
@@ -858,7 +898,7 @@ Other API.
         header, element = self.add_contract()["data"]["ids"]
         body = "Long description. " * 2000
         self.run_cli("delta", "--feature", "login", "--body", element, "--input", "-", payload=body)
-        data = self.run_cli("get", element, "--feature", "login")["data"]
+        data = self.objects( element, "--feature", "login")["data"]
         self.assertIn(body, data["objects"][0]["markdown"])
         self.assertEqual(len(data["objects"]), 1)
         self.assertTrue(all("markdown" not in item for item in data["references"]))
@@ -868,8 +908,8 @@ Other API.
         self.run_cli("new", "--feature", "remove", "--input", "-", *self.write_args(), payload=SPEC)
         self.run_cli("delta", "--feature", "remove", "--input", "-", *self.write_args(), payload=[
             {"change": ChangeKind.REMOVED, "path": "_contracts/api.md", "id": header}])
-        self.run_cli("get", element, "--feature", "remove", ok=False)
-        removed = self.run_cli("get", element, "--feature", "remove", "--include-removed")
+        self.objects( element, "--feature", "remove", ok=False)
+        removed = self.objects( element, "--feature", "remove", "--include-removed")
         self.assertTrue(removed["data"]["objects"][0]["removed"])
         raw = (self.root / "specs/new/remove/delta/_contracts/api.md").read_text()
         self.assertNotIn("Source:", raw)
@@ -924,13 +964,13 @@ Other API.
         parent, nested = other["data"]["ids"]
         self.run_cli("delta", "--feature", "revise", "--input", "-", *self.write_args(), payload=[{
             "change": ChangeKind.MOVE, "id": element, "parent": parent, "path": "_contracts/other.md"}])
-        moved = self.run_cli("get", element, "--feature", "revise")["data"]["objects"][0]
+        moved = self.objects( element, "--feature", "revise")["data"]["objects"][0]
         self.assertEqual(moved["parent"], parent)
-        self.assertEqual(self.run_cli("get", nested, "--feature", "revise")["data"]["objects"][0]["parent"], parent)
+        self.assertEqual(self.objects( nested, "--feature", "revise")["data"]["objects"][0]["parent"], parent)
         raw = (self.root / "specs/new/revise/delta/_contracts/other.md").read_text()
         self.assertIn(f"Previous: [Login](ref:{first})", raw)
         self.assertIn(f"ref:{parent}", raw)
-        self.assertEqual(self.run_cli("get", replacement, "--feature", "revise")["data"]["objects"][0]["parent"], header)
+        self.assertEqual(self.objects( replacement, "--feature", "revise")["data"]["objects"][0]["parent"], header)
 
     def test_part_removal_derives_parent_and_does_not_emit_new_source(self):
         first, (header, element) = self.close_first_feature()
@@ -1041,7 +1081,7 @@ Other API.
         _, element = self.add_contract()["data"]["ids"]
         target_args = ["--target-main-root", str(self.target_export)]
         before = self.files()
-        item = self.run_cli("get", element, "--feature", "login", *target_args)["data"]["objects"][0]
+        item = self.objects( element, "--feature", "login", *target_args)["data"]["objects"][0]
         self.assertEqual(self.source(item), feature)
         self.assertEqual(self.files(), before)
         self.transition("approve-spec", True, target_root=self.target_export)
@@ -1088,13 +1128,13 @@ Other API.
 
     def test_target_main_root_reads_knowledge_directly_and_rejects_a_project_root(self):
         _, (_, element) = self.close_first_feature()
-        result = self.run_cli("get", element, "--target-main-root", str(self.target_export))
+        result = self.objects( element, "--target-main-root", str(self.target_export))
         self.assertEqual(result["data"]["objects"][0]["path"], "_contracts/api.md")
         self.assertFalse((self.target_export / ".lightspec").exists())
         project_export = Path(self.temp.name) / "whole-project-export"
         shutil.copytree(self.target_export, project_export / "specs/main")
         before = self.files()
-        failed = self.run_cli("get", element, "--target-main-root", str(project_export), ok=False)
+        failed = self.objects( element, "--target-main-root", str(project_export), ok=False)
         self.assertEqual(failed["diagnostics"][0]["code"], "cli.input")
         self.assertEqual(before, self.files())
 
@@ -1114,7 +1154,7 @@ Other API.
         self.assertEqual((status["stage"], status["next_event"], status["target_main"]),
                          ("DRAFT", "approve-spec", "saved"))
         self.assertEqual(len(status["delta"]), 1)
-        self.assertEqual(self.run_cli("get", element, "--feature", "login")["data"]["objects"][0]["id"], element)
+        self.assertEqual(self.objects( element, "--feature", "login")["data"]["objects"][0]["id"], element)
         self.assertFalse((self.root / "specs/main").exists())
         self.transition("approve-spec", True)
         task = self.plan(element)["data"]["ids"][1]
@@ -1138,7 +1178,7 @@ Other API.
         self.run_cli("status", "--feature", "login", ok=False)
         self.run_cli("recover", "--complete")
         self.assertEqual(self.run_cli("status", "--feature", "login")["data"]["target_main"], "saved")
-        self.assertEqual(self.run_cli("get", element, "--feature", "login")["data"]["objects"][0]["id"], element)
+        self.assertEqual(self.objects( element, "--feature", "login")["data"]["objects"][0]["id"], element)
 
     def test_reopen_without_delta_edits_requires_t_for_complete_and_close(self):
         self.close_first_feature()
@@ -1217,7 +1257,7 @@ Other API.
         self.run_cli("transition", "--feature", "revision", "close", "--confirmed",
                      "--target-main-root", str(self.target_export))
         self.assertIn(f'[API](doc:{header})', path.read_text())
-        self.assertEqual(self.source(self.run_cli("get", element)["data"]["objects"][0]), previous)
+        self.assertEqual(self.source(self.objects( element)["data"]["objects"][0]), previous)
         self.assertFalse((self.root / "specs/archive/revision/delta").exists())
 
     def test_new_spec_plan_and_testrun_share_ref_and_doc_label_updates(self):

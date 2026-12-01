@@ -8,8 +8,11 @@ Placement: "specs/main/architecture/decisions.md"
 {type=decisions}
 decisionState: enum(accepted, proposed)
 # <text> {label=Header, identifiable, count=1, body=required}
+<!-- Принятые архитектурные решения и их область. -->
 ## <text> {label=Decision, identifiable, count=1..*, body=required}
+<!-- Причины выбора, альтернативы и последствия решения. -->
 Status: decisionState {count=1}
+<!-- Состояние задачи обновляется по фактически выполненной работе. -->
 ```
 
 ## Содержание

@@ -27,6 +27,7 @@ from ..core.process.machine import state_fields
 from ..core.syntax import Lexer, Parser
 from ..core.workspace.content import own_part, part_id
 from .files import DocumentRender, render_document, WorkspaceFiles, WorkspaceSnapshotReader
+from .editing import reserved_edit_ids
 from .markdown import MarkdownAuthoring, body_edit
 from .models.errors import OperationDiagnosticsError, OperationError
 from .models.requests import AddDeltaInput, DeltaChangeInput, DropDeltaInput, ModifyDeltaInput, RemoveDeltaInput
@@ -88,7 +89,7 @@ class AuthoringOperations:
         return built.workspace
 
     def _occupied(self, reader: WorkspaceSnapshotReader) -> set[str]:
-        return {record.identifier for record in reader.declarations()} | {
+        return reserved_edit_ids(reader) | {record.identifier for record in reader.declarations()} | {
             identifier for document in reader.knowledge()
             for part in document.tree.parts for identifier in self._ids(part)}
 

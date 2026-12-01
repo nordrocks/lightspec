@@ -2,7 +2,8 @@
 # Terminals are quoted; epsilon is the empty production.
 %start Document Schema Extension
 
-Extension ::= Blanks SchemaProperty SchemaProperties Blanks 'EOF'
+Extension ::= ExtensionPrefix SchemaProperty SchemaItems 'EOF'
+ExtensionPrefix ::= 'BLANK_LINE' ExtensionPrefix | 'COMMENT' ExtensionPrefix | epsilon
 
 Document ::= Blanks DocumentPart DocumentPartsTail 'EOF'
 DocumentPartsTail ::= DocumentPart DocumentPartsTail | epsilon
@@ -19,8 +20,9 @@ EnumDeclaration ::= Symbol ':' 'KW_ENUM' '(' EnumMembers ')' 'EOL'
 EnumMembers ::= Symbol EnumMembersTail
 EnumMembersTail ::= ',' Symbol EnumMembersTail | epsilon
 SchemaRecordsTail ::= SchemaRecord SchemaRecordsTail | epsilon
-SchemaRecord ::= Heading SchemaProperties Blanks
-SchemaProperties ::= SchemaProperty SchemaProperties | epsilon
+SchemaRecord ::= Heading SchemaItems
+SchemaItems ::= SchemaProperty SchemaItems | 'COMMENT' SchemaItems | 'BLANK_LINE' SchemaAfterBlanks | epsilon
+SchemaAfterBlanks ::= 'BLANK_LINE' SchemaAfterBlanks | 'COMMENT' SchemaItems | epsilon
 SchemaProperty ::= Symbol ':' TypeExpression OptionalAnnotation 'EOL'
 
 Blanks ::= 'BLANK_LINE' Blanks | epsilon

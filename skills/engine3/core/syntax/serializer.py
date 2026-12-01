@@ -166,11 +166,9 @@ class Serializer:
         return text
 
     def _schema_part(self, part: PartSyntax[PropertyDeclarationSyntax], newline: str) -> str:
-        """Записать объявления; тело в AST декларации считается ошибкой входа."""
-        if part.body:
-            raise ValueError("Schema parts cannot contain Markdown bodies")
-
+        """Записать объявления и пояснения из комментариев Registry."""
         text = self._heading(part, True) + newline
+        text += "".join(item.raw if isinstance(item, CodeBlockSyntax) else item.text for item in part.body)
 
         for prop in part.properties:
             text += prop.name.text + ": " + self._type(prop.type_expr)
@@ -179,6 +177,8 @@ class Serializer:
                 text += " " + self.annotation(prop.annotation, ("count", "when"))
 
             text += newline
+            if prop.description:
+                text += prop.description.rstrip("\r\n") + newline
 
         for child in part.children:
             text += newline + self._schema_part(child, newline)

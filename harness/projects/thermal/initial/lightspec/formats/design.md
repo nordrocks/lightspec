@@ -7,7 +7,9 @@ Placement: "specs/main/architecture/<topic>.md"
 ```lightspec
 {type=design}
 # <text> {label=Header, identifiable, count=1, body=required}
+<!-- Устройство подсистемы и границы ответственности. -->
 ## <text> {label=Section, identifiable, count=1..*, body=required}
+<!-- Компоненты, алгоритмы, зависимости и существенные ограничения реализации. -->
 DependsOn: list(ref(design.Section)) {count=0..1}
 ```
 

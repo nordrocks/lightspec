@@ -8,6 +8,9 @@ import tempfile
 import unittest
 
 from skills.engine3.adapters.cli import main
+from skills.engine3.adapters.bootstrap import load_bootstrap
+from skills.engine3.adapters.configuration import read_configuration
+from skills.engine3.adapters.output import schema_part
 from skills.engine3.core.models.common import Source
 from skills.engine3.core.models.syntax import CodeBlockSyntax
 from skills.engine3.core.syntax import Lexer, Parser
@@ -80,10 +83,13 @@ Covers names the implemented policies.
         self.assertEqual(code, 0 if ok else 1, output.getvalue())
         return output.getvalue() if text else json.loads(output.getvalue())
 
+    def package(self):
+        return load_bootstrap(read_configuration(self.root))
+
     def test_custom_extension_and_profile_work_through_full_and_quick_cycles(self):
-        catalog = self.run_cli('schema')['data']
+        catalog = self.package().validator.catalog.schemas
         self.assertEqual(set(catalog), {'spec', 'plan', 'testrun', 'policies'})
-        settings = self.run_cli('config')['data']
+        settings = read_configuration(self.root).describe()
         self.assertEqual(settings['preset'], str(self.preset.resolve()))
         self.assertEqual(settings['profile'], str(self.profile_file.resolve()))
         for route in ('full', 'quick'):
@@ -136,7 +142,7 @@ Synthetic test fixture: reviewed the rule.
         self.assertEqual(text.rstrip(), package['markdown'].rstrip())
         self.assertRegex(package['revision'], r'^sha256:[0-9a-f]{64}$')
         self.assertFalse(package['unchanged'])
-        plan = self.run_cli('schema', 'plan', '--text', text=True)
+        plan = self.package().descriptions['plan']
         self.assertIn(plan.strip(), text)
         self.assertIn('Covers names the implemented policies.', plan)
         self.assertIn('specs/new/<slug>/plan.md', plan)
@@ -152,7 +158,7 @@ Synthetic test fixture: reviewed the rule.
         self.assertEqual(len(examples), 2)
         self.assertNotIn('Covers: [Rule]', examples[0].content_span.text)
         self.assertIn('Covers: [Rule]', examples[1].content_span.text)
-        task = self.run_cli('schema', 'plan')['data']['plan']['children'][1]['children'][0]
+        task = schema_part(self.package().validator.catalog.schemas['plan'].root)['children'][1]['children'][0]
         self.assertTrue(task['extendable'])
         self.assertIn('Covers', [prop['name'] for prop in task['properties']])
         self.run_cli('schema', '--text', ok=False)
@@ -201,12 +207,12 @@ Synthetic test fixture: reviewed the rule.
 
     def test_revision_tracks_hidden_registry_even_when_agent_description_does_not_change(self):
         before = self.run_cli('bootstrap', '--json')['data']
-        description = self.run_cli('schema', 'plan', '--text', text=True)
+        description = self.package().descriptions['plan']
         self.extension_file.write_text(self.extension_file.read_text().replace(
             'Covers: list(ref(policies.Policy)) {count=0..1}',
             'Covers: list(ref(policies.Policy)) {count=1}'))
         after = self.run_cli('bootstrap', '--json')['data']
-        self.assertEqual(self.run_cli('schema', 'plan', '--text', text=True), description)
+        self.assertEqual(self.package().descriptions['plan'], description)
         self.assertNotEqual(before['revision'], after['revision'])
 
     def test_bootstrap_appends_all_sections_with_arbitrary_author_headings(self):
@@ -217,7 +223,7 @@ Synthetic test fixture: reviewed the rule.
             '## Extension', '## Extra declarations').replace('## Содержание', '## Task guidance').replace(
             '## Пример', '## Complete project plan'))
         text = self.run_cli('bootstrap', text=True)
-        plan = self.run_cli('schema', 'plan', '--text', text=True)
+        plan = self.package().descriptions['plan']
         self.assertIn('## Policy guidance', text)
         self.assertIn('## Policy sample', text)
         self.assertIn('## Complete project plan', plan)
@@ -257,7 +263,7 @@ Synthetic test fixture: reviewed the rule.
         self.profile_file.write_text(PROFILE.read_text().replace('Implements', 'Covers'))
         override = self.preset / 'formats/override.md'
         override.write_text(self.format_text.replace('type=policies', 'type=spec'))
-        result = self.run_cli('schema', ok=False)
+        result = self.run_cli('bootstrap', ok=False)
         self.assertIn('schema.duplicate_format', {item['code'] for item in result['diagnostics']})
         override.unlink()
         self.run_cli('--profile', str(PROFILE), 'schema', ok=False)

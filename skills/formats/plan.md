@@ -12,17 +12,25 @@ Placement: "specs/new/<slug>/plan.md"
 taskStatus: enum(pending, in-progress, done)
 
 # <text> {label=Header, identifiable, count=1, body=none}
+<!-- План реализации фичи в согласованных границах. -->
 
 ## Техническое решение {label=TechnicalSolution, count=1, body=required}
+<!-- Подход, компоненты, зависимости и порядок работы; соответствие spec и изменениям знаний. -->
 
 ## Tasks {label=Tasks, count=1, body=none}
+<!-- Группа задач; каждая задача объединяет связное, отдельно проверяемое изменение. -->
 
 ### <text> {label=Task, identifiable, extendable, count=1..*, body=required}
+<!-- Конкретные изменения файлов и компонентов, способ реализации и зависимости. Соглашение о теле задачи находится в sdd-plan. -->
 Status: taskStatus {count=1}
+<!-- Состояние задачи обновляется по фактически выполненной работе. -->
 Expected: text {count=1}
+<!-- Наблюдаемый результат выполнения задачи. -->
 Review: text {count=1}
+<!-- Команды или ручные шаги проверки Expected с критерием успеха. -->
 
 ## Открытые вопросы {label=OpenQuestions, count=0..1, body=required}
+<!-- Вопросы по реализации. Перед согласованием плана раздел должен отсутствовать. -->
 ```
 
 ## Содержание

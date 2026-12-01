@@ -9,11 +9,15 @@ Placement: "specs/main/<domain>/<topic>-requirements.md"
 ```lightspec
 {type=requirements}
 # <text> {label=Header, identifiable, count=1, body=required}
+<!-- Область требований и общие понятия. -->
 
 ## <text> {label=Requirement, identifiable, count=1..*, body=none}
+<!-- Одно бизнес-правило; раскрывается проверяемыми сценариями. -->
 
 ### <text> {label=Scenario, count=1..*, body=required}
+<!-- Одна ветка поведения: основной путь, ошибка или граница. Дано, когда и наблюдаемый результат. -->
 Contracts: list(ref(contract.Element)) {count=0..1}
+<!-- Ссылки на элементы интерфейса, через которые проявляется сценарий. -->
 ```
 
 ## Содержание
